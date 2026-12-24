@@ -1,0 +1,84 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة التحكم - لين</title>
+<style>
+*{box-sizing:border-box;font-family:system-ui,Arial}body{margin:0;background:#0f1115;color:#f5f1e8;padding:16px}
+h2{color:#d4af37}.btn{background:#d4af37;color:#111;border:0;padding:10px 16px;border-radius:10px;font-weight:bold;cursor:pointer}
+.ok{background:#25d366;color:#fff}.no{background:#c0392b;color:#fff}.gray{background:#2a2e38;color:#fff}
+input,select,textarea{padding:11px;border-radius:10px;border:1px solid #333;background:#1a1d24;color:#fff;width:100%}
+.card{background:#1a1d24;border:1px solid #2a2e38;border-radius:14px;padding:14px;margin:12px 0;display:flex;gap:12px}
+.card img{width:90px;height:90px;object-fit:cover;border-radius:10px;background:#333}
+.meta{color:#aaa;font-size:14px}.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.tabs{display:flex;gap:8px;margin:14px 0}.tabs .on{background:#d4af37;color:#111}
+dialog{border:0;border-radius:16px;background:#1a1d24;color:#fff;width:min(94vw,560px);max-height:92vh;overflow:auto}
+dialog::backdrop{background:rgba(0,0,0,.7)}label{display:block;margin:10px 0 4px;color:#ccc}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.x{float:left;background:none;border:0;color:#fff;font-size:22px}
+#login{max-width:360px;margin:12vh auto;text-align:center}
+</style></head><body>
+<div id="login"><h2>لوحة تحكم لين</h2>
+<input id="pass" type="password" inputmode="numeric" placeholder="كلمة السر">
+<br><br><button class="btn" style="width:100%" onclick="enter()">دخول</button>
+<p id="err" style="color:#e74c3c"></p></div>
+
+<div id="app" style="display:none"><h2>العقارات</h2>
+<div class="tabs">
+<button class="btn gray on" data-f="pending" onclick="tab(this)">بانتظار الموافقة</button>
+<button class="btn gray" data-f="approved" onclick="tab(this)">المنشورة</button>
+<button class="btn gray" data-f="" onclick="tab(this)">الكل</button>
+</div><div id="list"></div></div>
+
+<dialog id="ed"><button class="x" onclick="ed.close()">✕</button><h3>تعديل العقار</h3>
+<form id="ef"><input type="hidden" name="id">
+<label>العنوان</label><input name="title">
+<div class="row"><div><label>السعر</label><input name="price"></div>
+<div><label>المساحة</label><input name="area"></div></div>
+<div class="row"><div><label>الغرف</label><input name="rooms"></div>
+<div><label>الحمامات</label><input name="baths"></div></div>
+<div class="row"><div><label>المنطقة</label><input name="region"></div>
+<div><label>النوع</label><select name="type"><option>شقة</option><option>فيلا</option><option>محل</option><option>أرض</option><option>مكتب</option></select></div></div>
+<label>بيع / إيجار</label><select name="deal"><option value="sale">للبيع</option><option value="rent">للإيجار</option></select>
+<label>الوصف</label><textarea name="desc" rows="5"></textarea>
+<label>تليفون العميل</label><input name="phone">
+<br><button class="btn" style="width:100%">حفظ التعديل</button>
+</form></dialog>
+
+<script>
+let PASS=sessionStorage.getItem('p')||'',items=[],filter='pending';
+const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const H=()=>({'Content-Type':'application/json','x-pass':PASS});
+async function enter(){PASS=pass.value;
+ const r=await fetch('/api/admin/listings',{headers:H()});
+ if(!r.ok){err.textContent='كلمة السر غلط';return}
+ sessionStorage.setItem('p',PASS);items=await r.json();show()}
+async function load(){items=await(await fetch('/api/admin/listings',{headers:H()})).json();render()}
+function show(){login.style.display='none';app.style.display='block';render()}
+function tab(b){document.querySelectorAll('.tabs .btn').forEach(x=>x.classList.remove('on'));
+ b.classList.add('on');filter=b.dataset.f;render()}
+const st={pending:'⏳ بانتظار الموافقة',approved:'✅ منشور',rejected:'❌ مرفوض'};
+function render(){
+ const l=items.filter(x=>!filter||x.status===filter);
+ list.innerHTML=l.length?l.map(x=>`<div class="card">
+ ${x.images&&x.images[0]?`<img src="${x.images[0]}">`:'<img>'}
+ <div style="flex:1"><b>${esc(x.title)}</b><div class="meta">
+ ${st[x.status]} • ${esc(x.price)} ج • ${esc(x.region)}<br>
+ ${esc(x.area)} م² • ${esc(x.rooms)} غرف • العميل: ${esc(x.phone)}</div>
+ <div class="acts">
+ ${x.status!=='approved'?`<button class="btn ok" onclick="setSt('${x.id}','approved')">موافقة ونشر</button>`:''}
+ ${x.status==='pending'?`<button class="btn no" onclick="setSt('${x.id}','rejected')">رفض</button>`:''}
+ <button class="btn gray" onclick="edit('${x.id}')">تعديل الكلام</button>
+ <button class="btn no" onclick="del('${x.id}')">حذف</button>
+ </div></div></div>`).join(''):'<p style="color:#999">مفيش عقارات هنا</p>';
+}
+async function setSt(id,status){
+ await fetch('/api/admin/listings/'+id,{method:'PUT',headers:H(),body:JSON.stringify({status})});load()}
+async function del(id){if(!confirm('متأكد تحذف؟'))return;
+ await fetch('/api/admin/listings/'+id,{method:'DELETE',headers:H()});load()}
+function edit(id){const x=items.find(i=>i.id===id);
+ for(const k of['id','title','price','area','rooms','baths','region','type','deal','desc','phone'])
+  ef.elements[k].value=x[k]||'';
+ ed.showModal()}
+ef.onsubmit=async e=>{e.preventDefault();const o=Object.fromEntries(new FormData(ef));
+ await fetch('/api/admin/listings/'+o.id,{method:'PUT',headers:H(),body:JSON.stringify(o)});
+ ed.close();load();alert('اتحفظ ✅')};
+if(PASS){pass.value=PASS;enter()}
+</script></body></html>
