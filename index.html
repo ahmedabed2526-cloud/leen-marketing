@@ -1,0 +1,88 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لين للتسويق العقاري</title>
+<style>
+*{box-sizing:border-box;font-family:system-ui,Arial}body{margin:0;background:#0f1115;color:#f5f1e8}
+header{padding:28px 18px;text-align:center;background:linear-gradient(160deg,#1a1d24,#0f1115)}
+h1{margin:0;color:#d4af37;font-size:34px}.sub{color:#bbb;margin:8px}
+.btn{background:#d4af37;color:#111;border:0;padding:12px 20px;border-radius:12px;font-weight:bold;font-size:16px;cursor:pointer}
+.wa{background:#25d366;color:#fff;text-decoration:none;display:inline-block}
+.bar{display:flex;gap:8px;padding:14px;flex-wrap:wrap;justify-content:center}
+input,select,textarea{padding:12px;border-radius:10px;border:1px solid #333;background:#1a1d24;color:#fff;width:100%}
+.bar input,.bar select{width:auto;flex:1;min-width:130px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;padding:16px;max-width:1100px;margin:auto}
+.card{background:#1a1d24;border-radius:16px;overflow:hidden;border:1px solid #2a2e38}
+.card img{width:100%;height:190px;object-fit:cover;background:#333}
+.card .b{padding:14px}.price{color:#d4af37;font-size:22px;font-weight:bold}
+.meta{color:#aaa;font-size:14px;margin:6px 0}.card button{width:100%}
+dialog{border:0;border-radius:16px;background:#1a1d24;color:#fff;width:min(94vw,560px);max-height:92vh;overflow:auto}
+dialog::backdrop{background:rgba(0,0,0,.7)}label{display:block;margin:10px 0 4px;color:#ccc}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.x{float:left;background:none;border:0;color:#fff;font-size:22px}
+.gal img{width:100%;border-radius:12px;margin-bottom:8px}.empty{text-align:center;color:#999;padding:40px}
+</style></head><body>
+<header><h1>لين للتسويق العقاري</h1><div class="sub">بيع وشراء وإيجار العقارات</div>
+<button class="btn" onclick="pub.showModal()">+ انشر عقارك</button>
+<a class="btn wa" target="_blank" href="https://wa.me/201064638440">واتساب</a></header>
+<div class="bar">
+<input id="q" placeholder="ابحث بالمنطقة أو العنوان" oninput="render()">
+<select id="deal" onchange="render()"><option value="">بيع وإيجار</option><option value="sale">للبيع</option><option value="rent">للإيجار</option></select>
+<select id="type" onchange="render()"><option value="">كل الأنواع</option><option>شقة</option><option>فيلا</option><option>محل</option><option>أرض</option><option>مكتب</option></select>
+</div>
+<div class="grid" id="grid"></div><div class="empty" id="empty"></div>
+
+<dialog id="view"><button class="x" onclick="view.close()">✕</button><div id="vbody"></div></dialog>
+
+<dialog id="pub"><button class="x" onclick="pub.close()">✕</button>
+<h3>انشر عقارك</h3><p style="color:#aaa">هيتراجع ويتنشر بعد الموافقة</p>
+<form id="pf">
+<label>عنوان الإعلان *</label><input name="title" required placeholder="شقة 120 متر في...">
+<div class="row"><div><label>السعر</label><input name="price" placeholder="مثال: 1500000"></div>
+<div><label>المساحة (م²)</label><input name="area" type="number"></div></div>
+<div class="row"><div><label>الغرف</label><input name="rooms" type="number"></div>
+<div><label>الحمامات</label><input name="baths" type="number"></div></div>
+<div class="row"><div><label>المنطقة</label><input name="region"></div>
+<div><label>النوع</label><select name="type"><option>شقة</option><option>فيلا</option><option>محل</option><option>أرض</option><option>مكتب</option></select></div></div>
+<label>بيع ولا إيجار؟</label><select name="deal"><option value="sale">للبيع</option><option value="rent">للإيجار</option></select>
+<label>الوصف</label><textarea name="desc" rows="4"></textarea>
+<label>رقم تليفونك *</label><input name="phone" required inputmode="tel">
+<label>صور العقار (لحد 6)</label><input type="file" id="imgs" accept="image/*" multiple>
+<br><br><button class="btn" style="width:100%" id="sendBtn">إرسال للمراجعة</button>
+</form></dialog>
+
+<script>
+let items=[];
+const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=p=>p?Number(String(p).replace(/[^0-9.]/g,'')).toLocaleString('ar-EG')+' ج':'السعر عند الاتصال';
+async function load(){items=await(await fetch('/api/listings')).json();render()}
+function render(){
+ const q=document.getElementById('q').value,d=deal.value,t=type.value;
+ const list=items.filter(x=>(!d||x.deal===d)&&(!t||x.type===t)&&(!q||(x.title+x.region).includes(q)));
+ grid.innerHTML=list.map(x=>`<div class="card">
+ ${x.images&&x.images[0]?`<img src="${x.images[0]}">`:'<img>'}
+ <div class="b"><div class="price">${fmt(x.price)}${x.deal==='rent'?' / شهر':''}</div>
+ <b>${esc(x.title)}</b><div class="meta">${esc(x.region)} • ${esc(x.type)} • ${x.deal==='rent'?'للإيجار':'للبيع'}<br>
+ ${x.area?esc(x.area)+' م² • ':''}${x.rooms?esc(x.rooms)+' غرف • ':''}${x.baths?esc(x.baths)+' حمام':''}</div>
+ <button class="btn" onclick="show('${x.id}')">التفاصيل</button></div></div>`).join('');
+ empty.textContent=list.length?'':'لا توجد عقارات منشورة حالياً';
+}
+function show(id){const x=items.find(i=>i.id===id);
+ vbody.innerHTML=`<div class="gal">${(x.images||[]).map(s=>`<img src="${s}">`).join('')}</div>
+ <div class="price">${fmt(x.price)}</div><h3>${esc(x.title)}</h3>
+ <div class="meta">${esc(x.region)} • ${esc(x.type)} • ${x.area?esc(x.area)+' م²':''}</div>
+ <p style="white-space:pre-wrap">${esc(x.desc)}</p>
+ <a class="btn wa" style="width:100%;text-align:center" target="_blank"
+ href="https://wa.me/201064638440?text=${encodeURIComponent('مهتم بعقار: '+x.title)}">استفسر واتساب</a>`;
+ view.showModal();}
+function shrink(file){return new Promise(r=>{const img=new Image();
+ img.onload=()=>{const c=document.createElement('canvas'),k=Math.min(1,900/img.width);
+ c.width=img.width*k;c.height=img.height*k;c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+ r(c.toDataURL('image/jpeg',.72))};img.src=URL.createObjectURL(file)})}
+pf.onsubmit=async e=>{e.preventDefault();sendBtn.disabled=true;sendBtn.textContent='جاري الإرسال...';
+ const o=Object.fromEntries(new FormData(pf));
+ o.images=[];for(const f of[...imgs.files].slice(0,6))o.images.push(await shrink(f));
+ const r=await fetch('/api/listings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)});
+ if(r.ok){alert('تم الإرسال ✅ هيتنشر بعد المراجعة');pf.reset();pub.close()}
+ else alert('حصل خطأ، حاول تاني');
+ sendBtn.disabled=false;sendBtn.textContent='إرسال للمراجعة';};
+load();
+</script></body></html>
