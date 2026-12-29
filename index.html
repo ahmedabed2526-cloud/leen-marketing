@@ -358,3 +358,11 @@ let rest=document.getElementById('adminRest');
 old.forEach(n=>{if(n.id!='adminHead')rest.appendChild(n)});
 }).observe(modalBody,{childList:true});
 </script>
+<script>
+setInterval(()=>{
+document.getElementById('adminHead')?.remove();
+let a=document.getElementById('adminExact');if(!a)return;
+let acc=(a.textContent.match(/(\d+)\s*حساب/)||[])[1];
+if(acc)a.innerHTML=a.innerHTML.replace(/0 فرد/,acc+' فرد');
+},500);
+</script>
