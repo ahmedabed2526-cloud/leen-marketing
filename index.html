@@ -415,4 +415,18 @@ h.insertAdjacentHTML('beforebegin',`
 </div>`);
 },500);
 </script>
+<script>
+setInterval(()=>{
+let r=document.getElementById('royalHead');if(!r||r.dataset.photo)return;
+r.dataset.photo=1;
+r.querySelector('div div').innerHTML='<img src="ahmed.jpg" style="width:100%;height:100%;object-fit:cover;border-radius:50%">';
+},500);
+</script>
+<script>
+setInterval(()=>{
+let r=document.getElementById('royalHead');if(!r||r.dataset.photo2)return;
+r.dataset.photo2=1;
+r.querySelector('div div').innerHTML='<img src="ahmed.jpg" style="width:100%;height:100%;object-fit:cover;object-position:50% 12%;border-radius:50%">';
+},500);
+</script>
 
