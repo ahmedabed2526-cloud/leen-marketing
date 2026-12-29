@@ -5,46 +5,60 @@
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
-body{font-family:Cairo,sans-serif;background:#080808;color:#f3e5c3}
-.grad{background:linear-gradient(135deg,#8a6d1f,#d4af37,#f1d27a);color:#111}
-.gradtext{background:linear-gradient(135deg,#b8912a,#f1d27a);-webkit-background-clip:text;background-clip:text;color:transparent}
+body{font-family:Cairo,sans-serif;background:#050f24;color:#f3e5c3;padding-bottom:84px}
+.grad{background:linear-gradient(135deg,#a8842a,#e8c766,#f6e2a0);color:#07142e}
+.gradtext{background:linear-gradient(135deg,#c9a227,#f6e2a0);-webkit-background-clip:text;background-clip:text;color:transparent}
 .card img{height:220px;width:100%;object-fit:cover}
-.bg-white{background:#141414!important;color:#f3e5c3!important}
-header{background:rgba(8,8,8,.96);border-bottom:1px solid #c9a227}
-input,select,textarea{width:100%;border:1px solid #55451a;padding:12px;border-radius:14px;margin-top:8px;background:#1c1c1c;color:#fff}
-.chip{background:#1c1c1c;color:#e8d5a3;border:1px solid #55451a;padding:8px 16px;border-radius:999px;white-space:nowrap;font-weight:800}
-.chip.on{background:#d4af37;color:#111}
+.bg-white{background:#0b1d3d!important;color:#f3e5c3!important;border:1px solid #2a3f66}
+header{background:rgba(5,15,36,.97);border-bottom:1px solid #c9a227}
+input,select,textarea{width:100%;border:1px solid #2a3f66;padding:12px;border-radius:14px;margin-top:8px;background:#07142e;color:#fff}
+.chip{background:#0b1d3d;color:#e8d5a3;border:1px solid #2a3f66;padding:8px 16px;border-radius:999px;white-space:nowrap;font-weight:800}
+.chip.on{background:linear-gradient(135deg,#a8842a,#f6e2a0);color:#07142e}
 .btn{padding:8px 14px;border-radius:12px;font-weight:800;color:#fff}
-#modal{background:rgba(0,0,0,.85)}
+#modal{background:rgba(2,6,18,.92)}
+.hero{background:linear-gradient(rgba(5,15,36,.55),rgba(5,15,36,.92)),url('https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=1400') center/cover}
+.navbtn{flex:1;text-align:center;font-weight:800;font-size:12px;color:#b8c4dd;padding:8px 0}
+.navbtn b{display:block;font-size:22px}
+input[type=range]{padding:0;border:0}
 </style></head><body>
-<header class="text-white p-4 sticky top-0 z-40 shadow-lg"><div class="max-w-6xl mx-auto flex justify-between items-center gap-2">
-<div><h1 class="text-4xl font-black gradtext">لين 👑</h1><p class="text-xs font-bold">LEEN • بيتك يبدأ من هنا</p></div>
+<header class="p-4 sticky top-0 z-40 shadow-lg"><div class="max-w-6xl mx-auto flex justify-between items-center gap-2">
+<div><h1 class="text-4xl font-black gradtext">لين 👑</h1><p class="text-xs font-bold tracking-widest">LEEN LUXURY ESTATE</p></div>
 <div class="flex gap-2 flex-wrap justify-end">
 <button onclick="showFav()" class="bg-white/10 px-3 py-2 rounded-xl font-bold">❤️ <span id="favCount">0</span></button>
 <button id="dashBtn" onclick="openDash()" class="hidden grad px-3 py-2 rounded-xl font-black">لوحة التحكم</button>
 <button onclick="openAdd()" class="grad px-3 py-2 rounded-xl font-black">+ انشر عقار</button>
 <button id="authBtn" onclick="openAuth()" class="bg-white/10 px-3 py-2 rounded-xl font-bold">دخول</button>
 </div></div></header>
-<section><div class="max-w-6xl mx-auto p-6 text-center">
-<h2 class="text-3xl md:text-5xl font-black gradtext">بيتك يبدأ من هنا 🏡</h2>
+<section class="hero"><div class="max-w-6xl mx-auto p-8 text-center">
+<p class="font-black tracking-widest gradtext">✦ LUXURY LIVING ✦</p>
+<h2 class="text-4xl md:text-6xl font-black mt-2">بيتك يبدأ من هنا</h2>
 <p class="mt-2 font-bold">شقق وفيلات ومحلات وأراضي، وتواصل واتساب مباشر</p>
-<div class="grid grid-cols-3 gap-2 max-w-lg mx-auto mt-5">
-<div class="bg-white rounded-2xl p-3"><b id="stAll" class="text-2xl">0</b><br>عقار منشور</div>
-<div class="bg-white rounded-2xl p-3"><b class="text-2xl">3</b><br>مستشارين</div>
-<div class="bg-white rounded-2xl p-3"><b class="text-2xl">24/7</b><br>واتساب</div></div>
+<div class="grid grid-cols-3 gap-2 max-w-lg mx-auto mt-6">
+<div class="bg-white rounded-2xl p-3"><b id="stAll" class="text-2xl gradtext">0</b><br>عقار منشور</div>
+<div class="bg-white rounded-2xl p-3"><b class="text-2xl gradtext">3</b><br>مستشارين</div>
+<div class="bg-white rounded-2xl p-3"><b class="text-2xl gradtext">24/7</b><br>واتساب</div></div>
 </div></section>
-<section class="max-w-6xl mx-auto p-4">
+<section class="max-w-6xl mx-auto p-4" id="homeSec">
 <div id="who" class="mb-2 font-black gradtext text-lg"></div>
+<h3 class="text-2xl font-black mb-3">🔍 ابحث عن عقارك</h3>
 <div class="grid md:grid-cols-3 gap-2">
-<input id="search" oninput="render()" placeholder="🔍 ابحث بالمنطقة أو الاسم..." class="!mt-0">
+<input id="search" oninput="render()" placeholder="ابحث بالمنطقة أو الاسم..." class="!mt-0">
 <input id="areaF" oninput="render()" placeholder="📍 المنطقة" class="!mt-0">
 <select id="sortF" onchange="render()" class="!mt-0"><option value="">الأحدث</option><option value="low">السعر: الأقل</option><option value="high">السعر: الأعلى</option><option value="big">المساحة: الأكبر</option></select>
 </div>
 <div class="flex gap-2 mt-3 overflow-auto pb-1" id="filters"></div>
+<h3 class="text-2xl font-black mt-5">✨ عقارات مميزة</h3>
 <div id="grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-4"></div>
 <footer class="text-center py-8 font-black gradtext text-xl">لين للعقارات 👑 <span id="yr"></span></footer>
 </section>
-<a href="https://wa.me/201064638440" target="_blank" class="fixed bottom-5 left-5 bg-green-500 text-white w-14 h-14 rounded-full grid place-items-center text-2xl shadow-lg z-40">💬</a>
+<a href="https://wa.me/201064638440" target="_blank" class="fixed bottom-24 left-5 bg-green-500 text-white w-14 h-14 rounded-full grid place-items-center text-2xl shadow-lg z-40">💬</a>
+<nav class="fixed bottom-0 right-0 left-0 z-40 flex" style="background:#07142e;border-top:1px solid #c9a227">
+<button class="navbtn" onclick="onlyFav=false;type='الكل';drawFilters();render();scrollTo({top:0,behavior:'smooth'})"><b>🏠</b>الرئيسية</button>
+<button class="navbtn" onclick="document.getElementById('search').focus();document.getElementById('homeSec').scrollIntoView()"><b>🔍</b>بحث</button>
+<button class="navbtn" onclick="openAdd()"><b>➕</b>انشر</button>
+<button class="navbtn" onclick="showFav();document.getElementById('homeSec').scrollIntoView()"><b>❤️</b>المفضلة</button>
+<button class="navbtn" onclick="me&&myRole!='client'?openDash():openAuth()"><b>👤</b>حسابي</button>
+</nav>
 <div id="modal" class="fixed inset-0 hidden z-50 p-4 overflow-auto">
 <div class="bg-white max-w-2xl mx-auto rounded-3xl p-5 mt-6" id="modalBody"></div></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -90,7 +104,7 @@ if(sortF.value=="big")list.sort((x,y)=>num(y.size)-num(x.size));
 if(!sortF.value)list.sort((x,y)=>(y.createdAt||0)-(x.createdAt||0));
 grid.innerHTML=list.map(x=>`<article class="card bg-white rounded-3xl overflow-hidden shadow-lg">
 <div class="relative"><img loading="lazy" src="${x.img||'https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=900'}">
-<button onclick="toggleFav('${x.id}')" class="absolute top-3 left-3 bg-white w-10 h-10 rounded-full text-xl shadow">${favs.includes(x.id)?"❤️":"🤍"}</button>
+<button onclick="toggleFav('${x.id}')" class="absolute top-3 left-3 w-10 h-10 rounded-full text-xl shadow" style="background:#07142e">${favs.includes(x.id)?"❤️":"🤍"}</button>
 <span class="absolute top-3 right-3 grad px-3 py-1 rounded-full font-black text-sm">${x.type||""}</span></div>
 <div class="p-4"><h3 class="text-xl font-black">${x.title||""}</h3><p>📍 ${x.area||""}</p>
 <p>🛏 ${x.rooms||"-"} &nbsp; 🚿 ${x.bath||"-"} &nbsp; 📐 ${x.size||"-"} م²</p>
@@ -99,25 +113,42 @@ grid.innerHTML=list.map(x=>`<article class="card bg-white rounded-3xl overflow-h
 </div></article>`).join("")||"<p class='font-bold text-lg'>لا توجد عقارات مطابقة</p>"}
 function toggleFav(id){favs=favs.includes(id)?favs.filter(f=>f!=id):[...favs,id];localStorage.setItem("leenFavs",JSON.stringify(favs));render()}
 function showFav(){onlyFav=true;drawFilters();render()}
-function show(h){modalBody.innerHTML=h+'<button onclick="modal.classList.add(\'hidden\')" class="w-full mt-3 py-3 bg-gray-700 text-white rounded-xl font-bold">إغلاق</button>';modal.classList.remove("hidden")}
-function details(id){const x=all.find(p=>p.id==id);if(!x)return;
-show(`<img src="${x.img||''}" class="w-full h-64 object-cover rounded-2xl">
-<h2 class="text-2xl font-black mt-3">${x.title}</h2><p>📍 ${x.area} | ${x.type}</p>
-<p>🛏 ${x.rooms||"-"} &nbsp; 🚿 ${x.bath||"-"} &nbsp; 📐 ${x.size||"-"} م²</p><p class="mt-2">${x.desc||""}</p>
-<p class="font-black text-2xl gradtext mt-2">${money(x.price)}</p>
-<button onclick="shareProp('${x.id}')" class="w-full bg-gray-800 text-white py-3 rounded-xl mt-3 font-bold">مشاركة 🔗</button>
+function show(h){modalBody.innerHTML=h+'<button onclick="modal.classList.add(\'hidden\')" class="w-full mt-3 py-3 rounded-xl font-bold" style="background:#1b2c4f;color:#fff">إغلاق</button>';modal.classList.remove("hidden");modal.scrollTop=0}
+let calcPrice=0;
+function calc(){const d=+downR.value,y=+yearsR.value,down=calcPrice*d/100,mon=(calcPrice-down)/(y*12);
+downV.textContent=d+"% = "+money(down);yearsV.textContent=y+" سنة";monV.textContent=money(Math.round(mon))}
+function details(id){const x=all.find(p=>p.id==id);if(!x)return;calcPrice=num(x.price);
+show(`<img src="${x.img||''}" class="w-full h-72 object-cover rounded-2xl">
+<h2 class="text-3xl font-black mt-3">${x.title}</h2><p>📍 ${x.area} | ${x.type}</p>
+<div class="grid grid-cols-3 gap-2 text-center mt-3">
+<div class="rounded-2xl p-3" style="background:#07142e">🛏<br><b>${x.rooms||"-"}</b> غرف</div>
+<div class="rounded-2xl p-3" style="background:#07142e">🚿<br><b>${x.bath||"-"}</b> حمام</div>
+<div class="rounded-2xl p-3" style="background:#07142e">📐<br><b>${x.size||"-"}</b> م²</div></div>
+<p class="mt-3">${x.desc||""}</p>
+<p class="font-black text-3xl gradtext mt-2">${money(x.price)}</p>
+<div class="rounded-3xl p-4 mt-4" style="background:#07142e;border:1px solid #c9a227">
+<h3 class="font-black text-xl gradtext">🧮 حاسبة التقسيط</h3>
+<p class="mt-3 font-bold">المقدم: <span id="downV"></span></p>
+<input id="downR" type="range" min="10" max="50" step="5" value="20" oninput="calc()">
+<p class="mt-2 font-bold">مدة التقسيط: <span id="yearsV"></span></p>
+<input id="yearsR" type="range" min="1" max="15" step="1" value="8" oninput="calc()">
+<p class="text-center mt-3">القسط الشهري التقريبي<br><b id="monV" class="text-3xl gradtext"></b></p></div>
+<button onclick="shareProp('${x.id}')" class="w-full py-3 rounded-xl mt-3 font-bold" style="background:#1b2c4f;color:#fff">مشاركة 🔗</button>
 <h3 class="font-black mt-4">اختار مين تكلمه واتساب:</h3>
-${agents.map(a=>`<a target="_blank" href="https://wa.me/${a[1]}?text=${encodeURIComponent('أنا مهتم بعقار: '+x.title+' في '+x.area)}" class="block text-center bg-green-500 text-white py-3 rounded-xl mt-2 font-black">واتساب ${a[0]}</a>`).join("")}`)}
+${agents.map(a=>`<a target="_blank" href="https://wa.me/${a[1]}?text=${encodeURIComponent('أنا مهتم بعقار: '+x.title+' في '+x.area)}" class="block text-center bg-green-500 text-white py-3 rounded-xl mt-2 font-black">واتساب ${a[0]}</a>`).join("")}`);calc()}
 async function shareProp(id){const x=all.find(p=>p.id==id),t=x.title+" - "+x.area+" - "+money(x.price);
 if(navigator.share)await navigator.share({title:"لين",text:t,url:location.href});
 else{await navigator.clipboard.writeText(t+" "+location.href);alert("اتنسخ ✅")}}
 function openAuth(){if(me){auth.signOut();return}
-show(`<h2 class="text-2xl font-black gradtext">دخول برقم الواتساب</h2>
-<input id="phone" inputmode="tel" placeholder="رقم الواتساب 01xxxxxxxxx">
-<input id="pass" type="password" placeholder="الباسورد">
-<button onclick="login()" class="w-full grad py-3 rounded-xl mt-3 font-black">دخول</button>
-<button onclick="signup()" class="w-full bg-yellow-900 text-yellow-200 py-3 rounded-xl mt-2 font-black">حساب جديد</button>
-<p class="text-sm mt-2">كل واحد بحسابه وباسورده، أدمن وموظف وسيلز وعميل.</p>`)}
+show(`<div class="text-center"><div class="text-6xl">👑</div>
+<h2 class="text-4xl font-black gradtext mt-2">لين</h2>
+<p class="font-bold tracking-widest">LEEN LUXURY ESTATE</p>
+<p class="mt-2">أهلاً بيك، سجل دخولك برقم الواتساب</p></div>
+<input id="phone" inputmode="tel" placeholder="📱 رقم الواتساب 01xxxxxxxxx">
+<input id="pass" type="password" placeholder="🔒 الباسورد">
+<button onclick="login()" class="w-full grad py-4 rounded-xl mt-4 font-black text-lg">دخول</button>
+<button onclick="signup()" class="w-full py-3 rounded-xl mt-2 font-black" style="background:#1b2c4f;color:#f6e2a0">حساب جديد</button>
+<p class="text-sm mt-3 text-center">أدمن وموظف وسيلز وعميل، كل واحد بحسابه</p>`)}
 const mail=p=>p.trim().replace(/\D/g,"")+"@leen.app";
 async function login(){try{await auth.signInWithEmailAndPassword(mail(phone.value),pass.value);modal.classList.add("hidden")}catch(e){alert("الرقم أو الباسورد غلط، أو اعمل حساب جديد")}}
 async function signup(){if(phone.value.replace(/\D/g,"").length<11)return alert("اكتب رقم صح");
@@ -153,26 +184,26 @@ const pending=all.filter(x=>x.status=="pending"),mine=all.filter(x=>x.ownerPhone
 let h=`<h2 class="text-2xl font-black gradtext">${myRole=="sales"?"شغلي وقبضي 💼":"لوحة التحكم "+(myRole=="admin"?"👑":"⭐")}</h2>`;
 if(myRole=="sales"){const t=salesTotals({...myData,phone:myPhone});
 h+=`<div class="grid grid-cols-2 gap-2 mt-3 text-center">
-<div class="bg-white rounded-2xl p-3">مرتبي<br><b class="text-xl">${money(myData.salary||0)}</b></div>
-<div class="bg-white rounded-2xl p-3">عمولاتي<br><b class="text-xl">${money(t.comm)}</b></div>
-<div class="bg-white rounded-2xl p-3">صفقات معتمدة<br><b class="text-xl">${t.count}</b></div>
+<div class="rounded-2xl p-3" style="background:#07142e">مرتبي<br><b class="text-xl">${money(myData.salary||0)}</b></div>
+<div class="rounded-2xl p-3" style="background:#07142e">عمولاتي<br><b class="text-xl">${money(t.comm)}</b></div>
+<div class="rounded-2xl p-3" style="background:#07142e">صفقات معتمدة<br><b class="text-xl">${t.count}</b></div>
 <div class="grad rounded-2xl p-3">إجمالي قبضي<br><b class="text-xl">${money(t.total)}</b></div></div>
 <p class="mt-2 font-bold">عمولتي: ${myData.commType=="fixed"?money(myData.commValue||0)+" على الصفقة":(myData.commValue||0)+"% من سعر البيع"}</p>
 <button onclick="openDeal()" class="w-full grad py-3 rounded-xl mt-3 font-black">+ سجل صفقة / عميل</button>
 <h3 class="font-black text-xl mt-5">صفقاتي وعملائي</h3>`+(myDeals(myPhone).map(d=>dealRow(d)).join("")||"<p>لسه مفيش صفقات</p>")+
-`<h3 class="font-black text-xl mt-5">عقاراتي اللي رفعتها (${mine.length})</h3>`+(mine.map(x=>row(x)).join("")||"<p>لسه مرفعتش عقارات</p>");
+`<h3 class="font-black text-xl mt-5">عقاراتي (${mine.length})</h3>`+(mine.map(x=>row(x)).join("")||"<p>لسه مرفعتش عقارات</p>");
 show(h);return}
 h+=`<div class="grid grid-cols-3 gap-2 mt-3 text-center">
-<div class="bg-white rounded-2xl p-3"><b class="text-2xl">${approved().length}</b><br>منشور</div>
-<div class="bg-white rounded-2xl p-3"><b class="text-2xl">${pending.length}</b><br>مراجعة</div>
-<div class="bg-white rounded-2xl p-3"><b class="text-2xl">${users.length}</b><br>حساب</div></div>`;
+<div class="rounded-2xl p-3" style="background:#07142e"><b class="text-2xl">${approved().length}</b><br>منشور</div>
+<div class="rounded-2xl p-3" style="background:#07142e"><b class="text-2xl">${pending.length}</b><br>مراجعة</div>
+<div class="rounded-2xl p-3" style="background:#07142e"><b class="text-2xl">${users.length}</b><br>حساب</div></div>`;
 if(myRole=="admin"){
 const pd=deals.filter(d=>d.status=="pending");
 h+=`<h3 class="font-black text-xl mt-5">⏳ عقارات مستنية موافقتك (${pending.length})</h3>`+(pending.map(x=>row(x)).join("")||"<p>مفيش 🎉</p>");
-h+=`<h3 class="font-black text-xl mt-5">💼 صفقات سيلز مستنية تأكيدك (${pd.length})</h3>`+(pd.map(d=>dealRow(d)).join("")||"<p>مفيش</p>");
+h+=`<h3 class="font-black text-xl mt-5">💼 صفقات مستنية تأكيدك (${pd.length})</h3>`+(pd.map(d=>dealRow(d)).join("")||"<p>مفيش</p>");
 h+=`<h3 class="font-black text-xl mt-5">🏠 كل العقارات (${all.length})</h3>`+all.map(x=>row(x)).join("");
 h+=`<h3 class="font-black text-xl mt-5">👥 الحسابات والصلاحيات والقبض</h3>`+
-users.map(u=>{const t=salesTotals(u);return `<div class="border border-yellow-900 rounded-2xl p-3 mt-3">
+users.map(u=>{const t=salesTotals(u);return `<div class="rounded-2xl p-3 mt-3" style="border:1px solid #2a3f66">
 <b>${u.phone}</b> | ${roleName[u.role]||u.role}
 ${u.role=="sales"?`<br><span class="text-sm">صفقات: ${t.count} | عمولات: ${money(t.comm)} | إجمالي القبض: <b>${money(t.total)}</b></span>`:""}
 <input id="n_${u.id}" placeholder="الاسم" value="${u.name||""}">
@@ -186,7 +217,7 @@ h+=`<h3 class="font-black text-xl mt-5">📋 كل الصفقات</h3>`+(deals.ma
 }else h+=`<h3 class="font-black text-xl mt-5">عقاراتي (${mine.length})</h3>`+(mine.map(x=>row(x)).join("")||"<p>لسه مضفتش</p>");
 show(h)}
 function row(x){const can=myRole=="admin"||x.ownerPhone==myPhone;
-return `<div class="border border-yellow-900 rounded-2xl p-3 mt-2 flex gap-3"><img src="${x.img||''}" class="w-20 h-20 object-cover rounded-xl">
+return `<div class="rounded-2xl p-3 mt-2 flex gap-3" style="border:1px solid #2a3f66"><img src="${x.img||''}" class="w-20 h-20 object-cover rounded-xl">
 <div class="flex-1"><b>${x.title||""}</b> | ${x.area||""}<br>${money(x.price)}<br>
 <span class="text-sm">الناشر: ${x.ownerPhone||"-"} (${roleName[x.ownerRole]||x.ownerRole||"-"}) | ${x.status=="approved"?"منشور ✅":"قيد المراجعة ⏳"}</span>
 <div class="flex gap-2 mt-2 flex-wrap">
@@ -194,7 +225,7 @@ ${myRole=="admin"&&x.status!="approved"?`<button onclick="setStatus('${x.id}','a
 ${myRole=="admin"&&x.status=="approved"?`<button onclick="setStatus('${x.id}','pending')" class="btn bg-yellow-600">إخفاء</button>`:""}
 ${can?`<button onclick="openAdd('${x.id}')" class="btn bg-purple-500">تعديل</button><button onclick="delProp('${x.id}')" class="btn bg-red-500">مسح</button>`:""}
 </div></div></div>`}
-function dealRow(d){return `<div class="border border-yellow-900 rounded-2xl p-3 mt-2">
+function dealRow(d){return `<div class="rounded-2xl p-3 mt-2" style="border:1px solid #2a3f66">
 <b>${d.client||""}</b> ${d.clientPhone?"| "+d.clientPhone:""}<br>
 <span class="text-sm">العقار: ${d.property||"-"} | البيع: ${money(d.amount)} | العمولة: <b>${money(d.commission)}</b><br>
 السيلز: ${d.salesPhone} | ${d.status=="approved"?"معتمدة ✅":d.status=="rejected"?"مرفوضة ❌":"مستنية تأكيد الإدارة ⏳"}</span>
