@@ -315,3 +315,46 @@ modalBody.insertAdjacentHTML('afterbegin',`
 </div></div>`)}
 }).observe(modalBody,{childList:true});
 </script>
+<script>
+setInterval(()=>{
+let h=document.getElementById('adminHead');if(!h)return;
+h.querySelectorAll('button').forEach(b=>{
+if(b.textContent.includes('المستخدمين'))b.onclick=()=>[...modalBody.querySelectorAll('*')].find(e=>e.textContent.includes('الحسابات والصلاحيات'))?.scrollIntoView({behavior:'smooth'});
+if(b.textContent.includes('مراجعة'))b.onclick=()=>[...modalBody.querySelectorAll('*')].find(e=>e.textContent.includes('عقارات مستنية'))?.scrollIntoView({behavior:'smooth'});
+if(b.textContent.includes('الإعدادات'))b.onclick=()=>modalBody.scrollTo({top:modalBody.scrollHeight,behavior:'smooth'});
+})},1000);
+</script>
+<script>
+new MutationObserver(()=>{
+if(!modalBody.textContent.includes('عقارات مستنية')||document.getElementById('adminExact'))return;
+let t=modalBody.textContent;
+let pub=(t.match(/(\d+)\s*منشور/)||[])[1]||0;
+let users=(t.match(/(\d+)\s*مستخدم/)||[])[1]||0;
+let old=[...modalBody.childNodes];
+modalBody.innerHTML=`
+<div id="adminExact" style="background:radial-gradient(circle at top right,#12305e,#050f24 60%);border:1px solid #c9a227;border-radius:26px;padding:20px 16px">
+<div class="flex justify-between items-start">
+<div class="flex gap-2"><span style="border:1px solid #c9a227;border-radius:50%;padding:10px">🔔</span><span style="border:1px solid #c9a227;border-radius:50%;padding:10px">👤</span></div>
+<div class="text-left"><div class="gradtext" style="font-size:44px;font-weight:900;line-height:1">لين 🏢</div>
+<p class="gradtext font-bold">للتسويق العقاري</p></div></div>
+<h2 style="font-size:26px;font-weight:900;margin-top:14px">شاشة المدير العام</h2>
+<p style="color:#dbe4f5">لوحة التحكم والإدارة <span style="border:1px solid #c9a227;border-radius:20px;padding:2px 10px;color:#f6e2a0">👑 مدير عام</span></p>
+<p class="mt-3">أهلاً بك في<br><b style="font-size:20px">إدارة شاملة لكل العمليات</b></p>
+<div class="grid grid-cols-4 gap-2 mt-4 text-center">
+<div style="background:#07142e;border:1px solid #c9a227;border-radius:14px;padding:10px 2px">💰<br><small>إجمالي المبيعات</small><br><b class="gradtext">0 ج.م</b></div>
+<div style="background:#07142e;border:1px solid #23406e;border-radius:14px;padding:10px 2px">🏢<br><small>عقارات منشورة</small><br><b class="gradtext">${pub} عقار</b></div>
+<div style="background:#07142e;border:1px solid #23406e;border-radius:14px;padding:10px 2px">👥<br><small>المديرون والموظفون</small><br><b class="gradtext">${users} فرد</b></div>
+<div style="background:#07142e;border:1px solid #23406e;border-radius:14px;padding:10px 2px">📈<br><small>عمولات مستحقة</small><br><b class="gradtext">0 ج.م</b></div></div>
+<div style="background:#07142e;border:1px solid #c9a227;border-radius:18px;padding:16px;margin-top:16px">
+<div class="flex justify-between"><b style="font-size:20px">➕ تنزيل شقة جديدة</b><span style="border:1px solid #c9a227;border-radius:20px;padding:2px 12px">إضافة عقار</span></div>
+<div class="text-center" style="border:1px dashed #c9a227;border-radius:14px;padding:18px;margin-top:12px">🖼️ <b>إضافة صور الشقة</b><br><small>حتى 10 صور بجودة عالية</small></div>
+<button onclick="modal.classList.add('hidden');document.querySelectorAll('button').forEach(b=>{if(b.textContent.includes('انشر'))b.click()})" class="w-full grad font-black" style="padding:15px;border-radius:14px;margin-top:14px;font-size:19px">➕ نشر الشقة الآن</button></div>
+<h3 style="font-size:21px;font-weight:900;margin:20px 0 6px">إدارة المديرين والموظفون</h3>
+<div id="adminRest"></div>
+<div class="grid grid-cols-5 text-center mt-5 pt-3" style="border-top:1px solid #c9a227;font-size:13px">
+<span class="gradtext font-black">🏠<br>الرئيسية</span><span>🏢<br>العقارات</span><span>📊<br>المبيعات</span><span>👥<br>الفريق</span><span>👤<br>حسابي</span></div>
+</div>`;
+let rest=document.getElementById('adminRest');
+old.forEach(n=>{if(n.id!='adminHead')rest.appendChild(n)});
+}).observe(modalBody,{childList:true});
+</script>
