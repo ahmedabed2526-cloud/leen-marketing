@@ -492,4 +492,15 @@ e.addEventListener('touchend',ev=>{ev.stopPropagation();e.focus()});
 }});
 },500);
 </script>
+<script>
+setInterval(()=>{
+document.querySelectorAll('#aptForm input').forEach(e=>{
+if(e.dataset.prompt)return;e.dataset.prompt=1;
+e.readOnly=true;
+e.onclick=ev=>{ev.preventDefault();ev.stopPropagation();
+let v=prompt(e.placeholder,e.value);
+if(v!==null)e.value=v;};
+});
+},500);
+</script>
 
