@@ -503,4 +503,13 @@ if(v!==null)e.value=v;};
 });
 },500);
 </script>
-
+<script>
+setInterval(()=>{
+document.querySelectorAll('#adminRest *').forEach(e=>{
+if(e.children.length==0&&/^\d+\s*حساب$/.test(e.textContent.trim()))
+e.textContent='الحسابات: '+e.textContent.trim().match(/\d+/)[0];
+});
+let btns=[...document.querySelectorAll('#royalHead button')];
+btns.slice(1).forEach(b=>b.remove());
+},100);
+</script>
