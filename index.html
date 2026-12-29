@@ -20,6 +20,7 @@ input,select,textarea{width:100%;border:1px solid #2a3f66;padding:12px;border-ra
 .navbtn{flex:1;text-align:center;font-weight:800;font-size:12px;color:#b8c4dd;padding:8px 0}
 .navbtn b{display:block;font-size:22px}
 input[type=range]{padding:0;border:0}
+#adminExact{border:3px double #e8c766!important;outline:1px solid #8a6d1f;outline-offset:6px}
 </style></head><body>
 <header class="p-4 sticky top-0 z-40 shadow-lg"><div class="max-w-6xl mx-auto flex justify-between items-center gap-2">
 <div><h1 class="text-4xl font-black gradtext">لين 👑</h1><p class="text-xs font-bold tracking-widest">LEEN LUXURY ESTATE</p></div>
@@ -140,15 +141,25 @@ async function shareProp(id){const x=all.find(p=>p.id==id),t=x.title+" - "+x.are
 if(navigator.share)await navigator.share({title:"لين",text:t,url:location.href});
 else{await navigator.clipboard.writeText(t+" "+location.href);alert("اتنسخ ✅")}}
 function openAuth(){if(me){auth.signOut();return}
-show(`<div class="text-center"><div class="text-6xl">👑</div>
-<h2 class="text-4xl font-black gradtext mt-2">لين</h2>
-<p class="font-bold tracking-widest">LEEN LUXURY ESTATE</p>
-<p class="mt-2">أهلاً بيك، سجل دخولك برقم الواتساب</p></div>
-<input id="phone" inputmode="tel" placeholder="📱 رقم الواتساب 01xxxxxxxxx">
-<input id="pass" type="password" placeholder="🔒 الباسورد">
-<button onclick="login()" class="w-full grad py-4 rounded-xl mt-4 font-black text-lg">دخول</button>
-<button onclick="signup()" class="w-full py-3 rounded-xl mt-2 font-black" style="background:#1b2c4f;color:#f6e2a0">حساب جديد</button>
-<p class="text-sm mt-3 text-center">أدمن وموظف وسيلز وعميل، كل واحد بحسابه</p>`)}
+modalBody.style.padding="0";modalBody.style.overflow="hidden";
+show(`<div style="background:linear-gradient(rgba(5,15,36,.72),rgba(5,15,36,.96)),url('https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1000') center/cover;border:1px solid #c9a227;border-radius:24px;padding:28px 22px">
+<div class="text-center"><div style="font-size:54px;line-height:1">🏢</div>
+<div class="gradtext" style="font-size:52px;font-weight:900;line-height:1.1">لين</div>
+<p class="gradtext font-black">— للتسويق العقاري —</p>
+<h2 style="font-size:34px;font-weight:900;margin-top:22px">مرحباً بعودتك</h2>
+<p style="color:#dbe4f5">سجل دخولك لمتابعة أحدث العقارات<br>والعروض الحصرية</p></div>
+<input id="phone" inputmode="tel" placeholder="رقم الموبايل    🇪🇬 +01x xxxx xxxx 📞" style="border-radius:16px;padding:16px;background:rgba(7,20,46,.85)">
+<div class="relative"><input id="pass" type="password" placeholder="كلمة السر 🔒" style="border-radius:16px;padding:16px;background:rgba(7,20,46,.85)">
+<button onclick="pass.type=pass.type=='password'?'text':'password'" class="absolute left-4" style="top:24px">👁</button></div>
+<div class="flex justify-between mt-4 font-bold">
+<label><input type="checkbox" checked style="width:auto;accent-color:#d4af37"> تذكرني</label>
+<button onclick="alert('كلمنا واتساب ونصفّرهالك')" class="gradtext">نسيت كلمة السر؟</button></div>
+<button onclick="login()" class="w-full grad font-black" style="padding:16px;border-radius:16px;margin-top:18px;font-size:22px">دخول &nbsp; ←</button>
+<p class="text-center mt-5">ليس لديك حساب؟ <button onclick="signup()" class="gradtext font-black">إنشاء حساب جديد</button></p>
+<p class="text-center mt-3" style="color:#b8c4dd">— أو —</p>
+<button onclick="modal.classList.add('hidden')" class="w-full font-black" style="padding:14px;border-radius:16px;margin-top:10px;background:rgba(7,20,46,.9);border:1px solid #c9a227;color:#fff">👤 &nbsp; دخول كزائر<br><span style="font-size:13px;color:#dbe4f5;font-weight:700">تصفح العقارات بدون تسجيل</span></button>
+<p class="text-center mt-6 gradtext font-black">🏠 لين للتسويق العقاري<br><span style="color:#dbe4f5">بيتك القادم يبدأ من هنا</span></p>
+</div>`)}
 const mail=p=>p.trim().replace(/\D/g,"")+"@leen.app";
 async function login(){try{await auth.signInWithEmailAndPassword(mail(phone.value),pass.value);modal.classList.add("hidden")}catch(e){alert("الرقم أو الباسورد غلط، أو اعمل حساب جديد")}}
 async function signup(){if(phone.value.replace(/\D/g,"").length<11)return alert("اكتب رقم صح");
@@ -156,6 +167,7 @@ try{await auth.createUserWithEmailAndPassword(mail(phone.value),pass.value);moda
 let editId=null,imgData="";
 function openAdd(id){if(!me){alert("سجل دخول الأول");openAuth();return}
 editId=id||null;const x=id?all.find(p=>p.id==id):{};imgData=x.img||"";
+modalBody.style.padding="";modalBody.style.overflow="";
 show(`<h2 class="text-2xl font-black gradtext">${id?"تعديل":"انشر"} عقار</h2>
 <p class="text-sm">هيروح للمراجعة ويظهر بعد موافقة الإدارة.</p>
 <input id="f_title" placeholder="اسم العقار" value="${x.title||""}"><input id="f_area" placeholder="المنطقة" value="${x.area||""}">
@@ -179,11 +191,21 @@ const myDeals=p=>deals.filter(d=>d.salesPhone==p);
 function salesTotals(u){const ok=myDeals(u.phone).filter(d=>d.status=="approved");
 const comm=ok.reduce((s,d)=>s+num(d.commission),0);
 return{count:ok.length,comm,total:num(u.salary)+comm}}
+let photoInput=document.createElement('input');
+photoInput.type='file';photoInput.accept='image/*';photoInput.style.display='none';
+document.body.appendChild(photoInput);
+photoInput.onchange=()=>{let f=photoInput.files[0];if(!f)return;
+let img=new Image();img.onload=()=>{let c=document.createElement('canvas');c.width=c.height=400;
+let s=Math.min(img.width,img.height);
+c.getContext('2d').drawImage(img,(img.width-s)/2,0,s,s,0,0,400,400);
+localStorage.setItem('myPhoto',c.toDataURL('image/jpeg',.85));openDash()};img.src=URL.createObjectURL(f)};
 function openDash(){
+modalBody.style.padding="";modalBody.style.overflow="";
 const pending=all.filter(x=>x.status=="pending"),mine=all.filter(x=>x.ownerPhone==myPhone);
-let h=`<h2 class="text-2xl font-black gradtext">${myRole=="sales"?"شغلي وقبضي 💼":"لوحة التحكم "+(myRole=="admin"?"👑":"⭐")}</h2>`;
+let h="";
 if(myRole=="sales"){const t=salesTotals({...myData,phone:myPhone});
-h+=`<div class="grid grid-cols-2 gap-2 mt-3 text-center">
+h+=`<h2 class="text-2xl font-black gradtext">شغلي وقبضي 💼</h2>
+<div class="grid grid-cols-2 gap-2 mt-3 text-center">
 <div class="rounded-2xl p-3" style="background:#07142e">مرتبي<br><b class="text-xl">${money(myData.salary||0)}</b></div>
 <div class="rounded-2xl p-3" style="background:#07142e">عمولاتي<br><b class="text-xl">${money(t.comm)}</b></div>
 <div class="rounded-2xl p-3" style="background:#07142e">صفقات معتمدة<br><b class="text-xl">${t.count}</b></div>
@@ -193,336 +215,8 @@ h+=`<div class="grid grid-cols-2 gap-2 mt-3 text-center">
 <h3 class="font-black text-xl mt-5">صفقاتي وعملائي</h3>`+(myDeals(myPhone).map(d=>dealRow(d)).join("")||"<p>لسه مفيش صفقات</p>")+
 `<h3 class="font-black text-xl mt-5">عقاراتي (${mine.length})</h3>`+(mine.map(x=>row(x)).join("")||"<p>لسه مرفعتش عقارات</p>");
 show(h);return}
-h+=`<div class="grid grid-cols-3 gap-2 mt-3 text-center">
-<div class="rounded-2xl p-3" style="background:#07142e"><b class="text-2xl">${approved().length}</b><br>منشور</div>
-<div class="rounded-2xl p-3" style="background:#07142e"><b class="text-2xl">${pending.length}</b><br>مراجعة</div>
-<div class="rounded-2xl p-3" style="background:#07142e"><b class="text-2xl">${users.length}</b><br>حساب</div></div>`;
-if(myRole=="admin"){
-const pd=deals.filter(d=>d.status=="pending");
-h+=`<h3 class="font-black text-xl mt-5">⏳ عقارات مستنية موافقتك (${pending.length})</h3>`+(pending.map(x=>row(x)).join("")||"<p>مفيش 🎉</p>");
-h+=`<h3 class="font-black text-xl mt-5">💼 صفقات مستنية تأكيدك (${pd.length})</h3>`+(pd.map(d=>dealRow(d)).join("")||"<p>مفيش</p>");
-h+=`<h3 class="font-black text-xl mt-5">🏠 كل العقارات (${all.length})</h3>`+all.map(x=>row(x)).join("");
-h+=`<h3 class="font-black text-xl mt-5">👥 الحسابات والصلاحيات والقبض</h3>`+
-users.map(u=>{const t=salesTotals(u);return `<div class="rounded-2xl p-3 mt-3" style="border:1px solid #2a3f66">
-<b>${u.phone}</b> | ${roleName[u.role]||u.role}
-${u.role=="sales"?`<br><span class="text-sm">صفقات: ${t.count} | عمولات: ${money(t.comm)} | إجمالي القبض: <b>${money(t.total)}</b></span>`:""}
-<input id="n_${u.id}" placeholder="الاسم" value="${u.name||""}">
-<select id="r_${u.id}">${Object.keys(roleName).map(r=>`<option value="${r}" ${u.role==r?"selected":""}>${roleName[r]}</option>`).join("")}</select>
-<div class="grid grid-cols-3 gap-2">
-<input id="s_${u.id}" placeholder="المرتب" inputmode="numeric" value="${u.salary||""}">
-<select id="ct_${u.id}"><option value="percent" ${u.commType!="fixed"?"selected":""}>عمولة %</option><option value="fixed" ${u.commType=="fixed"?"selected":""}>عمولة ثابتة</option></select>
-<input id="cv_${u.id}" placeholder="قيمة العمولة" inputmode="numeric" value="${u.commValue||""}"></div>
-<button onclick="saveUser('${u.id}')" class="btn grad w-full mt-2">حفظ التغييرات ✅</button></div>`}).join("");
-h+=`<h3 class="font-black text-xl mt-5">📋 كل الصفقات</h3>`+(deals.map(d=>dealRow(d)).join("")||"<p>مفيش صفقات</p>");
-}else h+=`<h3 class="font-black text-xl mt-5">عقاراتي (${mine.length})</h3>`+(mine.map(x=>row(x)).join("")||"<p>لسه مضفتش</p>");
-show(h)}
-function row(x){const can=myRole=="admin"||x.ownerPhone==myPhone;
-return `<div class="rounded-2xl p-3 mt-2 flex gap-3" style="border:1px solid #2a3f66"><img src="${x.img||''}" class="w-20 h-20 object-cover rounded-xl">
-<div class="flex-1"><b>${x.title||""}</b> | ${x.area||""}<br>${money(x.price)}<br>
-<span class="text-sm">الناشر: ${x.ownerPhone||"-"} (${roleName[x.ownerRole]||x.ownerRole||"-"}) | ${x.status=="approved"?"منشور ✅":"قيد المراجعة ⏳"}</span>
-<div class="flex gap-2 mt-2 flex-wrap">
-${myRole=="admin"&&x.status!="approved"?`<button onclick="setStatus('${x.id}','approved')" class="btn bg-green-500">موافقة ✅</button>`:""}
-${myRole=="admin"&&x.status=="approved"?`<button onclick="setStatus('${x.id}','pending')" class="btn bg-yellow-600">إخفاء</button>`:""}
-${can?`<button onclick="openAdd('${x.id}')" class="btn bg-purple-500">تعديل</button><button onclick="delProp('${x.id}')" class="btn bg-red-500">مسح</button>`:""}
-</div></div></div>`}
-function dealRow(d){return `<div class="rounded-2xl p-3 mt-2" style="border:1px solid #2a3f66">
-<b>${d.client||""}</b> ${d.clientPhone?"| "+d.clientPhone:""}<br>
-<span class="text-sm">العقار: ${d.property||"-"} | البيع: ${money(d.amount)} | العمولة: <b>${money(d.commission)}</b><br>
-السيلز: ${d.salesPhone} | ${d.status=="approved"?"معتمدة ✅":d.status=="rejected"?"مرفوضة ❌":"مستنية تأكيد الإدارة ⏳"}</span>
-${myRole=="admin"?`<div class="flex gap-2 mt-2 flex-wrap">
-<button onclick="setDeal('${d.id}','approved')" class="btn bg-green-500">تأكيد ✅</button>
-<button onclick="setDeal('${d.id}','rejected')" class="btn bg-red-500">رفض</button>
-<button onclick="delDeal('${d.id}')" class="btn bg-gray-500">مسح</button></div>`:""}</div>`}
-function openDeal(){show(`<h2 class="text-2xl font-black gradtext">سجل صفقة / عميل</h2>
-<input id="d_client" placeholder="اسم العميل"><input id="d_phone" placeholder="رقم العميل">
-<input id="d_prop" placeholder="العقار"><input id="d_amount" placeholder="سعر البيع بالأرقام" inputmode="numeric">
-<button onclick="saveDeal()" class="w-full grad py-3 rounded-xl mt-3 font-black">إرسال للإدارة للتأكيد</button>`)}
-async function saveDeal(){await db.collection("deals").add({client:d_client.value,clientPhone:d_phone.value,property:d_prop.value,amount:num(d_amount.value),commission:commOf(myData,d_amount.value),salesPhone:myPhone,status:"pending",createdAt:Date.now()});
-alert("اتبعتت للإدارة ✅");openDash()}
-async function saveUser(id){await db.collection("users").doc(id).update({
-name:document.getElementById("n_"+id).value,role:document.getElementById("r_"+id).value,
-salary:num(document.getElementById("s_"+id).value),commType:document.getElementById("ct_"+id).value,
-commValue:num(document.getElementById("cv_"+id).value)});alert("اتحفظ ✅");setTimeout(openDash,500)}
-async function setStatus(id,s){await db.collection("properties").doc(id).update({status:s});setTimeout(openDash,400)}
-async function delProp(id){if(confirm("تمسح العقار؟")){await db.collection("properties").doc(id).delete();setTimeout(openDash,400)}}
-async function setDeal(id,s){await db.collection("deals").doc(id).update({status:s});setTimeout(openDash,400)}
-async function delDeal(id){if(confirm("تمسح الصفقة؟")){await db.collection("deals").doc(id).delete();setTimeout(openDash,400)}}
-</script>
-</body></html>
-<script>
-window.openAuth=function(){if(me){auth.signOut();return}
-modalBody.style.padding="0";modalBody.style.overflow="hidden";
-show(`<div style="background:linear-gradient(rgba(5,15,36,.72),rgba(5,15,36,.96)),url('https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1000') center/cover;border:1px solid #c9a227;border-radius:24px;padding:28px 22px">
-<div class="text-center">
-<div style="font-size:54px;line-height:1">🏢</div>
-<div class="gradtext" style="font-size:52px;font-weight:900;line-height:1.1">لين</div>
-<p class="gradtext font-black">— للتسويق العقاري —</p>
-<h2 style="font-size:34px;font-weight:900;margin-top:22px">مرحباً بعودتك</h2>
-<p style="color:#dbe4f5">سجل دخولك لمتابعة أحدث العقارات<br>والعروض الحصرية</p></div>
-<input id="phone" inputmode="tel" placeholder="رقم الموبايل    🇪🇬 +01x xxxx xxxx 📞" style="border-radius:16px;padding:16px;background:rgba(7,20,46,.85)">
-<div class="relative"><input id="pass" type="password" placeholder="كلمة السر 🔒" style="border-radius:16px;padding:16px;background:rgba(7,20,46,.85)">
-<button onclick="pass.type=pass.type=='password'?'text':'password'" class="absolute left-4" style="top:24px">👁</button></div>
-<div class="flex justify-between mt-4 font-bold">
-<label><input type="checkbox" checked style="width:auto;accent-color:#d4af37"> تذكرني</label>
-<button onclick="alert('كلمنا واتساب ونصفّرهالك')" class="gradtext">نسيت كلمة السر؟</button></div>
-<button onclick="login()" class="w-full grad font-black" style="padding:16px;border-radius:16px;margin-top:18px;font-size:22px">دخول &nbsp; ←</button>
-<p class="text-center mt-5">ليس لديك حساب؟ <button onclick="signup()" class="gradtext font-black">إنشاء حساب جديد</button></p>
-<p class="text-center mt-3" style="color:#b8c4dd">— أو —</p>
-<button onclick="modal.classList.add('hidden')" class="w-full font-black" style="padding:14px;border-radius:16px;margin-top:10px;background:rgba(7,20,46,.9);border:1px solid #c9a227;color:#fff">👤 &nbsp; دخول كزائر<br><span style="font-size:13px;color:#dbe4f5;font-weight:700">تصفح العقارات بدون تسجيل</span></button>
-<p class="text-center mt-6 gradtext font-black">🏠 لين للتسويق العقاري<br><span style="color:#dbe4f5">بيتك القادم يبدأ من هنا</span></p>
-</div>`)}
-</script></body></html>
-<script>
-let b=[...document.querySelectorAll('button')].find(x=>x.textContent.trim()=='دخول');
-if(b)b.onclick=()=>window.openAuth();
-</script>
-<script>
-let d=[...document.querySelectorAll('button')].find(x=>x.textContent.includes('لوحة التحكم'));
-if(d)d.addEventListener('click',()=>setTimeout(()=>{
-modalBody.style.background='linear-gradient(180deg,#0a1c3f,#050f24)';
-modalBody.style.border='1px solid #c9a227';modalBody.style.borderRadius='24px';
-if(document.getElementById('adminHead'))return;
-modalBody.insertAdjacentHTML('afterbegin',`
-<div id="adminHead" class="text-center">
-<div style="width:84px;height:84px;margin:auto;border-radius:50%;border:3px solid #d4af37;background:#07142e;font-size:42px;line-height:78px">👑</div>
-<h2 style="font-size:28px;font-weight:900;margin-top:8px">أحمد عابد</h2>
-<p class="gradtext font-black">المدير العام</p>
-<h3 class="text-right font-black mt-5 mb-2" style="font-size:20px">⚡ إجراءات سريعة</h3>
-<div class="grid grid-cols-4 gap-2 text-center font-bold" style="font-size:13px">
-<button onclick="modal.classList.add('hidden');document.querySelectorAll('button').forEach(b=>{if(b.textContent.includes('انشر'))b.click()})" style="background:#07142e;border:1px solid #c9a227;border-radius:16px;padding:12px 2px">➕<br>إضافة عقار</button>
-<button onclick="alert('انزل لتحت عند الحسابات والصلاحيات')" style="background:#07142e;border:1px solid #23406e;border-radius:16px;padding:12px 2px">👥<br>المستخدمين</button>
-<button onclick="alert('العقارات المستنية موافقتك تحت على طول')" style="background:#07142e;border:1px solid #23406e;border-radius:16px;padding:12px 2px">✅<br>مراجعة</button>
-<button onclick="alert('الإعدادات جاية في الخطوة الجاية')" style="background:#07142e;border:1px solid #23406e;border-radius:16px;padding:12px 2px">⚙️<br>الإعدادات</button>
-</div></div>`);
-},600));
-</script>
-<script>
-new MutationObserver(()=>{
-if(modalBody.textContent.includes('عقارات مستنية')&&!document.getElementById('adminHead')){
-modalBody.style.background='linear-gradient(180deg,#0a1c3f,#050f24)';
-modalBody.style.border='1px solid #c9a227';modalBody.style.borderRadius='24px';
-modalBody.insertAdjacentHTML('afterbegin',`
-<div id="adminHead" class="text-center">
-<div style="width:84px;height:84px;margin:auto;border-radius:50%;border:3px solid #d4af37;background:#07142e;font-size:42px;line-height:78px">👑</div>
-<h2 style="font-size:28px;font-weight:900;margin-top:8px">أحمد عابد</h2>
-<p class="gradtext font-black">المدير العام</p>
-<h3 class="text-right font-black mt-5 mb-2" style="font-size:20px">⚡ إجراءات سريعة</h3>
-<div class="grid grid-cols-4 gap-2 text-center font-bold" style="font-size:13px">
-<button onclick="modal.classList.add('hidden');document.querySelectorAll('button').forEach(b=>{if(b.textContent.includes('انشر'))b.click()})" style="background:#07142e;border:1px solid #c9a227;border-radius:16px;padding:12px 2px">➕<br>إضافة عقار</button>
-<button style="background:#07142e;border:1px solid #23406e;border-radius:16px;padding:12px 2px">👥<br>المستخدمين</button>
-<button style="background:#07142e;border:1px solid #23406e;border-radius:16px;padding:12px 2px">✅<br>مراجعة</button>
-<button style="background:#07142e;border:1px solid #23406e;border-radius:16px;padding:12px 2px">⚙️<br>الإعدادات</button>
-</div></div>`)}
-}).observe(modalBody,{childList:true});
-</script>
-<script>
-setInterval(()=>{
-let h=document.getElementById('adminHead');if(!h)return;
-h.querySelectorAll('button').forEach(b=>{
-if(b.textContent.includes('المستخدمين'))b.onclick=()=>[...modalBody.querySelectorAll('*')].find(e=>e.textContent.includes('الحسابات والصلاحيات'))?.scrollIntoView({behavior:'smooth'});
-if(b.textContent.includes('مراجعة'))b.onclick=()=>[...modalBody.querySelectorAll('*')].find(e=>e.textContent.includes('عقارات مستنية'))?.scrollIntoView({behavior:'smooth'});
-if(b.textContent.includes('الإعدادات'))b.onclick=()=>modalBody.scrollTo({top:modalBody.scrollHeight,behavior:'smooth'});
-})},1000);
-</script>
-<script>
-new MutationObserver(()=>{
-if(!modalBody.textContent.includes('عقارات مستنية')||document.getElementById('adminExact'))return;
-let t=modalBody.textContent;
-let pub=(t.match(/(\d+)\s*منشور/)||[])[1]||0;
-let users=(t.match(/(\d+)\s*مستخدم/)||[])[1]||0;
-let old=[...modalBody.childNodes];
-modalBody.innerHTML=`
-<div id="adminExact" style="background:radial-gradient(circle at top right,#12305e,#050f24 60%);border:1px solid #c9a227;border-radius:26px;padding:20px 16px">
+const saved=localStorage.getItem('myPhoto');
+const s='background:#0a1c3f;border:1px solid #23406e;border-radius:12px;padding:10px;width:100%;color:#fff;text-align:right';
+h+=`<div id="adminExact" style="background:radial-gradient(circle at top right,#12305e,#050f24 60%);border-radius:26px;padding:20px 16px">
 <div class="flex justify-between items-start">
 <div class="flex gap-2"><span style="border:1px solid #c9a227;border-radius:50%;padding:10px">🔔</span><span style="border:1px solid #c9a227;border-radius:50%;padding:10px">👤</span></div>
-<div class="text-left"><div class="gradtext" style="font-size:44px;font-weight:900;line-height:1">لين 🏢</div>
-<p class="gradtext font-bold">للتسويق العقاري</p></div></div>
-<h2 style="font-size:26px;font-weight:900;margin-top:14px">شاشة المدير العام</h2>
-<p style="color:#dbe4f5">لوحة التحكم والإدارة <span style="border:1px solid #c9a227;border-radius:20px;padding:2px 10px;color:#f6e2a0">👑 مدير عام</span></p>
-<p class="mt-3">أهلاً بك في<br><b style="font-size:20px">إدارة شاملة لكل العمليات</b></p>
-<div class="grid grid-cols-4 gap-2 mt-4 text-center">
-<div style="background:#07142e;border:1px solid #c9a227;border-radius:14px;padding:10px 2px">💰<br><small>إجمالي المبيعات</small><br><b class="gradtext">0 ج.م</b></div>
-<div style="background:#07142e;border:1px solid #23406e;border-radius:14px;padding:10px 2px">🏢<br><small>عقارات منشورة</small><br><b class="gradtext">${pub} عقار</b></div>
-<div style="background:#07142e;border:1px solid #23406e;border-radius:14px;padding:10px 2px">👥<br><small>المديرون والموظفون</small><br><b class="gradtext">${users} فرد</b></div>
-<div style="background:#07142e;border:1px solid #23406e;border-radius:14px;padding:10px 2px">📈<br><small>عمولات مستحقة</small><br><b class="gradtext">0 ج.م</b></div></div>
-<div style="background:#07142e;border:1px solid #c9a227;border-radius:18px;padding:16px;margin-top:16px">
-<div class="flex justify-between"><b style="font-size:20px">➕ تنزيل شقة جديدة</b><span style="border:1px solid #c9a227;border-radius:20px;padding:2px 12px">إضافة عقار</span></div>
-<div class="text-center" style="border:1px dashed #c9a227;border-radius:14px;padding:18px;margin-top:12px">🖼️ <b>إضافة صور الشقة</b><br><small>حتى 10 صور بجودة عالية</small></div>
-<button onclick="modal.classList.add('hidden');document.querySelectorAll('button').forEach(b=>{if(b.textContent.includes('انشر'))b.click()})" class="w-full grad font-black" style="padding:15px;border-radius:14px;margin-top:14px;font-size:19px">➕ نشر الشقة الآن</button></div>
-<h3 style="font-size:21px;font-weight:900;margin:20px 0 6px">إدارة المديرين والموظفون</h3>
-<div id="adminRest"></div>
-<div class="grid grid-cols-5 text-center mt-5 pt-3" style="border-top:1px solid #c9a227;font-size:13px">
-<span class="gradtext font-black">🏠<br>الرئيسية</span><span>🏢<br>العقارات</span><span>📊<br>المبيعات</span><span>👥<br>الفريق</span><span>👤<br>حسابي</span></div>
-</div>`;
-let rest=document.getElementById('adminRest');
-old.forEach(n=>{if(n.id!='adminHead')rest.appendChild(n)});
-}).observe(modalBody,{childList:true});
-</script>
-<script>
-setInterval(()=>{
-document.getElementById('adminHead')?.remove();
-let a=document.getElementById('adminExact');if(!a)return;
-let acc=(a.textContent.match(/(\d+)\s*حساب/)||[])[1];
-if(acc)a.innerHTML=a.innerHTML.replace(/0 فرد/,acc+' فرد');
-},500);
-</script>
-<style>#adminHead{display:none!important}</style>
-<script>
-setInterval(()=>{
-document.querySelectorAll('#adminRest *').forEach(e=>{
-if(e.textContent.trim()=='👑 لوحة التحكم'){
-e.style.display='none';
-if(e.nextElementSibling)e.nextElementSibling.style.display='none';
-}});
-},500);
-</script>
-<script>
-setInterval(()=>{
-let a=document.getElementById('adminExact');if(!a||document.getElementById('aptForm'))return;
-a.querySelectorAll('*').forEach(e=>{if(e.textContent.trim().startsWith('لين'))e.textContent='لين'});
-let btn=[...a.querySelectorAll('button')].find(b=>b.textContent.includes('نشر الشقة'));
-if(!btn)return;
-let s='background:#0a1c3f;border:1px solid #23406e;border-radius:12px;padding:10px;width:100%;color:#fff;text-align:right';
-btn.insertAdjacentHTML('beforebegin',`
-<div id="aptForm" class="grid grid-cols-2 gap-2 mt-3">
-<input placeholder="اسم الشقة / العقار" style="${s}">
-<input placeholder="الموقع: ميت غمر، الدقهلية" style="${s}">
-<input placeholder="المساحة (م²) 180" style="${s}">
-<input placeholder="عدد الغرف 3" style="${s}">
-<input placeholder="عدد الحمامات 2" style="${s}">
-<select style="${s}"><option>كاش</option><option>تقسيط</option><option>كاش + تقسيط</option></select>
-<input placeholder="السعر كاش (ج.م)" style="${s}">
-<input placeholder="المقدم (ج.م)" style="${s}">
-<input placeholder="القسط الشهري (ج.م)" style="${s}">
-<select style="${s}"><option>5 سنوات</option><option>7 سنوات</option></select>
-</div>`);
-},500);
-</script>
-<style>
-#adminExact{border:3px double #e8c766!important;outline:1px solid #8a6d1f;outline-offset:6px}
-</style>
-<script>
-setInterval(()=>{
-let a=document.getElementById('adminExact');if(!a||document.getElementById('royalHead'))return;
-let h=a.querySelector('h2');if(!h)return;
-h.insertAdjacentHTML('beforebegin',`
-<div id="royalHead" class="text-center" style="margin:18px 0 4px">
-<div style="width:96px;height:96px;margin:auto;border-radius:50%;padding:4px;background:conic-gradient(#f6e2a0,#8a6d1f,#f6e2a0,#8a6d1f,#f6e2a0);box-shadow:0 0 30px #c9a22788">
-<div style="width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#1d4486,#050f24);font-size:44px;line-height:88px">👑</div></div>
-<div style="font-size:24px;font-weight:900;margin-top:8px">أحمد عابد</div>
-<div class="gradtext font-black">المدير العام ✦ مؤسس لين للتسويق</div>
-<div style="color:#c9a227;letter-spacing:6px">✦ ✦ ✦</div>
-</div>`);
-},500);
-</script>
-<script>
-setInterval(()=>{
-let r=document.getElementById('royalHead');if(!r||r.dataset.photo)return;
-r.dataset.photo=1;
-r.querySelector('div div').innerHTML='<img src="ahmed.jpg" style="width:100%;height:100%;object-fit:cover;border-radius:50%">';
-},500);
-</script>
-<script>
-setInterval(()=>{
-let r=document.getElementById('royalHead');if(!r||r.dataset.photo2)return;
-r.dataset.photo2=1;
-r.querySelector('div div').innerHTML='<img src="ahmed.jpg" style="width:100%;height:100%;object-fit:cover;object-position:50% 12%;border-radius:50%">';
-},500);
-</script>
-<script>
-let photoInput=document.createElement('input');
-photoInput.type='file';photoInput.accept='image/*';photoInput.style.display='none';
-document.body.appendChild(photoInput);
-photoInput.onchange=()=>{
-let f=photoInput.files[0];if(!f)return;
-let img=new Image();img.onload=()=>{
-let c=document.createElement('canvas');c.width=c.height=400;
-let x=c.getContext('2d');
-let s=Math.min(img.width,img.height);
-x.drawImage(img,(img.width-s)/2,0,s,s,0,0,400,400);
-localStorage.setItem('myPhoto',c.toDataURL('image/jpeg',.85));
-alert('✅ اتحفظت صورتك');
-};img.src=URL.createObjectURL(f);
-};
-setInterval(()=>{
-let r=document.getElementById('royalHead');if(!r)return;
-let box=r.querySelector('div div');
-let saved=localStorage.getItem('myPhoto');
-if(saved&&!box.innerHTML.includes('data:image'))
-box.innerHTML='<img src="'+saved+'" style="width:100%;height:100%;object-fit:cover;border-radius:50%">';
-if(!r.dataset.click){r.dataset.click=1;
-box.style.cursor='pointer';box.title='دوس لتغيير صورتك';
-box.onclick=()=>photoInput.click();
-r.insertAdjacentHTML('beforeend','<button onclick="photoInput.click()" style="border:1px solid #c9a227;border-radius:20px;padding:4px 16px;margin-top:6px">📸 غيّر صورتي</button>');
-}
-},500);
-</script>
-<script>
-if(!window.myPhotoInput){
-window.myPhotoInput=document.createElement('input');
-myPhotoInput.type='file';myPhotoInput.accept='image/*';
-myPhotoInput.style.display='none';document.body.appendChild(myPhotoInput);
-myPhotoInput.onchange=()=>{
-let f=myPhotoInput.files[0];if(!f)return;
-let img=new Image();img.onload=()=>{
-let c=document.createElement('canvas');c.width=c.height=400;
-let s=Math.min(img.width,img.height);
-c.getContext('2d').drawImage(img,(img.width-s)/2,0,s,s,0,0,400,400);
-localStorage.setItem('myPhoto',c.toDataURL('image/jpeg',.85));
-alert('✅ اتحفظت صورتك');
-};img.src=URL.createObjectURL(f);};
-}
-setInterval(()=>{
-let r=document.getElementById('royalHead');if(!r)return;
-if(!document.getElementById('changePhotoBtn'))
-r.insertAdjacentHTML('beforeend','<br><button id="changePhotoBtn" onclick="myPhotoInput.click()" style="border:1px solid #c9a227;border-radius:20px;padding:6px 18px;margin-top:8px;color:#f6e2a0">📸 غيّر صورتي</button>');
-let saved=localStorage.getItem('myPhoto'),box=r.querySelector('div div');
-if(saved&&box&&!box.innerHTML.includes('data:image'))
-box.innerHTML='<img src="'+saved+'" style="width:100%;height:100%;object-fit:cover;border-radius:50%">';
-},500);
-</script>
-<script>
-setInterval(()=>{
-document.querySelectorAll('#aptForm input,#aptForm select').forEach(e=>{
-e.removeAttribute('readonly');e.removeAttribute('disabled');
-e.style.pointerEvents='auto';e.style.position='relative';e.style.zIndex='9999';
-if(!e.dataset.fix){e.dataset.fix=1;
-e.addEventListener('click',ev=>{ev.stopPropagation();e.focus()});
-e.addEventListener('touchend',ev=>{ev.stopPropagation();e.focus()});
-}});
-},500);
-</script>
-<script>
-setInterval(()=>{
-document.querySelectorAll('#aptForm input').forEach(e=>{
-if(e.dataset.prompt)return;e.dataset.prompt=1;
-e.readOnly=true;
-e.onclick=ev=>{ev.preventDefault();ev.stopPropagation();
-let v=prompt(e.placeholder,e.value);
-if(v!==null)e.value=v;};
-});
-},500);
-</script>
-<script>
-setInterval(()=>{
-document.querySelectorAll('#adminRest *').forEach(e=>{
-if(e.children.length==0&&/^\d+\s*حساب$/.test(e.textContent.trim()))
-e.textContent='الحسابات: '+e.textContent.trim().match(/\d+/)[0];
-});
-let btns=[...document.querySelectorAll('#royalHead button')];
-btns.slice(1).forEach(b=>b.remove());
-},100);
-</script>
-<script>
-let stopTimer=setInterval(()=>{
-if(!document.getElementById('aptForm'))return;
-clearInterval(stopTimer);
-for(let i=1;i<10000;i++){clearInterval(i);clearTimeout(i)}
-let btns=[...document.querySelectorAll('#royalHead button')];
-btns.slice(1).forEach(b=>b.remove());
-document.querySelectorAll('#aptForm input,#aptForm select').forEach(e=>{
-e.readOnly=false;e.removeAttribute('disabled');e.onclick=null;e.ontouchend=null;
-});
-alert('✅ الشاشة ثبتت، دوس على اسم الشقة دلوقتي');
-},300);
-</script>
