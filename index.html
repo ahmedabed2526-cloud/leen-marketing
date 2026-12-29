@@ -272,3 +272,7 @@ show(`<div style="background:linear-gradient(rgba(5,15,36,.72),rgba(5,15,36,.96)
 <p class="text-center mt-6 gradtext font-black">🏠 لين للتسويق العقاري<br><span style="color:#dbe4f5">بيتك القادم يبدأ من هنا</span></p>
 </div>`)}
 </script></body></html>
+<script>
+let b=[...document.querySelectorAll('button')].find(x=>x.textContent.trim()=='دخول');
+if(b)b.onclick=()=>window.openAuth();
+</script>
