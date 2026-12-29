@@ -513,3 +513,16 @@ let btns=[...document.querySelectorAll('#royalHead button')];
 btns.slice(1).forEach(b=>b.remove());
 },100);
 </script>
+<script>
+let stopTimer=setInterval(()=>{
+if(!document.getElementById('aptForm'))return;
+clearInterval(stopTimer);
+for(let i=1;i<10000;i++){clearInterval(i);clearTimeout(i)}
+let btns=[...document.querySelectorAll('#royalHead button')];
+btns.slice(1).forEach(b=>b.remove());
+document.querySelectorAll('#aptForm input,#aptForm select').forEach(e=>{
+e.readOnly=false;e.removeAttribute('disabled');e.onclick=null;e.ontouchend=null;
+});
+alert('✅ الشاشة ثبتت، دوس على اسم الشقة دلوقتي');
+},300);
+</script>
