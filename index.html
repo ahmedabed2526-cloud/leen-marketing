@@ -481,4 +481,15 @@ if(saved&&box&&!box.innerHTML.includes('data:image'))
 box.innerHTML='<img src="'+saved+'" style="width:100%;height:100%;object-fit:cover;border-radius:50%">';
 },500);
 </script>
+<script>
+setInterval(()=>{
+document.querySelectorAll('#aptForm input,#aptForm select').forEach(e=>{
+e.removeAttribute('readonly');e.removeAttribute('disabled');
+e.style.pointerEvents='auto';e.style.position='relative';e.style.zIndex='9999';
+if(!e.dataset.fix){e.dataset.fix=1;
+e.addEventListener('click',ev=>{ev.stopPropagation();e.focus()});
+e.addEventListener('touchend',ev=>{ev.stopPropagation();e.focus()});
+}});
+},500);
+</script>
 
