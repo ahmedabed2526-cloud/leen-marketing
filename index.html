@@ -429,4 +429,32 @@ r.dataset.photo2=1;
 r.querySelector('div div').innerHTML='<img src="ahmed.jpg" style="width:100%;height:100%;object-fit:cover;object-position:50% 12%;border-radius:50%">';
 },500);
 </script>
+<script>
+let photoInput=document.createElement('input');
+photoInput.type='file';photoInput.accept='image/*';photoInput.style.display='none';
+document.body.appendChild(photoInput);
+photoInput.onchange=()=>{
+let f=photoInput.files[0];if(!f)return;
+let img=new Image();img.onload=()=>{
+let c=document.createElement('canvas');c.width=c.height=400;
+let x=c.getContext('2d');
+let s=Math.min(img.width,img.height);
+x.drawImage(img,(img.width-s)/2,0,s,s,0,0,400,400);
+localStorage.setItem('myPhoto',c.toDataURL('image/jpeg',.85));
+alert('✅ اتحفظت صورتك');
+};img.src=URL.createObjectURL(f);
+};
+setInterval(()=>{
+let r=document.getElementById('royalHead');if(!r)return;
+let box=r.querySelector('div div');
+let saved=localStorage.getItem('myPhoto');
+if(saved&&!box.innerHTML.includes('data:image'))
+box.innerHTML='<img src="'+saved+'" style="width:100%;height:100%;object-fit:cover;border-radius:50%">';
+if(!r.dataset.click){r.dataset.click=1;
+box.style.cursor='pointer';box.title='دوس لتغيير صورتك';
+box.onclick=()=>photoInput.click();
+r.insertAdjacentHTML('beforeend','<button onclick="photoInput.click()" style="border:1px solid #c9a227;border-radius:20px;padding:4px 16px;margin-top:6px">📸 غيّر صورتي</button>');
+}
+},500);
+</script>
 
