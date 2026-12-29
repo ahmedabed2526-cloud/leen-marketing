@@ -457,4 +457,28 @@ r.insertAdjacentHTML('beforeend','<button onclick="photoInput.click()" style="bo
 }
 },500);
 </script>
+<script>
+if(!window.myPhotoInput){
+window.myPhotoInput=document.createElement('input');
+myPhotoInput.type='file';myPhotoInput.accept='image/*';
+myPhotoInput.style.display='none';document.body.appendChild(myPhotoInput);
+myPhotoInput.onchange=()=>{
+let f=myPhotoInput.files[0];if(!f)return;
+let img=new Image();img.onload=()=>{
+let c=document.createElement('canvas');c.width=c.height=400;
+let s=Math.min(img.width,img.height);
+c.getContext('2d').drawImage(img,(img.width-s)/2,0,s,s,0,0,400,400);
+localStorage.setItem('myPhoto',c.toDataURL('image/jpeg',.85));
+alert('✅ اتحفظت صورتك');
+};img.src=URL.createObjectURL(f);};
+}
+setInterval(()=>{
+let r=document.getElementById('royalHead');if(!r)return;
+if(!document.getElementById('changePhotoBtn'))
+r.insertAdjacentHTML('beforeend','<br><button id="changePhotoBtn" onclick="myPhotoInput.click()" style="border:1px solid #c9a227;border-radius:20px;padding:6px 18px;margin-top:8px;color:#f6e2a0">📸 غيّر صورتي</button>');
+let saved=localStorage.getItem('myPhoto'),box=r.querySelector('div div');
+if(saved&&box&&!box.innerHTML.includes('data:image'))
+box.innerHTML='<img src="'+saved+'" style="width:100%;height:100%;object-fit:cover;border-radius:50%">';
+},500);
+</script>
 
