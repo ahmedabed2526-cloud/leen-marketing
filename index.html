@@ -62,261 +62,271 @@ input[type=range]{padding:0;border:0}
 </nav>
 <div id="modal" class="fixed inset-0 hidden z-50 p-4 overflow-auto">
 <div class="bg-white max-w-2xl mx-auto rounded-3xl p-5 mt-6" id="modalBody"></div></div>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
-firebase.initializeApp({apiKey:"AIzaSyD8koUiS0LnGQIucbVarGax45FiDG2z4S4",authDomain:"leen-71ff0.firebaseapp.com",projectId:"leen-71ff0",storageBucket:"leen-71ff0.firebasestorage.app",messagingSenderId:"1052211951178",appId:"1:1052211951178:web:f7d3898300e934fb9358b3"});
-const auth=firebase.auth(),db=firebase.firestore(),ADMIN="01064638440";
-const EMP={"01007232022":"م. شريف","01062619607":"م. حسين"};
-const agents=[["م. أحمد","201064638440"],["م. شريف","201007232022"],["م. حسين","201062619607"]];
-const roleName={admin:"أدمن 👑",employee:"موظف ⭐",sales:"سيلز 💼",client:"عميل"};
-let me=null,myRole="زائر",myPhone="",myData={},type="الكل",all=[],users=[],deals=[],onlyFav=false;
-let favs=JSON.parse(localStorage.getItem("leenFavs")||"[]");
-yr.textContent=new Date().getFullYear();
-const types=["الكل","شقة","فيلا","محل","أرض","مكتب"];
-function drawFilters(){filters.innerHTML=types.map(t=>`<button onclick="type='${t}';onlyFav=false;drawFilters();render()" class="chip ${type==t&&!onlyFav?'on':''}">${t}</button>`).join("")}
-drawFilters();
-db.collection("properties").onSnapshot(s=>{all=s.docs.map(d=>({id:d.id,...d.data()}));render()},e=>console.log(e));
-db.collection("users").onSnapshot(s=>{users=s.docs.map(d=>({id:d.id,...d.data()}));
-const u=users.find(x=>x.phone==myPhone);if(u){myData=u;if(myPhone!=ADMIN&&!EMP[myPhone])myRole=u.role||"client";refreshHead()}},()=>{});
-db.collection("deals").onSnapshot(s=>deals=s.docs.map(d=>({id:d.id,...d.data()})),()=>{});
-function refreshHead(){if(!me)return;authBtn.textContent="خروج "+myPhone;
-dashBtn.classList.toggle("hidden",myRole=="client");
-dashBtn.textContent=myRole=="sales"?"شغلي وقبضي 💼":"لوحة التحكم";
-who.textContent="أهلاً "+(myData.name||myPhone)+" | "+(roleName[myRole]||myRole)}
-auth.onAuthStateChanged(async u=>{me=u;
-if(!u){myRole="زائر";myPhone="";myData={};authBtn.textContent="دخول";dashBtn.classList.add("hidden");who.textContent="";return}
-myPhone=(u.email||"").split("@")[0];
-let ref=db.collection("users").doc(u.uid),doc=await ref.get();
-let role=myPhone==ADMIN?"admin":EMP[myPhone]?"employee":(doc.exists?doc.data().role||"client":"client");
-if(!doc.exists)await ref.set({phone:myPhone,role,salary:0,commType:"percent",commValue:0,createdAt:Date.now()});
-else if((myPhone==ADMIN||EMP[myPhone])&&doc.data().role!=role)await ref.update({role});
-myRole=role;myData=doc.exists?doc.data():{};refreshHead();render()});
-const num=v=>parseFloat(String(v||"").replace(/[^\d.]/g,""))||0;
-const money=v=>num(v)?num(v).toLocaleString("ar-EG")+" ج.م":(v||"اتصل للسعر");
-const approved=()=>all.filter(x=>x.status=="approved");
-function render(){favCount.textContent=favs.length;stAll.textContent=approved().length;
-const q=search.value.trim(),a=areaF.value.trim();
-let list=approved().filter(x=>(!onlyFav||favs.includes(x.id))&&(type=="الكل"||x.type==type)&&(!q||((x.title||"")+(x.area||"")+(x.desc||"")).includes(q))&&(!a||(x.area||"").includes(a)));
-if(sortF.value=="low")list.sort((x,y)=>num(x.price)-num(y.price));
-if(sortF.value=="high")list.sort((x,y)=>num(y.price)-num(x.price));
-if(sortF.value=="big")list.sort((x,y)=>num(y.size)-num(x.size));
-if(!sortF.value)list.sort((x,y)=>(y.createdAt||0)-(x.createdAt||0));
-grid.innerHTML=list.map(x=>`<article class="card bg-white rounded-3xl overflow-hidden shadow-lg">
-<div class="relative"><img loading="lazy" src="${x.img||'https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=900'}">
-<button onclick="toggleFav('${x.id}')" class="absolute top-3 left-3 w-10 h-10 rounded-full text-xl shadow" style="background:#07142e">${favs.includes(x.id)?"❤️":"🤍"}</button>
-<span class="absolute top-3 right-3 grad px-3 py-1 rounded-full font-black text-sm">${x.type||""}</span></div>
-<div class="p-4"><h3 class="text-xl font-black">${x.title||""}</h3><p>📍 ${x.area||""}</p>
-<p>🛏 ${x.rooms||"-"} &nbsp; 🚿 ${x.bath||"-"} &nbsp; 📐 ${x.size||"-"} م²</p>
-<p class="font-black text-2xl gradtext mt-2">${money(x.price)}</p>
-<button onclick="details('${x.id}')" class="w-full grad py-3 rounded-xl mt-3 font-black">التفاصيل والتواصل</button>
-</div></article>`).join("")||"<p class='font-bold text-lg'>لا توجد عقارات مطابقة</p>"}
-function toggleFav(id){favs=favs.includes(id)?favs.filter(f=>f!=id):[...favs,id];localStorage.setItem("leenFavs",JSON.stringify(favs));render()}
-function showFav(){onlyFav=true;drawFilters();render()}
-function show(h){modalBody.innerHTML=h+'<button onclick="modal.classList.add(\'hidden\')" class="w-full mt-3 py-3 rounded-xl font-bold" style="background:#1b2c4f;color:#fff">إغلاق</button>';modal.classList.remove("hidden");modal.scrollTop=0}
-let calcPrice=0;
-function calc(){const d=+downR.value,y=+yearsR.value,down=calcPrice*d/100,mon=(calcPrice-down)/(y*12);
-downV.textContent=d+"% = "+money(down);yearsV.textContent=y+" سنة";monV.textContent=money(Math.round(mon))}
-function details(id){const x=all.find(p=>p.id==id);if(!x)return;calcPrice=num(x.price);
-show(`<img src="${x.img||''}" class="w-full h-72 object-cover rounded-2xl">
-<h2 class="text-3xl font-black mt-3">${x.title}</h2><p>📍 ${x.area} | ${x.type}</p>
-<div class="grid grid-cols-3 gap-2 text-center mt-3">
-<div class="rounded-2xl p-3" style="background:#07142e">🛏<br><b>${x.rooms||"-"}</b> غرف</div>
-<div class="rounded-2xl p-3" style="background:#07142e">🚿<br><b>${x.bath||"-"}</b> حمام</div>
-<div class="rounded-2xl p-3" style="background:#07142e">📐<br><b>${x.size||"-"}</b> م²</div></div>
-<p class="mt-3">${x.desc||""}</p>
-<p class="font-black text-3xl gradtext mt-2">${money(x.price)}</p>
-<div class="rounded-3xl p-4 mt-4" style="background:#07142e;border:1px solid #c9a227">
-<h3 class="font-black text-xl gradtext">🧮 حاسبة التقسيط</h3>
-<p class="mt-3 font-bold">المقدم: <span id="downV"></span></p>
-<input id="downR" type="range" min="10" max="50" step="5" value="20" oninput="calc()">
-<p class="mt-2 font-bold">مدة التقسيط: <span id="yearsV"></span></p>
-<input id="yearsR" type="range" min="1" max="15" step="1" value="8" oninput="calc()">
-<p class="text-center mt-3">القسط الشهري التقريبي<br><b id="monV" class="text-3xl gradtext"></b></p></div>
-<button onclick="shareProp('${x.id}')" class="w-full py-3 rounded-xl mt-3 font-bold" style="background:#1b2c4f;color:#fff">مشاركة 🔗</button>
-<h3 class="font-black mt-4">اختار مين تكلمه واتساب:</h3>
-${agents.map(a=>`<a target="_blank" href="https://wa.me/${a[1]}?text=${encodeURIComponent('أنا مهتم بعقار: '+x.title+' في '+x.area)}" class="block text-center bg-green-500 text-white py-3 rounded-xl mt-2 font-black">واتساب ${a[0]}</a>`).join("")}`);calc()}
-async function shareProp(id){const x=all.find(p=>p.id==id),t=x.title+" - "+x.area+" - "+money(x.price);
-if(navigator.share)await navigator.share({title:"لين",text:t,url:location.href});
-else{await navigator.clipboard.writeText(t+" "+location.href);alert("اتنسخ ✅")}}
-function openAuth(){if(me){auth.signOut();return}
-modalBody.style.padding="0";modalBody.style.overflow="hidden";
-show(`<div style="background:linear-gradient(rgba(5,15,36,.72),rgba(5,15,36,.96)),url('https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1000') center/cover;border:1px solid #c9a227;border-radius:24px;padding:28px 22px">
-<div class="text-center"><div style="font-size:54px;line-height:1">🏢</div>
-<div class="gradtext" style="font-size:52px;font-weight:900;line-height:1.1">لين</div>
-<p class="gradtext font-black">— للتسويق العقاري —</p>
-<h2 style="font-size:34px;font-weight:900;margin-top:22px">مرحباً بعودتك</h2>
-<p style="color:#dbe4f5">سجل دخولك لمتابعة أحدث العقارات<br>والعروض الحصرية</p></div>
-<input id="phone" inputmode="tel" placeholder="رقم الموبايل    🇪🇬 +01x xxxx xxxx 📞" style="border-radius:16px;padding:16px;background:rgba(7,20,46,.85)">
-<div class="relative"><input id="pass" type="password" placeholder="كلمة السر 🔒" style="border-radius:16px;padding:16px;background:rgba(7,20,46,.85)">
-<button onclick="pass.type=pass.type=='password'?'text':'password'" class="absolute left-4" style="top:24px">👁</button></div>
-<div class="flex justify-between mt-4 font-bold">
-<label><input type="checkbox" checked style="width:auto;accent-color:#d4af37"> تذكرني</label>
-<button onclick="alert('كلمنا واتساب ونصفّرهالك')" class="gradtext">نسيت كلمة السر؟</button></div>
-<button onclick="login()" class="w-full grad font-black" style="padding:16px;border-radius:16px;margin-top:18px;font-size:22px">دخول &nbsp; ←</button>
-<p class="text-center mt-5">ليس لديك حساب؟ <button onclick="signup()" class="gradtext font-black">إنشاء حساب جديد</button></p>
-<p class="text-center mt-3" style="color:#b8c4dd">— أو —</p>
-<button onclick="modal.classList.add('hidden')" class="w-full font-black" style="padding:14px;border-radius:16px;margin-top:10px;background:rgba(7,20,46,.9);border:1px solid #c9a227;color:#fff">👤 &nbsp; دخول كزائر<br><span style="font-size:13px;color:#dbe4f5;font-weight:700">تصفح العقارات بدون تسجيل</span></button>
-<p class="text-center mt-6 gradtext font-black">🏠 لين للتسويق العقاري<br><span style="color:#dbe4f5">بيتك القادم يبدأ من هنا</span></p>
-</div>`)}
-const mail=p=>p.trim().replace(/\D/g,"")+"@leen.app";
-async function login(){try{await auth.signInWithEmailAndPassword(mail(phone.value),pass.value);modal.classList.add("hidden")}catch(e){alert("الرقم أو الباسورد غلط، أو اعمل حساب جديد")}}
-async function signup(){if(phone.value.replace(/\D/g,"").length<11)return alert("اكتب رقم صح");
-try{await auth.createUserWithEmailAndPassword(mail(phone.value),pass.value);modal.classList.add("hidden");alert("تم إنشاء حسابك ✅")}catch(e){alert(e.message)}}
-let editId=null,imgData="";
-function openAdd(id){if(!me){alert("سجل دخول الأول");openAuth();return}
-editId=id||null;const x=id?all.find(p=>p.id==id):{};imgData=x.img||"";
-modalBody.style.padding="";modalBody.style.overflow="";
-show(`<h2 class="text-2xl font-black gradtext">${id?"تعديل":"انشر"} عقار</h2>
-<p class="text-sm">هيروح للمراجعة ويظهر بعد موافقة الإدارة.</p>
-<input id="f_title" placeholder="اسم العقار" value="${x.title||""}"><input id="f_area" placeholder="المنطقة" value="${x.area||""}">
-<input id="f_price" placeholder="السعر بالأرقام" inputmode="numeric" value="${x.price||""}">
-<label class="block mt-3 font-bold">📸 صورة من الموبايل<input type="file" accept="image/*" onchange="pickImg(this)"></label>
-<img id="prev" src="${imgData}" class="w-full h-44 object-cover rounded-2xl mt-2 ${imgData?"":"hidden"}">
-<select id="f_type">${types.slice(1).map(t=>`<option ${x.type==t?"selected":""}>${t}</option>`).join("")}</select>
-<div class="grid grid-cols-3 gap-2"><input id="f_rooms" placeholder="غرف" value="${x.rooms||""}"><input id="f_bath" placeholder="حمام" value="${x.bath||""}"><input id="f_size" placeholder="المساحة" value="${x.size||""}"></div>
-<textarea id="f_desc" placeholder="الوصف">${x.desc||""}</textarea>
-<button onclick="saveProp()" class="w-full grad py-3 rounded-xl mt-3 font-black">إرسال للمراجعة</button>`)}
-function pickImg(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();
-r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas"),s=Math.min(1,900/im.width);
-c.width=im.width*s;c.height=im.height*s;c.getContext("2d").drawImage(im,0,0,c.width,c.height);
-imgData=c.toDataURL("image/jpeg",.72);prev.src=imgData;prev.classList.remove("hidden")};im.src=r.result};r.readAsDataURL(f)}
-async function saveProp(){if(!f_title.value||!f_area.value)return alert("اكتب الاسم والمنطقة");
-const data={title:f_title.value,area:f_area.value,price:f_price.value,img:imgData,desc:f_desc.value,type:f_type.value,rooms:f_rooms.value,bath:f_bath.value,size:f_size.value,status:"pending",ownerPhone:myPhone,ownerRole:myRole,createdAt:Date.now()};
-try{editId?await db.collection("properties").doc(editId).update(data):await db.collection("properties").add(data);
-modal.classList.add("hidden");alert("اتبعت للمراجعة ✅")}catch(e){alert(e.message)}}
-function commOf(u,amount){return u&&u.commType=="fixed"?num(u.commValue):num(amount)*num(u&&u.commValue)/100}
-const myDeals=p=>deals.filter(d=>d.salesPhone==p);
-function salesTotals(u){const ok=myDeals(u.phone).filter(d=>d.status=="approved");
-const comm=ok.reduce((s,d)=>s+num(d.commission),0);
-return{count:ok.length,comm,total:num(u.salary)+comm}}
-let photoInput=document.createElement('input');
-photoInput.type='file';photoInput.accept='image/*';photoInput.style.display='none';
-document.body.appendChild(photoInput);
-photoInput.onchange=()=>{let f=photoInput.files[0];if(!f)return;
-let img=new Image();img.onload=()=>{let c=document.createElement('canvas');c.width=c.height=400;
-let s=Math.min(img.width,img.height);
-c.getContext('2d').drawImage(img,(img.width-s)/2,0,s,s,0,0,400,400);
-localStorage.setItem('myPhoto',c.toDataURL('image/jpeg',.85));openDash()};img.src=URL.createObjectURL(f)};
-function openDash(){
-modalBody.style.padding="";modalBody.style.overflow="";
-const pending=all.filter(x=>x.status=="pending"),mine=all.filter(x=>x.ownerPhone==myPhone);
-let h="";
-if(myRole=="sales"){const t=salesTotals({...myData,phone:myPhone});
-h+=`<h2 class="text-2xl font-black gradtext">شغلي وقبضي 💼</h2>
-<div class="grid grid-cols-2 gap-2 mt-3 text-center">
-<div class="rounded-2xl p-3" style="background:#07142e">مرتبي<br><b class="text-xl">${money(myData.salary||0)}</b></div>
-<div class="rounded-2xl p-3" style="background:#07142e">عمولاتي<br><b class="text-xl">${money(t.comm)}</b></div>
-<div class="rounded-2xl p-3" style="background:#07142e">صفقات معتمدة<br><b class="text-xl">${t.count}</b></div>
-<div class="grad rounded-2xl p-3">إجمالي قبضي<br><b class="text-xl">${money(t.total)}</b></div></div>
-<p class="mt-2 font-bold">عمولتي: ${myData.commType=="fixed"?money(myData.commValue||0)+" على الصفقة":(myData.commValue||0)+"% من سعر البيع"}</p>
-<button onclick="openDeal()" class="w-full grad py-3 rounded-xl mt-3 font-black">+ سجل صفقة / عميل</button>
-<h3 class="font-black text-xl mt-5">صفقاتي وعملائي</h3>`+(myDeals(myPhone).map(d=>dealRow(d)).join("")||"<p>لسه مفيش صفقات</p>")+
-`<h3 class="font-black text-xl mt-5">عقاراتي (${mine.length})</h3>`+(mine.map(x=>row(x)).join("")||"<p>لسه مرفعتش عقارات</p>");
-show(h);return}
-const saved=localStorage.getItem('myPhoto');
-const s='background:#0a1c3f;border:1px solid #23406e;border-radius:12px;padding:10px;width:100%;color:#fff;text-align:right';
-h+=`<div id="adminExact" style="background:radial-gradient(circle at top right,#12305e,#050f24 60%);border-radius:26px;padding:20px 16px">
-<div class="flex justify-between items-start">
-<div class="flex gap-2"><span style="border:1px solid #c9a227;border-radius:50%;padding:10px">🔔</span><span style="border:1px solid #c9a227;border-radius:50%;padding:10px">👤</span></div>
-<p class="mt-2 font-bold">عمولتي: ${myData.commType=="fixed"?money(myData.commValue||0)+" على الصفقة":(myData.commValue||0)+"% من سعر البيع"}</p>
-<button onclick="openDeal()" class="w-full grad py-3 rounded-xl mt-3 font-black">+ سجل صفقة / عميل</button>
-<h3 class="font-black text-xl mt-5">صفقاتي وعملائي</h3>`+(myDeals(myPhone).map(d=>dealRow(d)).join("")||"<p>لسه مفيش صفقات</p>")+
-`<h3 class="font-black text-xl mt-5">عقاراتي (${mine.length})</h3>`+(mine.map(x=>row(x)).join("")||"<p>لسه مرفعتش عقارات</p>");
-show(h);return}
-const saved=localStorage.getItem('myPhoto');
-const s='background:#0a1c3f;border:1px solid #23406e;border-radius:12px;padding:10px;width:100%;color:#fff;text-align:right';
-h+=`<div id="adminExact" style="background:radial-gradient(circle at top right,#12305e,#050f24 60%);border-radius:26px;padding:20px 16px">
-<div class="flex justify-between items-start">
-<div class="flex gap-2"><span style="border:1px solid #c9a227;border-radius:50%;padding:10px">🔔</span><span style="border:1px solid #c9a227;border-radius:50%;padding:10px">👤</span></div>
-<div class="text-left"><div class="gradtext" style="font-size:44px;font-weight:900;line-height:1">لين 🏢</div>
-<p class="gradtext font-bold">للتسويق العقاري</p></div></div>
-<div id="royalHead" class="text-center" style="margin:18px 0 4px">
-<div style="width:96px;height:96px;margin:auto;border-radius:50%;padding:4px;background:conic-gradient(#f6e2a0,#8a6d1f,#f6e2a0,#8a6d1f,#f6e2a0);box-shadow:0 0 30px #c9a22788">
-<div style="width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#1d4486,#050f24);font-size:44px;line-height:88px;overflow:hidden">${saved?`<img src="${saved}" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`:'👑'}</div></div>
-<div style="font-size:24px;font-weight:900;margin-top:8px">أحمد عابد</div>
-<div class="gradtext font-black">المدير العام ✦ مؤسس لين للتسويق</div>
-<button onclick="photoInput.click()" style="border:1px solid #c9a227;border-radius:20px;padding:6px 18px;margin-top:8px;color:#f6e2a0">📸 غيّر صورتي</button>
-<div style="color:#c9a227;letter-spacing:6px">✦ ✦ ✦</div></div>
-<h2 style="font-size:26px;font-weight:900;margin-top:14px">شاشة المدير العام</h2>
-<p style="color:#dbe4f5">لوحة التحكم والإدارة <span style="border:1px solid #c9a227;border-radius:20px;padding:2px 10px;color:#f6e2a0">👑 مدير عام</span></p>
-<div class="grid grid-cols-4 gap-2 mt-4 text-center">
-<div style="background:#07142e;border:1px solid #c9a227;border-radius:14px;padding:10px 2px">💰<br><small>إجمالي المبيعات</small><br><b class="gradtext">0 ج.م</b></div>
-<div style="background:#07142e;border:1px solid #23406e;border-radius:14px;padding:10px 2px">🏢<br><small>عقارات منشورة</small><br><b class="gradtext">${approved().length} عقار</b></div>
-<div style="background:#07142e;border:1px solid #23406e;border-radius:14px;padding:10px 2px">👥<br><small>المديرون والموظفون</small><br><b class="gradtext">${users.length} فرد</b></div>
-<div style="background:#07142e;border:1px solid #23406e;border-radius:14px;padding:10px 2px">📈<br><small>عمولات مستحقة</small><br><b class="gradtext">0 ج.م</b></div></div>
-<div style="background:#07142e;border:1px solid #c9a227;border-radius:18px;padding:16px;margin-top:16px">
-<div class="flex justify-between"><b style="font-size:20px">➕ تنزيل شقة جديدة</b><span style="border:1px solid #c9a227;border-radius:20px;padding:2px 12px">إضافة عقار</span></div>
-<div class="text-center" style="border:1px dashed #c9a227;border-radius:14px;padding:18px;margin-top:12px">🖼️ <b>إضافة صور الشقة</b><br><small>حتى 10 صور بجودة عالية</small></div>
-<div id="aptForm" class="grid grid-cols-2 gap-2 mt-3">
-<input placeholder="اسم الشقة / العقار" style="${s}">
-<input placeholder="الموقع: ميت غمر، الدقهلية" style="${s}">
-<input placeholder="المساحة (م²) 180" style="${s}">
-<input placeholder="عدد الغرف 3" style="${s}">
-<input placeholder="عدد الحمامات 2" style="${s}">
-<select style="${s}"><option>كاش</option><option>تقسيط</option><option>كاش + تقسيط</option></select>
-<input placeholder="السعر كاش (ج.م)" style="${s}">
-<input placeholder="المقدم (ج.م)" style="${s}">
-<input placeholder="القسط الشهري (ج.م)" style="${s}">
-<select style="${s}"><option>5 سنوات</option><option>7 سنوات</option></select>
+const $=id=>document.getElementById(id);
+const fmt=n=>Number(n||0).toLocaleString('en-US');
+const types=['الكل','شقة','فيلا','محل','أرض','دوبلكس','بنتهاوس','شاليه','مكتب'];
+const DEF=[
+{id:1,title:'شقة فاخرة في التجمع الخامس',price:8500000,area:'التجمع الخامس، القاهرة',type:'شقة',rooms:3,baths:2,size:185,img:'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=900',desc:'تشطيب سوبر لوكس، ريسبشن واسع، قريبة من شارع التسعين',seller:'أحمد عابد',phone:'201064638440',sellerId:'admin1',feat:1,sold:0},
+{id:2,title:'فيلا مستقلة بحمام سباحة',price:28000000,area:'الشيخ زايد، الجيزة',type:'فيلا',rooms:5,baths:4,size:450,img:'https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=900',desc:'حديقة خاصة وحمام سباحة وتشطيب فندقي',seller:'سارة محمود',phone:'201064638440',sellerId:'sales1',feat:1,sold:0},
+{id:3,title:'محل تجاري على الشارع الرئيسي',price:6200000,area:'مدينة نصر، القاهرة',type:'محل',rooms:0,baths:1,size:95,img:'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=900',desc:'واجهة 8 متر، حركة ممتازة طوال اليوم',seller:'كريم حسن',phone:'201064638440',sellerId:'sales2',feat:0,sold:0},
+{id:4,title:'أرض سكنية في العاصمة الإدارية',price:4800000,area:'العاصمة الإدارية',type:'أرض',rooms:0,baths:0,size:600,img:'https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=900',desc:'قطعة مميزة على ناصية، أوراق كاملة',seller:'أحمد عابد',phone:'201064638440',sellerId:'admin1',feat:0,sold:0},
+{id:5,title:'بنتهاوس بروف خاص',price:14500000,area:'الزمالك، القاهرة',type:'بنتهاوس',rooms:4,baths:3,size:320,img:'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=900',desc:'إطلالة على النيل وروف خاص بالجاكوزي',seller:'سارة محمود',phone:'201064638440',sellerId:'sales1',feat:1,sold:0},
+{id:6,title:'شاليه على البحر مباشرة',price:7900000,area:'الساحل الشمالي',type:'شاليه',rooms:3,baths:2,size:140,img:'https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?w=900',desc:'صف أول على البحر، مفروش بالكامل',seller:'كريم حسن',phone:'201064638440',sellerId:'sales2',feat:0,sold:0}];
+const STAFF=[
+{id:'admin1',name:'أحمد عابد',phone:'01064638440',pass:'admin123',role:'admin'},
+{id:'sales1',name:'سارة محمود',phone:'01000000001',pass:'sales123',role:'sales'},
+{id:'sales2',name:'كريم حسن',phone:'01000000002',pass:'sales123',role:'sales'}];
+let props=JSON.parse(localStorage.getItem('leen_props')||'null')||DEF;
+let users=JSON.parse(localStorage.getItem('leen_users')||'[]');
+let sales=JSON.parse(localStorage.getItem('leen_sales')||'[]');
+let favs=JSON.parse(localStorage.getItem('leen_favs')||'[]');
+let me=JSON.parse(localStorage.getItem('leen_me')||'null');
+let myRole=me?me.role:'client';
+let type='الكل',onlyFav=false,editId=null,imgData='';
+function save(){
+localStorage.setItem('leen_props',JSON.stringify(props));
+localStorage.setItem('leen_users',JSON.stringify(users));
+localStorage.setItem('leen_sales',JSON.stringify(sales));
+localStorage.setItem('leen_favs',JSON.stringify(favs));
+localStorage.setItem('leen_me',JSON.stringify(me));
+}
+function isStaff(){return me&&(me.role=='admin'||me.role=='sales')}
+function roleName(r){return r=='admin'?'المدير العام 👑':r=='sales'?'مستشار مبيعات':'عميل'}
+function wa(p){return 'https://wa.me/'+p.phone+'?text='+encodeURIComponent('أهلًا، مهتم بعقار: '+p.title+' بسعر '+fmt(p.price)+' جنيه')}
+function esc(s){return String(s||'').replace(/</g,'&lt;')}
+function drawFilters(){
+$('filters').innerHTML=types.map(t=>`<button class="chip ${type==t?'on':''}" onclick="type='${t}';onlyFav=false;drawFilters();render()">${t}</button>`).join('');
+}
+function showFav(){onlyFav=true;render()}
+function toggleFav(id){
+favs=favs.includes(id)?favs.filter(x=>x!=id):[...favs,id];
+save();render();
+}
+function shareProp(id){
+let p=props.find(x=>x.id==id);
+let txt=p.title+' - '+fmt(p.price)+' جنيه - '+p.area;
+if(navigator.share)navigator.share({title:p.title,text:txt,url:location.href});
+else{navigator.clipboard&&navigator.clipboard.writeText(txt+' '+location.href);alert('اتنسخ رابط العقار ✅')}
+}
+function render(){
+$('stAll').textContent=props.length;
+$('favCount').textContent=favs.length;
+$('yr').textContent=new Date().getFullYear();
+$('authBtn').textContent=me?('خروج: '+me.name):'دخول';
+$('dashBtn').classList.toggle('hidden',!isStaff());
+$('who').textContent=me?('أهلًا '+me.name+' • '+roleName(me.role)):'';
+let q=$('search').value.trim(),ar=$('areaF').value.trim(),sort=$('sortF').value;
+let list=props.filter(p=>
+(type=='الكل'||p.type==type)&&
+(!onlyFav||favs.includes(p.id))&&
+(!q||(p.title+' '+p.area+' '+p.desc).includes(q))&&
+(!ar||p.area.includes(ar)));
+if(sort=='low')list.sort((a,b)=>a.price-b.price);
+if(sort=='high')list.sort((a,b)=>b.price-a.price);
+if(sort=='big')list.sort((a,b)=>b.size-a.size);
+if(!sort)list.sort((a,b)=>(b.feat||0)-(a.feat||0)||b.id-a.id);
+if(!list.length){$('grid').innerHTML='<p class="text-xl font-bold">لا توجد نتائج مطابقة</p>';return}
+$('grid').innerHTML=list.map(p=>`
+<div class="card bg-white rounded-3xl overflow-hidden shadow relative">
+<img src="${p.img}" onerror="this.src='https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=900'">
+${p.feat?'<span class="absolute top-3 right-3 grad px-3 py-1 rounded-full font-black text-sm">⭐ مميز</span>':''}
+${p.sold?'<span class="absolute top-3 left-3 bg-red-600 text-white px-3 py-1 rounded-full font-black">تم البيع ✅</span>':''}
+<button onclick="toggleFav(${p.id})" class="absolute bottom-3 left-3 bg-white w-11 h-11 rounded-full text-xl">${favs.includes(p.id)?'❤️':'🤍'}</button>
+<div class="p-4">
+<p class="text-2xl font-black gradtext">${fmt(p.price)} جنيه</p>
+<h3 class="text-xl font-black">${esc(p.title)}</h3>
+<p class="opacity-80">📍 ${esc(p.area)} • ${p.type}</p>
+<p class="font-bold mt-1">🛏️ ${p.rooms||'-'} غرف • 🚿 ${p.baths||'-'} حمام • 📐 ${p.size} م²</p>
+<p class="text-sm opacity-80 mt-1">المستشار: ${esc(p.seller)}</p>
+<div class="grid grid-cols-3 gap-2 mt-3">
+<button onclick="openDetails(${p.id})" class="grad py-2 rounded-xl font-black">التفاصيل</button>
+<a href="${wa(p)}" target="_blank" class="bg-green-500 text-white text-center py-2 rounded-xl font-black">واتساب</a>
+<button onclick="shareProp(${p.id})" class="bg-white/10 py-2 rounded-xl font-black">مشاركة</button>
 </div>
-<button onclick="openAdd()" class="w-full grad font-black" style="padding:15px;border-radius:14px;margin-top:14px;font-size:19px">➕ نشر الشقة الآن</button></div>
-<h3 style="font-size:21px;font-weight:900;margin:20px 0 6px">إدارة المديرين والموظفون</h3>
-<div id="adminRest">`;
-if(myRole=="admin"){
-const pd=deals.filter(d=>d.status=="pending");
-h+=`<h3 class="font-black text-xl mt-5">⏳ عقارات مستنية موافقتك (${pending.length})</h3>`+(pending.map(x=>row(x)).join("")||"<p>مفيش 🎉</p>");
-h+=`<h3 class="font-black text-xl mt-5">💼 صفقات مستنية تأكيدك (${pd.length})</h3>`+(pd.map(d=>dealRow(d)).join("")||"<p>مفيش</p>");
-h+=`<h3 class="font-black text-xl mt-5">🏠 كل العقارات (${all.length})</h3>`+all.map(x=>row(x)).join("");
-h+=`<h3 class="font-black text-xl mt-5">👥 الحسابات والصلاحيات والقبض</h3>`+
-users.map(u=>{const t=salesTotals(u);return `<div class="rounded-2xl p-3 mt-3" style="border:1px solid #2a3f66">
-<b>${u.phone}</b> | ${roleName[u.role]||u.role}
-${u.role=="sales"?`<br><span class="text-sm">صفقات: ${t.count} | عمولات: ${money(t.comm)} | إجمالي القبض: <b>${money(t.total)}</b></span>`:""}
-<input id="n_${u.id}" placeholder="الاسم" value="${u.name||""}">
-<select id="r_${u.id}">${Object.keys(roleName).map(r=>`<option value="${r}" ${u.role==r?"selected":""}>${roleName[r]}</option>`).join("")}</select>
+${isStaff()?`<div class="flex gap-2 mt-2 flex-wrap">
+<button onclick="openAdd(${p.id})" class="btn bg-blue-600">✏️ تعديل</button>
+<button onclick="toggleSold(${p.id})" class="btn bg-purple-600">${p.sold?'إلغاء البيع':'تم البيع'}</button>
+<button onclick="delProp(${p.id})" class="btn bg-red-600">🗑️ حذف</button>
+</div>`:''}
+</div></div>`).join('');
+function openModal(h){$('modalBody').innerHTML=h;$('modal').classList.remove('hidden')}
+function closeModal(){$('modal').classList.add('hidden')}
+$('modal').onclick=e=>{if(e.target.id=='modal')closeModal()};
+function openDetails(id){
+let p=props.find(x=>x.id==id);
+let sim=props.filter(x=>x.id!=id&&x.type==p.type).slice(0,3);
+openModal(`
+<img src="${p.img}" class="w-full h-72 object-cover rounded-2xl">
+<p class="text-3xl font-black gradtext mt-3">${fmt(p.price)} جنيه</p>
+<h3 class="text-2xl font-black">${esc(p.title)}</h3>
+<p>📍 ${esc(p.area)} • ${p.type}</p>
+<p class="font-bold">🛏️ ${p.rooms||'-'} غرف • 🚿 ${p.baths||'-'} حمام • 📐 ${p.size} م²</p>
+<p class="mt-2">${esc(p.desc)}</p>
+<p class="mt-2 font-bold">المستشار: ${esc(p.seller)}</p>
+<h4 class="font-black mt-4">🧮 حاسبة التمويل</h4>
+<label>المقدم % <b id="dpV">20</b></label>
+<input type="range" min="0" max="90" value="20" oninput="calc(${p.price})" id="dp">
+<label>عدد السنين <b id="yrV">10</b></label>
+<input type="range" min="1" max="30" value="10" oninput="calc(${p.price})" id="yrs">
+<p class="font-black text-xl gradtext" id="calcOut"></p>
+<div class="flex gap-2 mt-4">
+<a href="${wa(p)}" target="_blank" class="flex-1 bg-green-500 text-white text-center py-3 rounded-xl font-black">تواصل واتساب</a>
+<button onclick="closeModal()" class="flex-1 bg-white/10 py-3 rounded-xl font-black">إغلاق</button>
+</div>
+${sim.length?'<h4 class="font-black mt-5">عقارات مشابهة</h4>'+sim.map(s=>`<button onclick="openDetails(${s.id})" class="block w-full text-right bg-white/5 p-3 rounded-xl mt-2 font-bold">${esc(s.title)} • ${fmt(s.price)} جنيه</button>`).join(''):''}
+`);
+calc(p.price);
+}
+function calc(price){
+let dp=+$('dp').value,y=+$('yrs').value;
+$('dpV').textContent=dp;$('yrV').textContent=y;
+let loan=price*(1-dp/100),m=loan/(y*12);
+$('calcOut').textContent='المقدم '+fmt(price*dp/100)+' • القسط الشهري تقريبًا '+fmt(Math.round(m))+' جنيه';
+}
+function openAuth(){
+if(me){me=null;myRole='client';save();render();alert('تم تسجيل الخروج');return}
+openModal(`
+<h3 class="text-2xl font-black gradtext">تسجيل الدخول</h3>
+<input id="aPhone" placeholder="رقم الموبايل" inputmode="tel">
+<input id="aPass" type="password" placeholder="كلمة السر">
+<button onclick="doLogin()" class="grad w-full py-3 rounded-xl font-black mt-3">دخول</button>
+<hr class="my-4">
+<h3 class="text-xl font-black">حساب عميل جديد</h3>
+<input id="rName" placeholder="الاسم">
+<input id="rPhone" placeholder="رقم الموبايل" inputmode="tel">
+<input id="rPass" type="password" placeholder="كلمة السر">
+<button onclick="doRegister()" class="bg-green-600 text-white w-full py-3 rounded-xl font-black mt-3">إنشاء حساب</button>
+<button onclick="closeModal()" class="w-full py-2 font-bold">إغلاق</button>
+`);
+}
+function doLogin(){
+let ph=$('aPhone').value.trim(),ps=$('aPass').value;
+let u=STAFF.find(x=>x.phone==ph&&x.pass==ps)||users.find(x=>x.phone==ph&&x.pass==ps);
+if(!u)return alert('البيانات غلط، راجع الرقم وكلمة السر');
+me={id:u.id,name:u.name,phone:u.phone,role:u.role||'client'};
+myRole=me.role;save();closeModal();render();
+alert('أهلًا '+me.name+' 👋');
+if(isStaff())openDash();
+}
+function doRegister(){
+let n=$('rName').value.trim(),ph=$('rPhone').value.trim(),ps=$('rPass').value;
+if(!n||!ph||!ps)return alert('املأ كل البيانات');
+if(users.find(x=>x.phone==ph)||STAFF.find(x=>x.phone==ph))return alert('الرقم مسجل قبل كده');
+let u={id:'u'+Date.now(),name:n,phone:ph,pass:ps,role:'client'};
+users.push(u);me={id:u.id,name:n,phone:ph,role:'client'};myRole='client';
+save();closeModal();render();alert('تم إنشاء الحساب ✅');
+}
+function openAdd(id){
+editId=id||null;
+let p=id?props.find(x=>x.id==id):{};
+imgData=p.img||'';
+openModal(`
+<h3 class="text-2xl font-black gradtext">${id?'تعديل عقار':'انشر عقار جديد'}</h3>
+<input id="fTitle" placeholder="عنوان العقار" value="${esc(p.title||'')}">
+<input id="fPrice" type="number" placeholder="السعر بالجنيه" value="${p.price||''}">
+<input id="fArea" placeholder="المنطقة" value="${esc(p.area||'')}">
+<select id="fType">${types.slice(1).map(t=>`<option ${p.type==t?'selected':''}>${t}</option>`).join('')}</select>
 <div class="grid grid-cols-3 gap-2">
-<input id="s_${u.id}" placeholder="المرتب" inputmode="numeric" value="${u.salary||""}">
-<select id="ct_${u.id}"><option value="percent" ${u.commType!="fixed"?"selected":""}>عمولة %</option><option value="fixed" ${u.commType=="fixed"?"selected":""}>عمولة ثابتة</option></select>
-<input id="cv_${u.id}" placeholder="قيمة العمولة" inputmode="numeric" value="${u.commValue||""}"></div>
-<button onclick="saveUser('${u.id}')" class="btn grad w-full mt-2">حفظ التغييرات ✅</button></div>`}).join("");
-h+=`<h3 class="font-black text-xl mt-5">📋 كل الصفقات</h3>`+(deals.map(d=>dealRow(d)).join("")||"<p>مفيش صفقات</p>");
-}else h+=`<h3 class="font-black text-xl mt-5">عقاراتي (${mine.length})</h3>`+(mine.map(x=>row(x)).join("")||"<p>لسه مضفتش</p>");
-h+=`</div>
-<div class="grid grid-cols-5 text-center mt-5 pt-3" style="border-top:1px solid #c9a227;font-size:13px">
-<span class="gradtext font-black">🏠<br>الرئيسية</span><span>🏢<br>العقارات</span><span>📊<br>المبيعات</span><span>👥<br>الفريق</span><span>👤<br>حسابي</span></div>
+<input id="fRooms" type="number" placeholder="غرف" value="${p.rooms||''}">
+<input id="fBaths" type="number" placeholder="حمام" value="${p.baths||''}">
+<input id="fSize" type="number" placeholder="م²" value="${p.size||''}">
+</div>
+<textarea id="fDesc" placeholder="وصف العقار">${esc(p.desc||'')}</textarea>
+<label class="font-bold">صورة العقار</label>
+<input id="fImg" type="file" accept="image/*" onchange="readImg(event)">
+<input id="fImgUrl" placeholder="أو رابط صورة" value="${p.img&&p.img.startsWith('http')?p.img:''}">
+${isStaff()?`<label class="font-bold flex gap-2 items-center mt-2"><input type="checkbox" id="fFeat" class="!w-auto" ${p.feat?'checked':''}> عقار مميز ⭐</label>`:''}
+<button onclick="saveProp()" class="grad w-full py-3 rounded-xl font-black mt-3">${id?'حفظ التعديل':'نشر العقار'}</button>
+<button onclick="closeModal()" class="w-full py-2 font-bold">إغلاق</button>
+`);
+}
+function readImg(e){
+let f=e.target.files[0];if(!f)return;
+let r=new FileReader();
+r.onload=()=>{imgData=r.result;alert('تم اختيار الصورة ✅')};
+r.readAsDataURL(f);
+}
+function saveProp(){
+let title=$('fTitle').value.trim(),price=+$('fPrice').value,area=$('fArea').value.trim();
+if(!title||!price||!area)return alert('املأ العنوان والسعر والمنطقة');
+let data={
+title,price,area,type:$('fType').value,
+rooms:+$('fRooms').value||0,baths:+$('fBaths').value||0,size:+$('fSize').value||0,
+desc:$('fDesc').value.trim(),
+img:$('fImgUrl').value.trim()||imgData||'https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=900',
+feat:isStaff()&&$('fFeat')&&$('fFeat').checked?1:0
+};
+if(editId){
+Object.assign(props.find(x=>x.id==editId),data);
+}else{
+props.unshift({id:Date.now(),...data,sold:0,
+seller:me?me.name:'زائر',
+phone:me?('20'+me.phone.replace(/^0/,'')):'201064638440',
+sellerId:me?me.id:'guest'});
+}
+save();closeModal();render();alert('تم الحفظ ✅');
+}
+function delProp(id){
+if(!confirm('تحذف العقار ده؟'))return;
+props=props.filter(x=>x.id!=id);save();render();
+}
+
+function toggleSold(id){
+let p=props.find(x=>x.id==id);
+if(p.sold){p.sold=0;sales=sales.filter(s=>s.propId!=id)}
+else{
+p.sold=1;
+sales.unshift({id:Date.now(),propId:id,title:p.title,price:p.price,
+sellerId:p.sellerId,seller:p.seller,date:new Date().toLocaleDateString('ar-EG')});
+}
+save();render();
+}
+function addStaff(){
+let n=$('sName').value.trim(),ph=$('sPhone').value.trim(),ps=$('sPass').value;
+if(!n||!ph||!ps)return alert('املأ بيانات الموظف');
+STAFF.push({id:'s'+Date.now(),name:n,phone:ph,pass:ps,role:'sales'});
+alert('تمت إضافة '+n+' ✅');openDash();
+}
+function openDash(){
+if(!isStaff())return openAuth();
+let mine=me.role=='admin'?props:props.filter(p=>p.sellerId==me.id);
+let mySales=me.role=='admin'?sales:sales.filter(s=>s.sellerId==me.id);
+let total=mySales.reduce((a,s)=>a+s.price,0);
+let comm=Math.round(total*0.025);
+let h=`
+<h3 class="text-3xl font-black gradtext">لوحة التحكم</h3>
+<p class="font-bold">${me.name} • ${roleName(me.role)}</p>
+<div class="grid grid-cols-2 gap-2 mt-4 text-center">
+<div class="bg-white/5 rounded-2xl p-4"><b class="text-2xl gradtext">${mine.length}</b><br>عقاراتي</div>
+<div class="bg-white/5 rounded-2xl p-4"><b class="text-2xl gradtext">${mySales.length}</b><br>بيعات</div>
+<div class="bg-white/5 rounded-2xl p-4"><b class="text-xl gradtext">${fmt(total)}</b><br>إجمالي المبيعات</div>
+<div class="bg-white/5 rounded-2xl p-4"><b class="text-xl gradtext">${fmt(comm)}</b><br>عمولتي 2.5%</div>
 </div>`;
-show(h)}
-function row(x){const can=myRole=="admin"||x.ownerPhone==myPhone;
-return `<div class="rounded-2xl p-3 mt-2 flex gap-3" style="border:1px solid #2a3f66"><img src="${x.img||''}" class="w-20 h-20 object-cover rounded-xl">
-<div class="flex-1"><b>${x.title||""}</b> | ${x.area||""}<br>${money(x.price)}<br>
-<span class="text-sm">الناشر: ${x.ownerPhone||"-"} (${roleName[x.ownerRole]||x.ownerRole||"-"}) | ${x.status=="approved"?"منشور ✅":"قيد المراجعة ⏳"}</span>
-<div class="flex gap-2 mt-2 flex-wrap">
-${myRole=="admin"&&x.status!="approved"?`<button onclick="setStatus('${x.id}','approved')" class="btn bg-green-500">موافقة ✅</button>`:""}
-${myRole=="admin"&&x.status=="approved"?`<button onclick="setStatus('${x.id}','pending')" class="btn bg-yellow-600">إخفاء</button>`:""}
-${can?`<button onclick="openAdd('${x.id}')" class="btn bg-purple-500">تعديل</button><button onclick="delProp('${x.id}')" class="btn bg-red-500">مسح</button>`:""}
-</div></div></div>`}
-function dealRow(d){return `<div class="rounded-2xl p-3 mt-2" style="border:1px solid #2a3f66">
-<b>${d.client||""}</b> ${d.clientPhone?"| "+d.clientPhone:""}<br>
-<span class="text-sm">العقار: ${d.property||"-"} | البيع: ${money(d.amount)} | العمولة: <b>${money(d.commission)}</b><br>
-السيلز: ${d.salesPhone} | ${d.status=="approved"?"معتمدة ✅":d.status=="rejected"?"مرفوضة ❌":"مستنية تأكيد الإدارة ⏳"}</span>
-${myRole=="admin"?`<div class="flex gap-2 mt-2 flex-wrap">
-<button onclick="setDeal('${d.id}','approved')" class="btn bg-green-500">تأكيد ✅</button>
-<button onclick="setDeal('${d.id}','rejected')" class="btn bg-red-500">رفض</button>
-<button onclick="delDeal('${d.id}')" class="btn bg-gray-500">مسح</button></div>`:""}</div>`}
-function openDeal(){show(`<h2 class="text-2xl font-black gradtext">سجل صفقة / عميل</h2>
-<input id="d_client" placeholder="اسم العميل"><input id="d_phone" placeholder="رقم العميل">
-<input id="d_prop" placeholder="العقار"><input id="d_amount" placeholder="سعر البيع بالأرقام" inputmode="numeric">
-<button onclick="saveDeal()" class="w-full grad py-3 rounded-xl mt-3 font-black">إرسال للإدارة للتأكيد</button>`)}
-async function saveDeal(){await db.collection("deals").add({client:d_client.value,clientPhone:d_phone.value,property:d_prop.value,amount:num(d_amount.value),commission:commOf(myData,d_amount.value),salesPhone:myPhone,status:"pending",createdAt:Date.now()});
-alert("اتبعتت للإدارة ✅");openDash()}
-async function saveUser(id){await db.collection("users").doc(id).update({
-name:document.getElementById("n_"+id).value,role:document.getElementById("r_"+id).value,
-salary:num(document.getElementById("s_"+id).value),commType:document.getElementById("ct_"+id).value,
-commValue:num(document.getElementById("cv_"+id).value)});alert("اتحفظ ✅");setTimeout(openDash,500)}
-async function setStatus(id,s){await db.collection("properties").doc(id).update({status:s});setTimeout(openDash,400)}
-async function delProp(id){if(confirm("تمسح العقار؟")){await db.collection("properties").doc(id).delete();setTimeout(openDash,400)}}
-async function setDeal(id,s){await db.collection("deals").doc(id).update({status:s});setTimeout(openDash,400)}
-async function delDeal(id){if(confirm("تمسح الصفقة؟")){await db.collection("deals").doc(id).delete();setTimeout(openDash,400)}}
+if(me.role=='admin'){
+h+=`
+<div id="adminExact" class="rounded-3xl p-4 mt-5 text-center">
+<p class="font-black gradtext text-xl">👑 صلاحيات المدير العام</p>
+<p class="text-sm">كل العقارات والمبيعات والموظفين تحت إدارتك</p>
+</div>
+<h4 class="font-black mt-5">إضافة مستشار مبيعات</h4>
+<input id="sName" placeholder="اسم الموظف">
+<input id="sPhone" placeholder="رقم الموبايل">
+<input id="sPass" placeholder="كلمة السر">
+<button onclick="addStaff()" class="grad w-full py-3 rounded-xl font-black mt-2">إضافة موظف</button>
+<h4 class="font-black mt-5">فريق العمل</h4>
+${STAFF.map(s=>`<p class="bg-white/5 p-3 rounded-xl mt-2 font-bold">${s.name} • ${roleName(s.role)} • ${s.phone}</p>`).join('')}
+<h4 class="font-black mt-5">العملاء المسجلين (${users.length})</h4>
+${users.length?users.map(u=>`<p class="bg-white/5 p-3 rounded-xl mt-2 font-bold">${esc(u.name)} • ${u.phone}</p>`).join(''):'<p>لا يوجد عملاء بعد</p>'}
+`;
+}
+h+=`
+<h4 class="font-black mt-5">سجل المبيعات</h4>
+${mySales.length?mySales.map(s=>`<p class="bg-white/5 p-3 rounded-xl mt-2 font-bold">✅ ${esc(s.title)}<br>${fmt(s.price)} جنيه • ${esc(s.seller)} • ${s.date}</p>`).join(''):'<p>لا توجد مبيعات بعد</p>'}
+<button onclick="closeModal()" class="w-full py-3 font-black mt-4 bg-white/10 rounded-xl">إغلاق</button>
+`;
+openModal(h);
+}
+drawFilters();render();
 </script>
 </body></html>
