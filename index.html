@@ -376,3 +376,25 @@ if(e.nextElementSibling)e.nextElementSibling.style.display='none';
 }});
 },500);
 </script>
+<script>
+setInterval(()=>{
+let a=document.getElementById('adminExact');if(!a||document.getElementById('aptForm'))return;
+a.querySelectorAll('*').forEach(e=>{if(e.textContent.trim().startsWith('لين'))e.textContent='لين'});
+let btn=[...a.querySelectorAll('button')].find(b=>b.textContent.includes('نشر الشقة'));
+if(!btn)return;
+let s='background:#0a1c3f;border:1px solid #23406e;border-radius:12px;padding:10px;width:100%;color:#fff;text-align:right';
+btn.insertAdjacentHTML('beforebegin',`
+<div id="aptForm" class="grid grid-cols-2 gap-2 mt-3">
+<input placeholder="اسم الشقة / العقار" style="${s}">
+<input placeholder="الموقع: ميت غمر، الدقهلية" style="${s}">
+<input placeholder="المساحة (م²) 180" style="${s}">
+<input placeholder="عدد الغرف 3" style="${s}">
+<input placeholder="عدد الحمامات 2" style="${s}">
+<select style="${s}"><option>كاش</option><option>تقسيط</option><option>كاش + تقسيط</option></select>
+<input placeholder="السعر كاش (ج.م)" style="${s}">
+<input placeholder="المقدم (ج.م)" style="${s}">
+<input placeholder="القسط الشهري (ج.م)" style="${s}">
+<select style="${s}"><option>5 سنوات</option><option>7 سنوات</option></select>
+</div>`);
+},500);
+</script>
