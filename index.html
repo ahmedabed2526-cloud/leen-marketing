@@ -5,33 +5,34 @@
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
-body{font-family:Cairo,sans-serif;background:#fff7f2}
-.grad{background:linear-gradient(135deg,#f97316,#ec4899,#8b5cf6)}
-.gradtext{background:linear-gradient(135deg,#f97316,#ec4899,#8b5cf6);-webkit-background-clip:text;background-clip:text;color:transparent}
+body{font-family:Cairo,sans-serif;background:#080808;color:#f3e5c3}
+.grad{background:linear-gradient(135deg,#8a6d1f,#d4af37,#f1d27a);color:#111}
+.gradtext{background:linear-gradient(135deg,#b8912a,#f1d27a);-webkit-background-clip:text;background-clip:text;color:transparent}
 .card img{height:220px;width:100%;object-fit:cover}
-input,select,textarea{width:100%;border:2px solid #fde68a;padding:12px;border-radius:14px;margin-top:8px;background:#fff}
-.chip{background:#fff;padding:8px 16px;border-radius:999px;white-space:nowrap;font-weight:800;box-shadow:0 2px 8px #0001}
-.chip.on{background:linear-gradient(135deg,#f97316,#ec4899,#8b5cf6);color:#fff}
+.bg-white{background:#141414!important;color:#f3e5c3!important}
+header{background:rgba(8,8,8,.96);border-bottom:1px solid #c9a227}
+input,select,textarea{width:100%;border:1px solid #55451a;padding:12px;border-radius:14px;margin-top:8px;background:#1c1c1c;color:#fff}
+.chip{background:#1c1c1c;color:#e8d5a3;border:1px solid #55451a;padding:8px 16px;border-radius:999px;white-space:nowrap;font-weight:800}
+.chip.on{background:#d4af37;color:#111}
 .btn{padding:8px 14px;border-radius:12px;font-weight:800;color:#fff}
+#modal{background:rgba(0,0,0,.85)}
 </style></head><body>
-<header class="grad text-white p-4 sticky top-0 z-40 shadow-lg"><div class="max-w-6xl mx-auto flex justify-between items-center gap-2">
-<div><h1 class="text-4xl font-black drop-shadow">لين 🌅</h1><p class="text-xs font-bold">LEEN • بيتك يبدأ من هنا</p></div>
+<header class="text-white p-4 sticky top-0 z-40 shadow-lg"><div class="max-w-6xl mx-auto flex justify-between items-center gap-2">
+<div><h1 class="text-4xl font-black gradtext">لين 👑</h1><p class="text-xs font-bold">LEEN • بيتك يبدأ من هنا</p></div>
 <div class="flex gap-2 flex-wrap justify-end">
-<button onclick="showFav()" class="bg-white/25 px-3 py-2 rounded-xl font-bold">❤️ <span id="favCount">0</span></button>
-<button id="dashBtn" onclick="openDash()" class="hidden bg-white text-purple-700 px-3 py-2 rounded-xl font-black">لوحة التحكم</button>
-<button onclick="openAdd()" class="bg-white text-orange-600 px-3 py-2 rounded-xl font-black">+ انشر عقار</button>
-<button id="authBtn" onclick="openAuth()" class="bg-black/25 px-3 py-2 rounded-xl font-bold">دخول</button>
+<button onclick="showFav()" class="bg-white/10 px-3 py-2 rounded-xl font-bold">❤️ <span id="favCount">0</span></button>
+<button id="dashBtn" onclick="openDash()" class="hidden grad px-3 py-2 rounded-xl font-black">لوحة التحكم</button>
+<button onclick="openAdd()" class="grad px-3 py-2 rounded-xl font-black">+ انشر عقار</button>
+<button id="authBtn" onclick="openAuth()" class="bg-white/10 px-3 py-2 rounded-xl font-bold">دخول</button>
 </div></div></header>
-
-<section class="grad text-white"><div class="max-w-6xl mx-auto p-6 text-center">
-<h2 class="text-3xl md:text-5xl font-black drop-shadow">بيتك يبدأ من هنا 🏡</h2>
+<section><div class="max-w-6xl mx-auto p-6 text-center">
+<h2 class="text-3xl md:text-5xl font-black gradtext">بيتك يبدأ من هنا 🏡</h2>
 <p class="mt-2 font-bold">شقق وفيلات ومحلات وأراضي، وتواصل واتساب مباشر</p>
 <div class="grid grid-cols-3 gap-2 max-w-lg mx-auto mt-5">
-<div class="bg-white/25 rounded-2xl p-3 backdrop-blur"><b id="stAll" class="text-2xl">0</b><br>عقار منشور</div>
-<div class="bg-white/25 rounded-2xl p-3 backdrop-blur"><b class="text-2xl">3</b><br>مستشارين</div>
-<div class="bg-white/25 rounded-2xl p-3 backdrop-blur"><b class="text-2xl">24/7</b><br>واتساب</div></div>
+<div class="bg-white rounded-2xl p-3"><b id="stAll" class="text-2xl">0</b><br>عقار منشور</div>
+<div class="bg-white rounded-2xl p-3"><b class="text-2xl">3</b><br>مستشارين</div>
+<div class="bg-white rounded-2xl p-3"><b class="text-2xl">24/7</b><br>واتساب</div></div>
 </div></section>
-
 <section class="max-w-6xl mx-auto p-4">
 <div id="who" class="mb-2 font-black gradtext text-lg"></div>
 <div class="grid md:grid-cols-3 gap-2">
@@ -41,12 +42,11 @@ input,select,textarea{width:100%;border:2px solid #fde68a;padding:12px;border-ra
 </div>
 <div class="flex gap-2 mt-3 overflow-auto pb-1" id="filters"></div>
 <div id="grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-4"></div>
-<footer class="text-center py-8 font-black gradtext text-xl">لين للعقارات 🌅 <span id="yr"></span></footer>
+<footer class="text-center py-8 font-black gradtext text-xl">لين للعقارات 👑 <span id="yr"></span></footer>
 </section>
 <a href="https://wa.me/201064638440" target="_blank" class="fixed bottom-5 left-5 bg-green-500 text-white w-14 h-14 rounded-full grid place-items-center text-2xl shadow-lg z-40">💬</a>
-<div id="modal" class="fixed inset-0 bg-black/60 hidden z-50 p-4 overflow-auto">
+<div id="modal" class="fixed inset-0 hidden z-50 p-4 overflow-auto">
 <div class="bg-white max-w-2xl mx-auto rounded-3xl p-5 mt-6" id="modalBody"></div></div>
-
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -88,18 +88,18 @@ if(sortF.value=="low")list.sort((x,y)=>num(x.price)-num(y.price));
 if(sortF.value=="high")list.sort((x,y)=>num(y.price)-num(x.price));
 if(sortF.value=="big")list.sort((x,y)=>num(y.size)-num(x.size));
 if(!sortF.value)list.sort((x,y)=>(y.createdAt||0)-(x.createdAt||0));
-grid.innerHTML=list.map(x=>`<article class="card bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition">
+grid.innerHTML=list.map(x=>`<article class="card bg-white rounded-3xl overflow-hidden shadow-lg">
 <div class="relative"><img loading="lazy" src="${x.img||'https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=900'}">
 <button onclick="toggleFav('${x.id}')" class="absolute top-3 left-3 bg-white w-10 h-10 rounded-full text-xl shadow">${favs.includes(x.id)?"❤️":"🤍"}</button>
-<span class="absolute top-3 right-3 grad text-white px-3 py-1 rounded-full font-black text-sm">${x.type||""}</span></div>
+<span class="absolute top-3 right-3 grad px-3 py-1 rounded-full font-black text-sm">${x.type||""}</span></div>
 <div class="p-4"><h3 class="text-xl font-black">${x.title||""}</h3><p>📍 ${x.area||""}</p>
 <p>🛏 ${x.rooms||"-"} &nbsp; 🚿 ${x.bath||"-"} &nbsp; 📐 ${x.size||"-"} م²</p>
 <p class="font-black text-2xl gradtext mt-2">${money(x.price)}</p>
-<button onclick="details('${x.id}')" class="w-full grad text-white py-3 rounded-xl mt-3 font-black">التفاصيل والتواصل</button>
+<button onclick="details('${x.id}')" class="w-full grad py-3 rounded-xl mt-3 font-black">التفاصيل والتواصل</button>
 </div></article>`).join("")||"<p class='font-bold text-lg'>لا توجد عقارات مطابقة</p>"}
 function toggleFav(id){favs=favs.includes(id)?favs.filter(f=>f!=id):[...favs,id];localStorage.setItem("leenFavs",JSON.stringify(favs));render()}
 function showFav(){onlyFav=true;drawFilters();render()}
-function show(h){modalBody.innerHTML=h+'<button onclick="modal.classList.add(\'hidden\')" class="w-full mt-3 py-3 bg-gray-200 rounded-xl font-bold">إغلاق</button>';modal.classList.remove("hidden")}
+function show(h){modalBody.innerHTML=h+'<button onclick="modal.classList.add(\'hidden\')" class="w-full mt-3 py-3 bg-gray-700 text-white rounded-xl font-bold">إغلاق</button>';modal.classList.remove("hidden")}
 function details(id){const x=all.find(p=>p.id==id);if(!x)return;
 show(`<img src="${x.img||''}" class="w-full h-64 object-cover rounded-2xl">
 <h2 class="text-2xl font-black mt-3">${x.title}</h2><p>📍 ${x.area} | ${x.type}</p>
@@ -115,8 +115,8 @@ function openAuth(){if(me){auth.signOut();return}
 show(`<h2 class="text-2xl font-black gradtext">دخول برقم الواتساب</h2>
 <input id="phone" inputmode="tel" placeholder="رقم الواتساب 01xxxxxxxxx">
 <input id="pass" type="password" placeholder="الباسورد">
-<button onclick="login()" class="w-full grad text-white py-3 rounded-xl mt-3 font-black">دخول</button>
-<button onclick="signup()" class="w-full bg-orange-100 text-orange-700 py-3 rounded-xl mt-2 font-black">حساب جديد</button>
+<button onclick="login()" class="w-full grad py-3 rounded-xl mt-3 font-black">دخول</button>
+<button onclick="signup()" class="w-full bg-yellow-900 text-yellow-200 py-3 rounded-xl mt-2 font-black">حساب جديد</button>
 <p class="text-sm mt-2">كل واحد بحسابه وباسورده، أدمن وموظف وسيلز وعميل.</p>`)}
 const mail=p=>p.trim().replace(/\D/g,"")+"@leen.app";
 async function login(){try{await auth.signInWithEmailAndPassword(mail(phone.value),pass.value);modal.classList.add("hidden")}catch(e){alert("الرقم أو الباسورد غلط، أو اعمل حساب جديد")}}
@@ -126,7 +126,7 @@ let editId=null,imgData="";
 function openAdd(id){if(!me){alert("سجل دخول الأول");openAuth();return}
 editId=id||null;const x=id?all.find(p=>p.id==id):{};imgData=x.img||"";
 show(`<h2 class="text-2xl font-black gradtext">${id?"تعديل":"انشر"} عقار</h2>
-<p class="text-sm">هيروح للمراجعة ويظهر بعد موافقة الإدارة، عميل أو موظف أو سيلز.</p>
+<p class="text-sm">هيروح للمراجعة ويظهر بعد موافقة الإدارة.</p>
 <input id="f_title" placeholder="اسم العقار" value="${x.title||""}"><input id="f_area" placeholder="المنطقة" value="${x.area||""}">
 <input id="f_price" placeholder="السعر بالأرقام" inputmode="numeric" value="${x.price||""}">
 <label class="block mt-3 font-bold">📸 صورة من الموبايل<input type="file" accept="image/*" onchange="pickImg(this)"></label>
@@ -134,7 +134,7 @@ show(`<h2 class="text-2xl font-black gradtext">${id?"تعديل":"انشر"} ع�
 <select id="f_type">${types.slice(1).map(t=>`<option ${x.type==t?"selected":""}>${t}</option>`).join("")}</select>
 <div class="grid grid-cols-3 gap-2"><input id="f_rooms" placeholder="غرف" value="${x.rooms||""}"><input id="f_bath" placeholder="حمام" value="${x.bath||""}"><input id="f_size" placeholder="المساحة" value="${x.size||""}"></div>
 <textarea id="f_desc" placeholder="الوصف">${x.desc||""}</textarea>
-<button onclick="saveProp()" class="w-full grad text-white py-3 rounded-xl mt-3 font-black">إرسال للمراجعة</button>`)}
+<button onclick="saveProp()" class="w-full grad py-3 rounded-xl mt-3 font-black">إرسال للمراجعة</button>`)}
 function pickImg(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();
 r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas"),s=Math.min(1,900/im.width);
 c.width=im.width*s;c.height=im.height*s;c.getContext("2d").drawImage(im,0,0,c.width,c.height);
@@ -145,7 +145,7 @@ try{editId?await db.collection("properties").doc(editId).update(data):await db.c
 modal.classList.add("hidden");alert("اتبعت للمراجعة ✅")}catch(e){alert(e.message)}}
 function commOf(u,amount){return u&&u.commType=="fixed"?num(u.commValue):num(amount)*num(u&&u.commValue)/100}
 const myDeals=p=>deals.filter(d=>d.salesPhone==p);
-function salesTotals(u){const ds=myDeals(u.phone),ok=ds.filter(d=>d.status=="approved");
+function salesTotals(u){const ok=myDeals(u.phone).filter(d=>d.status=="approved");
 const comm=ok.reduce((s,d)=>s+num(d.commission),0);
 return{count:ok.length,comm,total:num(u.salary)+comm}}
 function openDash(){
@@ -153,27 +153,26 @@ const pending=all.filter(x=>x.status=="pending"),mine=all.filter(x=>x.ownerPhone
 let h=`<h2 class="text-2xl font-black gradtext">${myRole=="sales"?"شغلي وقبضي 💼":"لوحة التحكم "+(myRole=="admin"?"👑":"⭐")}</h2>`;
 if(myRole=="sales"){const t=salesTotals({...myData,phone:myPhone});
 h+=`<div class="grid grid-cols-2 gap-2 mt-3 text-center">
-<div class="bg-orange-50 rounded-2xl p-3">مرتبي<br><b class="text-xl">${money(myData.salary||0)}</b></div>
-<div class="bg-pink-50 rounded-2xl p-3">عمولاتي<br><b class="text-xl">${money(t.comm)}</b></div>
-<div class="bg-purple-50 rounded-2xl p-3">صفقات معتمدة<br><b class="text-xl">${t.count}</b></div>
-<div class="grad text-white rounded-2xl p-3">إجمالي قبضي<br><b class="text-xl">${money(t.total)}</b></div></div>
+<div class="bg-white rounded-2xl p-3">مرتبي<br><b class="text-xl">${money(myData.salary||0)}</b></div>
+<div class="bg-white rounded-2xl p-3">عمولاتي<br><b class="text-xl">${money(t.comm)}</b></div>
+<div class="bg-white rounded-2xl p-3">صفقات معتمدة<br><b class="text-xl">${t.count}</b></div>
+<div class="grad rounded-2xl p-3">إجمالي قبضي<br><b class="text-xl">${money(t.total)}</b></div></div>
 <p class="mt-2 font-bold">عمولتي: ${myData.commType=="fixed"?money(myData.commValue||0)+" على الصفقة":(myData.commValue||0)+"% من سعر البيع"}</p>
-<button onclick="openDeal()" class="w-full grad text-white py-3 rounded-xl mt-3 font-black">+ سجل صفقة / عميل</button>
+<button onclick="openDeal()" class="w-full grad py-3 rounded-xl mt-3 font-black">+ سجل صفقة / عميل</button>
 <h3 class="font-black text-xl mt-5">صفقاتي وعملائي</h3>`+(myDeals(myPhone).map(d=>dealRow(d)).join("")||"<p>لسه مفيش صفقات</p>")+
 `<h3 class="font-black text-xl mt-5">عقاراتي اللي رفعتها (${mine.length})</h3>`+(mine.map(x=>row(x)).join("")||"<p>لسه مرفعتش عقارات</p>");
 show(h);return}
 h+=`<div class="grid grid-cols-3 gap-2 mt-3 text-center">
-<div class="bg-green-50 rounded-2xl p-3"><b class="text-2xl">${approved().length}</b><br>منشور</div>
-<div class="bg-yellow-50 rounded-2xl p-3"><b class="text-2xl">${pending.length}</b><br>مراجعة</div>
-<div class="bg-purple-50 rounded-2xl p-3"><b class="text-2xl">${users.length}</b><br>حساب</div></div>`;
+<div class="bg-white rounded-2xl p-3"><b class="text-2xl">${approved().length}</b><br>منشور</div>
+<div class="bg-white rounded-2xl p-3"><b class="text-2xl">${pending.length}</b><br>مراجعة</div>
+<div class="bg-white rounded-2xl p-3"><b class="text-2xl">${users.length}</b><br>حساب</div></div>`;
 if(myRole=="admin"){
 const pd=deals.filter(d=>d.status=="pending");
 h+=`<h3 class="font-black text-xl mt-5">⏳ عقارات مستنية موافقتك (${pending.length})</h3>`+(pending.map(x=>row(x)).join("")||"<p>مفيش 🎉</p>");
 h+=`<h3 class="font-black text-xl mt-5">💼 صفقات سيلز مستنية تأكيدك (${pd.length})</h3>`+(pd.map(d=>dealRow(d)).join("")||"<p>مفيش</p>");
 h+=`<h3 class="font-black text-xl mt-5">🏠 كل العقارات (${all.length})</h3>`+all.map(x=>row(x)).join("");
-h+=`<h3 class="font-black text-xl mt-5">👥 الحسابات والصلاحيات والقبض</h3>
-<p class="text-sm">غيّر براحتك: الصلاحية والاسم والمرتب والعمولة، ودوس حفظ.</p>`+
-users.map(u=>{const t=salesTotals(u);return `<div class="border-2 border-orange-100 rounded-2xl p-3 mt-3">
+h+=`<h3 class="font-black text-xl mt-5">👥 الحسابات والصلاحيات والقبض</h3>`+
+users.map(u=>{const t=salesTotals(u);return `<div class="border border-yellow-900 rounded-2xl p-3 mt-3">
 <b>${u.phone}</b> | ${roleName[u.role]||u.role}
 ${u.role=="sales"?`<br><span class="text-sm">صفقات: ${t.count} | عمولات: ${money(t.comm)} | إجمالي القبض: <b>${money(t.total)}</b></span>`:""}
 <input id="n_${u.id}" placeholder="الاسم" value="${u.name||""}">
@@ -187,15 +186,15 @@ h+=`<h3 class="font-black text-xl mt-5">📋 كل الصفقات</h3>`+(deals.ma
 }else h+=`<h3 class="font-black text-xl mt-5">عقاراتي (${mine.length})</h3>`+(mine.map(x=>row(x)).join("")||"<p>لسه مضفتش</p>");
 show(h)}
 function row(x){const can=myRole=="admin"||x.ownerPhone==myPhone;
-return `<div class="border-2 border-orange-100 rounded-2xl p-3 mt-2 flex gap-3"><img src="${x.img||''}" class="w-20 h-20 object-cover rounded-xl">
+return `<div class="border border-yellow-900 rounded-2xl p-3 mt-2 flex gap-3"><img src="${x.img||''}" class="w-20 h-20 object-cover rounded-xl">
 <div class="flex-1"><b>${x.title||""}</b> | ${x.area||""}<br>${money(x.price)}<br>
 <span class="text-sm">الناشر: ${x.ownerPhone||"-"} (${roleName[x.ownerRole]||x.ownerRole||"-"}) | ${x.status=="approved"?"منشور ✅":"قيد المراجعة ⏳"}</span>
 <div class="flex gap-2 mt-2 flex-wrap">
 ${myRole=="admin"&&x.status!="approved"?`<button onclick="setStatus('${x.id}','approved')" class="btn bg-green-500">موافقة ✅</button>`:""}
-${myRole=="admin"&&x.status=="approved"?`<button onclick="setStatus('${x.id}','pending')" class="btn bg-yellow-500">إخفاء</button>`:""}
+${myRole=="admin"&&x.status=="approved"?`<button onclick="setStatus('${x.id}','pending')" class="btn bg-yellow-600">إخفاء</button>`:""}
 ${can?`<button onclick="openAdd('${x.id}')" class="btn bg-purple-500">تعديل</button><button onclick="delProp('${x.id}')" class="btn bg-red-500">مسح</button>`:""}
 </div></div></div>`}
-function dealRow(d){return `<div class="border-2 border-pink-100 rounded-2xl p-3 mt-2">
+function dealRow(d){return `<div class="border border-yellow-900 rounded-2xl p-3 mt-2">
 <b>${d.client||""}</b> ${d.clientPhone?"| "+d.clientPhone:""}<br>
 <span class="text-sm">العقار: ${d.property||"-"} | البيع: ${money(d.amount)} | العمولة: <b>${money(d.commission)}</b><br>
 السيلز: ${d.salesPhone} | ${d.status=="approved"?"معتمدة ✅":d.status=="rejected"?"مرفوضة ❌":"مستنية تأكيد الإدارة ⏳"}</span>
@@ -206,7 +205,7 @@ ${myRole=="admin"?`<div class="flex gap-2 mt-2 flex-wrap">
 function openDeal(){show(`<h2 class="text-2xl font-black gradtext">سجل صفقة / عميل</h2>
 <input id="d_client" placeholder="اسم العميل"><input id="d_phone" placeholder="رقم العميل">
 <input id="d_prop" placeholder="العقار"><input id="d_amount" placeholder="سعر البيع بالأرقام" inputmode="numeric">
-<button onclick="saveDeal()" class="w-full grad text-white py-3 rounded-xl mt-3 font-black">إرسال للإدارة للتأكيد</button>`)}
+<button onclick="saveDeal()" class="w-full grad py-3 rounded-xl mt-3 font-black">إرسال للإدارة للتأكيد</button>`)}
 async function saveDeal(){await db.collection("deals").add({client:d_client.value,clientPhone:d_phone.value,property:d_prop.value,amount:num(d_amount.value),commission:commOf(myData,d_amount.value),salesPhone:myPhone,status:"pending",createdAt:Date.now()});
 alert("اتبعتت للإدارة ✅");openDash()}
 async function saveUser(id){await db.collection("users").doc(id).update({
@@ -215,4 +214,7 @@ salary:num(document.getElementById("s_"+id).value),commType:document.getElementB
 commValue:num(document.getElementById("cv_"+id).value)});alert("اتحفظ ✅");setTimeout(openDash,500)}
 async function setStatus(id,s){await db.collection("properties").doc(id).update({status:s});setTimeout(openDash,400)}
 async function delProp(id){if(confirm("تمسح العقار؟")){await db.collection("properties").doc(id).delete();setTimeout(openDash,400)}}
-async function setDeal(id,s){await db.collection("deals").doc
+async function setDeal(id,s){await db.collection("deals").doc(id).update({status:s});setTimeout(openDash,400)}
+async function delDeal(id){if(confirm("تمسح الصفقة؟")){await db.collection("deals").doc(id).delete();setTimeout(openDash,400)}}
+</script>
+</body></html>
