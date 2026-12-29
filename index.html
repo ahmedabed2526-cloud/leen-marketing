@@ -249,3 +249,26 @@ async function setDeal(id,s){await db.collection("deals").doc(id).update({status
 async function delDeal(id){if(confirm("تمسح الصفقة؟")){await db.collection("deals").doc(id).delete();setTimeout(openDash,400)}}
 </script>
 </body></html>
+<script>
+window.openAuth=function(){if(me){auth.signOut();return}
+modalBody.style.padding="0";modalBody.style.overflow="hidden";
+show(`<div style="background:linear-gradient(rgba(5,15,36,.72),rgba(5,15,36,.96)),url('https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1000') center/cover;border:1px solid #c9a227;border-radius:24px;padding:28px 22px">
+<div class="text-center">
+<div style="font-size:54px;line-height:1">🏢</div>
+<div class="gradtext" style="font-size:52px;font-weight:900;line-height:1.1">لين</div>
+<p class="gradtext font-black">— للتسويق العقاري —</p>
+<h2 style="font-size:34px;font-weight:900;margin-top:22px">مرحباً بعودتك</h2>
+<p style="color:#dbe4f5">سجل دخولك لمتابعة أحدث العقارات<br>والعروض الحصرية</p></div>
+<input id="phone" inputmode="tel" placeholder="رقم الموبايل    🇪🇬 +01x xxxx xxxx 📞" style="border-radius:16px;padding:16px;background:rgba(7,20,46,.85)">
+<div class="relative"><input id="pass" type="password" placeholder="كلمة السر 🔒" style="border-radius:16px;padding:16px;background:rgba(7,20,46,.85)">
+<button onclick="pass.type=pass.type=='password'?'text':'password'" class="absolute left-4" style="top:24px">👁</button></div>
+<div class="flex justify-between mt-4 font-bold">
+<label><input type="checkbox" checked style="width:auto;accent-color:#d4af37"> تذكرني</label>
+<button onclick="alert('كلمنا واتساب ونصفّرهالك')" class="gradtext">نسيت كلمة السر؟</button></div>
+<button onclick="login()" class="w-full grad font-black" style="padding:16px;border-radius:16px;margin-top:18px;font-size:22px">دخول &nbsp; ←</button>
+<p class="text-center mt-5">ليس لديك حساب؟ <button onclick="signup()" class="gradtext font-black">إنشاء حساب جديد</button></p>
+<p class="text-center mt-3" style="color:#b8c4dd">— أو —</p>
+<button onclick="modal.classList.add('hidden')" class="w-full font-black" style="padding:14px;border-radius:16px;margin-top:10px;background:rgba(7,20,46,.9);border:1px solid #c9a227;color:#fff">👤 &nbsp; دخول كزائر<br><span style="font-size:13px;color:#dbe4f5;font-weight:700">تصفح العقارات بدون تسجيل</span></button>
+<p class="text-center mt-6 gradtext font-black">🏠 لين للتسويق العقاري<br><span style="color:#dbe4f5">بيتك القادم يبدأ من هنا</span></p>
+</div>`)}
+</script></body></html>
