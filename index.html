@@ -18,7 +18,7 @@ header{background:rgba(10,10,10,.96);padding:14px;position:sticky;top:0;z-index:
 input,select,textarea{width:100%;padding:13px;margin:6px 0;border-radius:12px;border:1px solid #8a6d1f;background:#111;color:#fff}
 .filters{padding:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .grid{padding:12px;display:grid;grid-template-columns:1fr;gap:16px}
-.card{position:relative;background:linear-gradient(160deg,#1a1a1a,#0d0d0d);border:1px solid #8a6d1f;border-radius:20px;padding:16px;box-shadow:0 8px 24px rgba(212,175,55,.12);overflow:hidden}
+.card{position:relative;background:linear-gradient(160deg,#1a1a1a,#0d0d0d);border:1px solid #8a6d1f;border-radius:20px;padding:16px;overflow:hidden}
 .card img{width:100%;height:220px;object-fit:cover;border-radius:14px;margin-bottom:12px}
 .card.sold{opacity:.65}
 .soldBadge{position:absolute;top:26px;right:-34px;background:#c0392b;color:#fff;font-weight:bold;padding:8px 42px;transform:rotate(35deg);z-index:2}
@@ -46,6 +46,7 @@ a{color:#f1d27a}
 <div class="logo">LEEN<small>REAL ESTATE</small></div>
 <div class="nav">
 <button id="helloBtn">👋 أهلاً بيك</button>
+<button id="clientBtn" onclick="openClient()">👤 دخول العميل</button>
 <button onclick="showReq()">📋 طلباتي</button>
 <button onclick="openDash()">👑 لوحة التحكم</button>
 <button onclick="openBox('svc')">🎧 خدمة العملاء</button>
@@ -61,7 +62,7 @@ a{color:#f1d27a}
 <select id="cat" onchange="render()"><option value="">كل الأنواع</option><option>شقق</option><option>فيلات</option><option>استوديو</option></select>
 <select id="rooms" onchange="render()"><option value="">كل الغرف</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
 </div>
-<div class="grid" id="grid"></div>
+<div class="grid" id="grid"><p>جاري تحميل الشقق...</p></div>
 <div class="modal" id="detail"><div class="box">
 <button class="close" onclick="closeBox('detail')">✖</button>
 <div id="detailBody"></div>
@@ -79,6 +80,16 @@ a{color:#f1d27a}
 <p>👑 مستر حسين: <a href="tel:+201062619607">01062619607</a></p>
 <p>🏢 الشركة: <a href="tel:01557730031">01557730031</a></p>
 <p>💬 واتساب الشركة: <a href="https://wa.me/201557730031">كلمنا واتساب</a></p>
+</div></div>
+<div class="modal" id="client"><div class="box">
+<button class="close" onclick="closeBox('client')">✖</button>
+<h3>👤 حساب العميل</h3>
+<input id="clName" placeholder="اسمك (لو حساب جديد)">
+<input id="clPhone" placeholder="رقم موبايلك (لو حساب جديد)" inputmode="tel">
+<input id="clEmail" placeholder="الإيميل" type="email">
+<input id="clPass" type="password" placeholder="كلمة السر (6 حروف أو أرقام على الأقل)">
+<button class="btn" onclick="clientLogin()">دخول</button>
+<button class="btn" onclick="clientSignup()">اعمل حساب جديد</button>
 </div></div>
 <div class="modal" id="login"><div class="box">
 <button class="close" onclick="closeBox('login')">✖</button>
@@ -100,29 +111,62 @@ a{color:#f1d27a}
 <button onclick="sendChat()">ابعت</button>
 </div>
 </div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 const KEY="AIzaSyAKhUM88ZS0-wA8kQzUL2nO2edjfcukOtk";
+firebase.initializeApp({
+apiKey:"AIzaSyD8koUiS0LnGQIucbVarGax45FiDG2z4S4",
+authDomain:"leen-71ff0.firebaseapp.com",
+projectId:"leen-71ff0",
+storageBucket:"leen-71ff0.firebasestorage.app",
+messagingSenderId:"1052211951178",
+appId:"1:1052211951178:web:f7d3898300e934fb9358b3"
+});
+const auth=firebase.auth(),db=firebase.firestore();
 const DEFAULT_USERS=[
 {name:"مستر أحمد",phone:"01064638440",pass:"1234",role:"manager"},
 {name:"مستر شريف",phone:"01007232022",pass:"2345",role:"manager"},
 {name:"مستر حسين",phone:"01062619607",pass:"3456",role:"manager"}
 ];
-function getUsers(){return DEFAULT_USERS.concat(JSON.parse(localStorage.getItem("leenUsers")||"[]"));}
-let user=JSON.parse(localStorage.getItem("leenUser")||"null");
-let apts=JSON.parse(localStorage.getItem("leenApts")||"null")||[
+const SEED=[
 {t:"شقة فاخرة في التجمع الخامس",p:4500000,a:180,r:3,b:2,f:"الدور الثالث",c:"شقق",d:"تشطيب سوبر لوكس، قريبة من الجامعة الأمريكية وشارع التسعين.",imgs:[],sold:false},
 {t:"شقة في مدينة نصر",p:2800000,a:128,r:3,b:1,f:"الدور الخامس",c:"شقق",d:"قريبة من سيتي ستارز، تشطيب حديث.",imgs:[],sold:false},
 {t:"شقة في المعادي",p:3200000,a:120,r:2,b:2,f:"الدور الثاني",c:"شقق",d:"منطقة هادية قريبة من شارع 9.",imgs:[],sold:false},
 {t:"فيلا في الشيخ زايد",p:15000000,a:450,r:5,b:4,f:"أرضي وأول",c:"فيلات",d:"حديقة خاصة وحمام سباحة.",imgs:[],sold:false},
 {t:"استوديو في الزمالك",p:1500000,a:65,r:1,b:1,f:"الدور الرابع",c:"استوديو",d:"مفروش بالكامل قريب من النيل.",imgs:[],sold:false}
 ];
-let cur=null,history=[];
+let user=JSON.parse(localStorage.getItem("leenUser")||"null");
+let client=null,clientProfile=null,apts=[],staffList=[],reqList=[],cur=null,history=[],seeded=false;
 function money(x){return (+x).toLocaleString("en")+" ج.م";}
-function save(){try{localStorage.setItem("leenApts",JSON.stringify(apts));}catch(e){alert("الصور كبيرة أوي، اختار صور أقل");}}
 function norm(p){p=(p||"").replace(/\D/g,"");if(p.startsWith("20"))p="0"+p.slice(2);return p;}
+function getUsers(){return DEFAULT_USERS.concat(staffList);}
+db.collection("apts").orderBy("createdAt","desc").onSnapshot(s=>{
+apts=s.docs.map(d=>({id:d.id,...d.data()}));render();
+},e=>{document.getElementById("grid").innerHTML="<p>مش عارف يحمل الشقق، جرب تحدث الصفحة.</p>";});
+db.collection("staff").onSnapshot(s=>{staffList=s.docs.map(d=>({id:d.id,...d.data()}));});
+db.collection("requests").orderBy("createdAt","desc").onSnapshot(s=>{reqList=s.docs.map(d=>({id:d.id,...d.data()}));});
+auth.onAuthStateChanged(async u=>{
+client=u;clientProfile=null;
+if(u){let d=await db.collection("users").doc(u.uid).get();if(d.exists)clientProfile=d.data();}
+refreshUser();});
 function refreshUser(){
-helloBtn.textContent=user?("👋 أهلاً "+user.name):"👋 أهلاً بيك";
+let name=user?user.name:(clientProfile?clientProfile.name:(client?client.email:""));
+helloBtn.textContent=name?("👋 أهلاً "+name):"👋 أهلاً بيك";
+clientBtn.textContent=client?"🚪 خروج العميل":"👤 دخول العميل";
 loginBtn.textContent=user?"🚪 تسجيل خروج":"🔐 دخول المديرين والموظفين";}
+function openClient(){if(client){auth.signOut();alert("تم تسجيل الخروج");}else openBox("client");}
+async function clientSignup(){
+try{
+let c=await auth.createUserWithEmailAndPassword(clEmail.value.trim(),clPass.value);
+await db.collection("users").doc(c.user.uid).set({name:clName.value,phone:norm(clPhone.value),email:clEmail.value.trim(),createdAt:Date.now()});
+closeBox("client");alert("اتعمل حسابك ✅ أهلاً بيك في LEEN");
+}catch(e){alert("معلش: "+e.message);}}
+async function clientLogin(){
+try{await auth.signInWithEmailAndPassword(clEmail.value.trim(),clPass.value);
+closeBox("client");alert("أهلاً بيك 👋");
+}catch(e){alert("الإيميل أو كلمة السر غلط، أو لسه معملتش حساب");}}
 function openLogin(){if(user){user=null;localStorage.removeItem("leenUser");refreshUser();alert("تم تسجيل الخروج");}else openBox("login");}
 function doLogin(){
 let u=getUsers().find(x=>norm(x.phone)==norm(lgPhone.value)&&x.pass==lgPass.value);
@@ -130,53 +174,50 @@ if(!u)return alert("الرقم أو كلمة السر غلط");
 user={name:u.name,phone:u.phone,role:u.role};
 localStorage.setItem("leenUser",JSON.stringify(user));
 refreshUser();closeBox("login");alert("أهلاً "+u.name+" 👑");openDash();}
-function addUser(){
+async function seedIfEmpty(){
+if(seeded||apts.length)return;seeded=true;
+for(let i=0;i<SEED.length;i++)await db.collection("apts").add({...SEED[i],createdAt:Date.now()-i*1000});}
+async function addUser(){
 let name=uName.value.trim(),phone=norm(uPhone.value),pass=uPass.value.trim(),role=uRole.value;
 if(!name||phone.length<11||!pass)return alert("اكتب الاسم والرقم وكلمة السر");
 if(getUsers().some(x=>norm(x.phone)==phone))return alert("الرقم ده متسجل قبل كده");
-let list=JSON.parse(localStorage.getItem("leenUsers")||"[]");
-list.push({name:name,phone:phone,pass:pass,role:role});
-localStorage.setItem("leenUsers",JSON.stringify(list));
-alert("اتضاف "+name+" ✅");openDash();}
-function delUser(i){
-let list=JSON.parse(localStorage.getItem("leenUsers")||"[]");
-if(confirm("تمسح "+list[i].name+"؟")){list.splice(i,1);localStorage.setItem("leenUsers",JSON.stringify(list));openDash();}}
+await db.collection("staff").add({name:name,phone:phone,pass:pass,role:role,createdAt:Date.now()});
+alert("اتضاف "+name+" ✅ هيقدر يدخل من موبايله");setTimeout(openDash,600);}
+async function delUser(id){if(confirm("تمسح الموظف ده؟")){await db.collection("staff").doc(id).delete();setTimeout(openDash,600);}}
 function render(){
 let q=document.getElementById("q").value,cat=document.getElementById("cat").value,rm=document.getElementById("rooms").value;
 let list=apts.filter(x=>(!q||(x.t+x.d).includes(q))&&(!cat||x.c==cat)&&(!rm||x.r==rm));
 document.getElementById("grid").innerHTML=list.length?list.map(x=>
 `<div class="card ${x.sold?"sold":""}">${x.sold?'<div class="soldBadge">تم البيع</div>':""}${x.imgs&&x.imgs[0]?`<img src="${x.imgs[0]}">`:""}<h3>${x.t}</h3><div class="price">${money(x.p)}</div>
 <p>${x.a}م² • ${x.r} غرف • ${x.b} حمام • ${x.f}</p><p>${x.d}</p>
-<button class="btn" onclick="openDetail(${apts.indexOf(x)})">${x.sold?"اتباعت ✅":"التفاصيل وحجز معاينة"}</button></div>`).join("")
-:"<p>مفيش حاجة مطابقة، جرب تغير البحث.</p>";}
-function openDetail(i){cur=apts[i];
+<button class="btn" onclick="openDetail('${x.id}')">${x.sold?"اتباعت ✅":"التفاصيل وحجز معاينة"}</button></div>`).join("")
+:"<p>مفيش شقق لسه، أو مفيش حاجة مطابقة لبحثك.</p>";}
+function openDetail(id){cur=apts.find(x=>x.id==id);
+if(clientProfile){bkName.value=clientProfile.name||"";bkPhone.value=clientProfile.phone||"";}
 document.getElementById("detailBody").innerHTML=`<h3 style="color:#d4af37">${cur.t}</h3>`+
 (cur.sold?'<p style="color:#ff6b5e;font-weight:bold">✅ الشقة دي اتباعت</p>':"")+
 ((cur.imgs||[]).map(s=>`<img src="${s}">`).join(""))+
 `<div class="price">${money(cur.p)}</div><p>${cur.a}م² • ${cur.r} غرف • ${cur.b} حمام • ${cur.f}</p><p>${cur.d}</p>`;
 openBox("detail");}
-function book(){
+async function book(){
 if(cur.sold)return alert("الشقة دي اتباعت خلاص ✅ كلمنا نرشحلك غيرها");
-let n=bkName.value,p=bkPhone.value,d=bkDate.value;
-if(!n||!p)return alert("اكتب اسمك ورقمك");
-let req=JSON.parse(localStorage.getItem("leenReq")||"[]");
-req.push({apt:cur.t,name:n,phone:p,date:d});
-localStorage.setItem("leenReq",JSON.stringify(req));
+let n=bkName.value,p=norm(bkPhone.value),d=bkDate.value;
+if(!n||p.length<11)return alert("اكتب اسمك ورقمك صح");
+await db.collection("requests").add({apt:cur.t,name:n,phone:p,date:d,uid:client?client.uid:"",email:client?client.email:"",createdAt:Date.now()});
 alert("تمام يا "+n+" ✅ هنكلمك على "+p+" نأكد المعاينة");
 closeBox("detail");}
 function showReq(){
-let req=JSON.parse(localStorage.getItem("leenReq")||"[]");
-panelBody.innerHTML="<h3>📋 طلباتي</h3>"+(req.length?req.map(r=>`<p>🏠 ${r.apt}<br>${r.name} • ${r.phone} • ${r.date||""}</p>`).join(""):"<p>لسه معملتش طلبات.</p>");
+let mine=client?reqList.filter(r=>r.uid==client.uid):[];
+panelBody.innerHTML="<h3>📋 طلباتي</h3>"+(client?(mine.length?mine.map(r=>`<p>🏠 ${r.apt}<br>${r.name} • ${r.phone} • ${r.date||""}</p>`).join(""):"<p>لسه معملتش طلبات.</p>"):"<p>سجل دخولك كعميل الأول عشان تشوف طلباتك.</p>");
 openBox("panel");}
-function openDash(){
+async function openDash(){
 if(!user){alert("سجل دخول الأول برقمك وكلمة السر");return openBox("login");}
-let req=JSON.parse(localStorage.getItem("leenReq")||"[]");
+await seedIfEmpty();
 let html=`<h3>👑 لوحة تحكم ${user.name}</h3>
 <p>${user.role=="manager"?"مدير":"موظف"} • ${user.phone}</p>
-<h4>📋 طلبات المعاينة (${req.length})</h4>`+
-(req.length?req.map(r=>`<p>🏠 ${r.apt}<br>👤 ${r.name} • 📞 <a href="tel:${r.phone}">${r.phone}</a> • 📅 ${r.date||""}</p>`).join(""):"<p>مفيش طلبات لسه.</p>");
+<h4>📋 طلبات المعاينة (${reqList.length})</h4>`+
+(reqList.length?reqList.map(r=>`<p>🏠 ${r.apt}<br>👤 ${r.name} • 📞 <a href="tel:${r.phone}">${r.phone}</a> • 📅 ${r.date||""}</p>`).join(""):"<p>مفيش طلبات لسه.</p>");
 if(user.role=="manager"){
-let added=JSON.parse(localStorage.getItem("leenUsers")||"[]");
 html+=`<h4>👥 إدارة الموظفين</h4>
 <input id="uName" placeholder="اسم الموظف">
 <input id="uPhone" placeholder="رقم تليفونه" inputmode="tel">
@@ -185,38 +226,40 @@ html+=`<h4>👥 إدارة الموظفين</h4>
 <button class="btn" onclick="addUser()">➕ ضيف الموظف</button>
 <h4>الموجودين دلوقتي</h4>`+
 DEFAULT_USERS.map(x=>`<p>👑 ${x.name} • ${x.phone} • مدير</p>`).join("")+
-added.map((x,i)=>`<p>${x.role=="manager"?"👑":"👔"} ${x.name} • ${x.phone} • ${x.role=="manager"?"مدير":"موظف"} <button onclick="delUser(${i})">🗑️ امسح</button></p>`).join("")+
+staffList.map(x=>`<p>${x.role=="manager"?"👑":"👔"} ${x.name} • ${x.phone} • ${x.role=="manager"?"مدير":"موظف"} <button onclick="delUser('${x.id}')">🗑️ امسح</button></p>`).join("")+
 `<h4>➕ ضيف شقة</h4>
 <input id="nT" placeholder="عنوان الشقة"><input id="nP" type="number" placeholder="السعر">
 <input id="nA" type="number" placeholder="المساحة"><input id="nR" type="number" placeholder="الغرف">
 <input id="nB" type="number" placeholder="الحمامات"><input id="nF" placeholder="الدور">
 <select id="nC"><option>شقق</option><option>فيلات</option><option>استوديو</option></select>
 <textarea id="nD" placeholder="الوصف والمكان بالتفصيل"></textarea>
-<label>📸 صور الشقة</label>
+<label>📸 صور الشقة (لحد 4 صور)</label>
 <input id="nImgs" type="file" accept="image/*" multiple>
 <button class="btn" onclick="addApt()">➕ ضيف شقة</button>
 <h4>🏠 الشقق الموجودة (${apts.length})</h4>`+
-apts.map((x,i)=>`<p>${x.sold?"✅ اتباعت - ":""}${x.t} (${(x.imgs||[]).length} صورة)<br>
-<button onclick="toggleSold(${i})">${x.sold?"↩️ رجعها متاحة":"✅ اتباعت"}</button>
-<button onclick="delApt(${i})">🗑️ امسح</button></p>`).join("");}
+apts.map(x=>`<p>${x.sold?"✅ اتباعت - ":""}${x.t} (${(x.imgs||[]).length} صورة)<br>
+<button onclick="toggleSold('${x.id}')">${x.sold?"↩️ رجعها متاحة":"✅ اتباعت"}</button>
+<button onclick="delApt('${x.id}')">🗑️ امسح</button></p>`).join("");}
 panelBody.innerHTML=html;openBox("panel");}
-function toggleSold(i){apts[i].sold=!apts[i].sold;save();render();openDash();}
+async function toggleSold(id){let x=apts.find(a=>a.id==id);await db.collection("apts").doc(id).update({sold:!x.sold});setTimeout(openDash,600);}
 function shrink(file){return new Promise(res=>{
 let img=new Image(),url=URL.createObjectURL(file);
 img.onload=function(){
-let scale=Math.min(1,900/img.width),cv=document.createElement("canvas");
+let scale=Math.min(1,700/img.width),cv=document.createElement("canvas");
 cv.width=img.width*scale;cv.height=img.height*scale;
 cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
-URL.revokeObjectURL(url);res(cv.toDataURL("image/jpeg",.72));};
+URL.revokeObjectURL(url);res(cv.toDataURL("image/jpeg",.6));};
 img.onerror=function(){res(null);};
 img.src=url;});}
 async function addApt(){
 if(!nT.value||!nP.value)return alert("اكتب عنوان الشقة وسعرها");
-let files=[...document.getElementById("nImgs").files].slice(0,6),imgs=[];
+let files=[...document.getElementById("nImgs").files].slice(0,4),imgs=[];
 for(let f of files){let s=await shrink(f);if(s)imgs.push(s);}
-apts.unshift({t:nT.value,p:+nP.value,a:+nA.value,r:+nR.value,b:+nB.value,f:nF.value,c:nC.value,d:nD.value,imgs:imgs,sold:false});
-save();render();alert("اتضافت بـ "+imgs.length+" صورة ✅");openDash();}
-function delApt(i){if(confirm("تمسح "+apts[i].t+"؟")){apts.splice(i,1);save();render();openDash();}}
+try{
+await db.collection("apts").add({t:nT.value,p:+nP.value,a:+nA.value,r:+nR.value,b:+nB.value,f:nF.value,c:nC.value,d:nD.value,imgs:imgs,sold:false,createdAt:Date.now()});
+alert("اتضافت بـ "+imgs.length+" صورة ✅ هتظهر عند كل الناس");setTimeout(openDash,600);
+}catch(e){alert("الصور كبيرة أوي، جرب صور أقل");}}
+async function delApt(id){let x=apts.find(a=>a.id==id);if(confirm("تمسح "+x.t+"؟")){await db.collection("apts").doc(id).delete();setTimeout(openDash,600);}}
 function openBox(id){document.getElementById(id).style.display="block";}
 function closeBox(id){document.getElementById(id).style.display="none";}
 function toggleChat(){
@@ -240,7 +283,7 @@ if(r.ok){let reply=d.candidates[0].content.parts.map(p=>p.text||"").join("");
 wait.textContent=reply;history.push({role:"assistant",content:reply});return;}
 }catch(e){}}
 wait.textContent="معلش، المساعد مش شغال دلوقتي 🙏 كلمنا من خدمة العملاء فوق وهنساعدك على طول.";}
-refreshUser();render();
+refreshUser();
 </script>
 </body>
 </html>
