@@ -6,37 +6,40 @@
 <title>LEEN Real Estate</title>
 <style>
 *{box-sizing:border-box;font-family:Tahoma,Arial}
-body{margin:0;background:#0b1220;color:#fff}
-header{background:#111c33;padding:12px;position:sticky;top:0;z-index:5}
-.logo{font-size:26px;font-weight:bold;color:#d4af37}
-.nav{display:flex;gap:8px;overflow-x:auto;padding:10px 0 2px}
-.nav button{white-space:nowrap;background:#1d2c4d;color:#fff;border:1px solid #d4af37;border-radius:20px;padding:8px 14px}
-.hero{padding:28px 16px;text-align:center;background:linear-gradient(#16264a,#0b1220)}
-.hero h1{color:#d4af37;margin:0 0 8px}
-input,select,textarea{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #445;background:#16213c;color:#fff}
+body{margin:0;background:#070707;color:#f5ead2}
+header{background:rgba(10,10,10,.96);padding:14px;position:sticky;top:0;z-index:5;border-bottom:1px solid #8a6d1f}
+.logo{font-size:32px;font-weight:bold;letter-spacing:3px;color:#d4af37;text-align:center}
+.logo small{display:block;font-size:11px;letter-spacing:5px;color:#cbb26a;margin-top:2px}
+.nav{display:flex;gap:8px;overflow-x:auto;padding:12px 0 2px}
+.nav button{white-space:nowrap;background:#151515;color:#f5ead2;border:1px solid #8a6d1f;border-radius:30px;padding:9px 15px}
+.hero{padding:44px 18px 30px;text-align:center;background:radial-gradient(circle at top,#3a2c07,#070707 70%)}
+.hero h1{color:#d4af37;margin:0 0 10px;font-size:30px;line-height:1.5}
+.hero p{color:#d8c690;line-height:1.8}
+input,select,textarea{width:100%;padding:13px;margin:6px 0;border-radius:12px;border:1px solid #8a6d1f;background:#111;color:#fff}
 .filters{padding:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.grid{padding:12px;display:grid;grid-template-columns:1fr;gap:14px}
-.card{background:#16213c;border:1px solid #2b3d66;border-radius:16px;padding:16px}
-.card h3{color:#d4af37;margin:0 0 8px}
-.price{font-size:20px;font-weight:bold}
-.btn{background:#d4af37;color:#111;border:0;border-radius:10px;padding:12px 18px;font-weight:bold;width:100%;margin-top:10px}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:20;padding:16px;overflow:auto}
-.box{background:#16213c;border-radius:16px;padding:18px;max-width:520px;margin:30px auto}
-.close{float:left;background:#c0392b;color:#fff;border:0;border-radius:8px;padding:6px 12px}
-#chatBtn{position:fixed;bottom:18px;left:18px;background:#d4af37;color:#111;border:0;border-radius:30px;padding:14px 20px;font-weight:bold;z-index:30}
-#chat{display:none;position:fixed;bottom:76px;left:12px;right:12px;max-width:440px;height:70vh;background:#111c33;border:1px solid #d4af37;border-radius:16px;z-index:30;flex-direction:column}
+.grid{padding:12px;display:grid;grid-template-columns:1fr;gap:16px}
+.card{background:linear-gradient(160deg,#1a1a1a,#0d0d0d);border:1px solid #8a6d1f;border-radius:20px;padding:20px;box-shadow:0 8px 24px rgba(212,175,55,.12)}
+.card h3{color:#d4af37;margin:0 0 10px;font-size:20px;line-height:1.6}
+.price{font-size:23px;font-weight:bold;color:#fff}
+.card p{color:#d8c690;line-height:1.8}
+.btn{background:linear-gradient(90deg,#b8912a,#f1d27a,#b8912a);color:#111;border:0;border-radius:12px;padding:13px 18px;font-weight:bold;width:100%;margin-top:12px;font-size:16px}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:20;padding:16px;overflow:auto}
+.box{background:#121212;border:1px solid #8a6d1f;border-radius:20px;padding:20px;max-width:520px;margin:30px auto;line-height:1.9}
+.close{float:left;background:#7a1f1f;color:#fff;border:0;border-radius:8px;padding:6px 12px}
+#chatBtn{position:fixed;bottom:18px;left:18px;background:linear-gradient(90deg,#b8912a,#f1d27a);color:#111;border:0;border-radius:30px;padding:14px 20px;font-weight:bold;z-index:30;box-shadow:0 6px 20px rgba(212,175,55,.35)}
+#chat{display:none;position:fixed;bottom:76px;left:12px;right:12px;max-width:440px;height:70vh;background:#0d0d0d;border:1px solid #d4af37;border-radius:18px;z-index:30;flex-direction:column}
 #msgs{flex:1;overflow:auto;padding:12px}
 .msg{margin:8px 0;padding:10px 12px;border-radius:14px;white-space:pre-wrap;line-height:1.7}
 .me{background:#d4af37;color:#111;margin-left:50px}
-.bot{background:#1d2c4d;margin-right:50px}
+.bot{background:#1d1d1d;border:1px solid #55440f;margin-right:50px}
 .chatIn{display:flex;gap:6px;padding:10px}
 .chatIn button{background:#d4af37;border:0;border-radius:10px;padding:0 18px;font-weight:bold}
-a{color:#d4af37}
+a{color:#f1d27a}
 </style>
 </head>
 <body>
 <header>
-<div class="logo">LEEN 🏠</div>
+<div class="logo">LEEN<small>REAL ESTATE</small></div>
 <div class="nav">
 <button>👋 أهلاً أحمد</button>
 <button onclick="showReq()">📋 طلباتي</button>
@@ -46,8 +49,8 @@ a{color:#d4af37}
 </div>
 </header>
 <div class="hero">
-<h1>LEEN Real Estate</h1>
-<p>شقق وفيلات واستوديوهات للبيع والإيجار</p>
+<h1>بيتك الجديد يبدأ من هنا ✨</h1>
+<p>شقق وفيلات واستوديوهات مختارة بعناية للبيع والإيجار</p>
 <input id="q" placeholder="🔍 دور بمنطقة أو اسم شقة..." oninput="render()">
 </div>
 <div class="filters">
@@ -121,4 +124,52 @@ alert("تمام يا "+n+" ✅ هنكلمك على "+p+" نأكد المعاين
 closeBox("detail");}
 function showReq(){
 let req=JSON.parse(localStorage.getItem("leenReq")||"[]");
-panel
+panelBody.innerHTML="<h3>📋 طلباتي</h3>"+(req.length?req.map(r=>`<p>🏠 ${r.apt}<br>${r.name} • ${r.phone} • ${r.date||""}</p>`).join(""):"<p>لسه معملتش طلبات.</p>");
+openBox("panel");}
+function openAdmin(){
+if(prompt("كلمة سر المدير")!=ADMIN_PASS)return alert("غلط");
+panelBody.innerHTML=`<h3>👑 لوحة المدير</h3>
+<input id="nT" placeholder="عنوان الشقة"><input id="nP" type="number" placeholder="السعر">
+<input id="nA" type="number" placeholder="المساحة"><input id="nR" type="number" placeholder="الغرف">
+<input id="nB" type="number" placeholder="الحمامات"><input id="nF" placeholder="الدور">
+<select id="nC"><option>شقق</option><option>فيلات</option><option>استوديو</option></select>
+<textarea id="nD" placeholder="الوصف والمكان بالتفصيل"></textarea>
+<button class="btn" onclick="addApt()">➕ ضيف شقة</button>
+<h4>الموجود دلوقتي</h4>`+apts.map((x,i)=>`<p>${x.t} <button onclick="delApt(${i})">🗑️ امسح</button></p>`).join("");
+openBox("panel");}
+function addApt(){
+apts.unshift({t:nT.value,p:+nP.value,a:+nA.value,r:+nR.value,b:+nB.value,f:nF.value,c:nC.value,d:nD.value});
+save();render();alert("اتضافت ✅");closeBox("panel");}
+function delApt(i){if(confirm("تمسح "+apts[i].t+"؟")){apts.splice(i,1);save();render();closeBox("panel");}}
+function openStaff(){
+if(prompt("كلمة سر الموظفين")!=STAFF_PASS)return alert("غلط");
+let req=JSON.parse(localStorage.getItem("leenReq")||"[]");
+panelBody.innerHTML="<h3>👔 طلبات المعاينة</h3>"+(req.length?req.map(r=>`<p>🏠 ${r.apt}<br>👤 ${r.name} • 📞 ${r.phone} • 📅 ${r.date||""}</p>`).join(""):"<p>مفيش طلبات لسه.</p>");
+openBox("panel");}
+function openBox(id){document.getElementById(id).style.display="block";}
+function closeBox(id){document.getElementById(id).style.display="none";}
+function toggleChat(){
+let c=document.getElementById("chat");
+c.style.display=c.style.display=="flex"?"none":"flex";
+if(!history.length)addMsg("bot","أهلاً بيك في LEEN 👋 قولي بتدور على إيه بالظبط، منطقة ومساحة وميزانية، وأنا أظبطلك أقرب حاجة.");}
+function addMsg(who,txt){
+let d=document.createElement("div");d.className="msg "+who;d.textContent=txt;
+msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d;}
+async function sendChat(){
+let txt=chatTxt.value.trim();if(!txt)return;
+chatTxt.value="";addMsg("me",txt);history.push({role:"user",content:txt});
+let wait=addMsg("bot","ثانية واحدة... ⏳");
+let system="انت مساعد مبيعات عقارات في شركة LEEN في مصر. اتكلم مصري بسيط وودود. افهم العميل عايز ايه بالظبط من كلامه مهما كتبه، واسأله عن اللي ناقص: المنطقة، المساحة، الغرف، الميزانية. رشح بس من الشقق دي ومتخترعش شقق ولا أسعار ولا أماكن مش مكتوبة: "+JSON.stringify(apts)+" لو سأل عن مكان شقة قوله المكتوب في وصفها بس. لو عايز معاينة قوله يدوس على الشقة وبعدين حجز معاينة، أو يكلم خدمة العملاء. ردودك قصيرة وواضحة.";
+let models=["gemini-2.5-flash","gemini-2.0-flash","gemini-3.8-flash"];
+for(let model of models){
+try{
+let r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+model+":generateContent",{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":KEY},body:JSON.stringify({systemInstruction:{parts:[{text:system}]},contents:history.map(m=>({role:m.role=="assistant"?"model":"user",parts:[{text:m.content}]}))})});
+let d=await r.json();
+if(r.ok){let reply=d.candidates[0].content.parts.map(p=>p.text||"").join("");
+wait.textContent=reply;history.push({role:"assistant",content:reply});return;}
+}catch(e){}}
+wait.textContent="معلش، المساعد مش شغال دلوقتي 🙏 كلمنا من خدمة العملاء فوق وهنساعدك على طول.";}
+render();
+</script>
+</body>
+</html>
