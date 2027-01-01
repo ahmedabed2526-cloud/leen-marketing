@@ -3,244 +3,170 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LEEN Luxury Homes</title>
+<title>LEEN Real Estate</title>
 <style>
 *{box-sizing:border-box;font-family:Tahoma,Arial}
-body{margin:0;background:#0b0b0f;color:#fff;overflow-x:hidden}
-header{background:#000;border-bottom:1px solid #d4af3755;padding:12px;position:sticky;top:0;z-index:50}
-.top{display:flex;align-items:center;gap:10px}
-.logo{font-size:27px;font-weight:bold;letter-spacing:3px;color:#d4af37;line-height:1}
-.logo small{display:block;font-size:9px;letter-spacing:4px;color:#fff;margin-top:3px}
-.search{flex:1;display:flex;background:#fff;border-radius:30px;overflow:hidden}
-.search input{flex:1;border:0;padding:12px;font-size:15px;min-width:0;outline:0}
-.search button{background:#d4af37;border:0;padding:0 18px;font-size:17px}
-.nav{display:flex;gap:16px;margin-top:12px;font-size:13px;overflow-x:auto;white-space:nowrap}
-.nav span{cursor:pointer}
-.hero{position:relative;height:280px;background:url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200') center/cover}
-.hero:before{content:'';position:absolute;inset:0;background:linear-gradient(to top,#0b0b0f 5%,transparent 65%)}
-.hero div{position:absolute;bottom:20px;right:18px;left:18px}
-.hero h1{margin:0;font-size:32px;line-height:1.35;text-shadow:0 2px 10px #000}
-.hero h1 span{color:#d4af37}
-.hero p{color:#eee;margin:6px 0 0;text-shadow:0 1px 6px #000}
-.cats{display:flex;gap:8px;padding:14px;overflow-x:auto}
-.cats button{background:#17171f;color:#fff;border:1px solid #d4af3766;border-radius:25px;padding:9px 20px;white-space:nowrap;font-size:15px}
-.cats button.on{background:#d4af37;color:#000;font-weight:bold}
-h2.sec{padding:0 16px;margin:2px 0;font-size:20px}
-.grid{display:grid;grid-template-columns:1fr;gap:16px;padding:14px}
-@media(min-width:700px){.grid{grid-template-columns:1fr 1fr}}
-.card{background:#15151d;border:1px solid #d4af3733;border-radius:18px;overflow:hidden;box-shadow:0 8px 25px #0009;cursor:pointer}
-.card img{width:100%;height:220px;object-fit:cover;display:block}
-.card .in{padding:14px}
-.badge{background:#d4af37;color:#000;font-size:11px;font-weight:bold;border-radius:12px;padding:3px 10px}
-.card h3{margin:10px 0 6px;font-size:19px}
-.meta{color:#bbb;font-size:14px;line-height:1.8}
-.price{color:#d4af37;font-size:23px;font-weight:bold;margin-top:7px}
-.btn{background:linear-gradient(45deg,#b8912a,#f1d27a);color:#000;border:0;border-radius:25px;padding:12px;width:100%;font-weight:bold;font-size:15px;cursor:pointer}
-.btn2{background:#22222c;color:#fff;border:1px solid #d4af37;border-radius:25px;padding:12px;width:100%;font-weight:bold;cursor:pointer;margin-top:7px}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:100;overflow:auto}
-.box{background:#14141c;margin:22px auto;width:92%;max-width:540px;border:1px solid #d4af3755;border-radius:18px;padding:18px}
-.box input,.box textarea,.box select{width:100%;padding:12px;margin:6px 0;border:1px solid #444;background:#1e1e28;color:#fff;border-radius:10px;font-size:15px}
-.x{float:left;font-size:22px;cursor:pointer;color:#d4af37}
-.req{background:#1e1e28;border:1px solid #333;border-radius:12px;padding:12px;margin:8px 0}
-label{font-size:13px;color:#bbb}
-.float{position:fixed;left:14px;z-index:90;border:0;border-radius:30px;padding:12px 17px;font-weight:bold;box-shadow:0 4px 14px #000a}
-#chatBtn{bottom:16px;background:#d4af37;color:#000}
-#callBtn{bottom:70px;background:#fff;color:#000}
-#chat{display:none;position:fixed;bottom:125px;left:10px;right:10px;max-width:400px;height:60vh;background:#14141c;border:1px solid #d4af37;border-radius:18px;z-index:95;flex-direction:column;overflow:hidden}
-#chatHead{background:#000;color:#d4af37;padding:13px;font-weight:bold}
-#msgs{flex:1;overflow:auto;padding:10px}
-.m{padding:9px 12px;border-radius:15px;margin:6px 0;max-width:86%;line-height:1.6;white-space:pre-wrap}
-.me{background:#8a6d1f;margin-right:auto}
-.bot{background:#262633}
-#chatFoot{display:flex;padding:8px;gap:6px}
-#chatFoot input{flex:1;padding:11px;border:1px solid #444;background:#1e1e28;color:#fff;border-radius:22px;min-width:0}
-#chatFoot button{background:#d4af37;border:0;border-radius:22px;padding:0 17px;font-weight:bold}
-a{text-decoration:none}
+body{margin:0;background:#0b1220;color:#fff}
+header{background:#111c33;padding:12px;position:sticky;top:0;z-index:5}
+.logo{font-size:26px;font-weight:bold;color:#d4af37}
+.nav{display:flex;gap:8px;overflow-x:auto;padding:10px 0 2px}
+.nav button{white-space:nowrap;background:#1d2c4d;color:#fff;border:1px solid #d4af37;border-radius:20px;padding:8px 14px}
+.hero{padding:28px 16px;text-align:center;background:linear-gradient(#16264a,#0b1220)}
+.hero h1{color:#d4af37;margin:0 0 8px}
+input,select,textarea{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #445;background:#16213c;color:#fff}
+.filters{padding:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grid{padding:12px;display:grid;grid-template-columns:1fr;gap:14px}
+.card{background:#16213c;border:1px solid #2b3d66;border-radius:16px;padding:16px}
+.card h3{color:#d4af37;margin:0 0 8px}
+.price{font-size:20px;font-weight:bold}
+.btn{background:#d4af37;color:#111;border:0;border-radius:10px;padding:12px 18px;font-weight:bold;width:100%;margin-top:10px}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:20;padding:16px;overflow:auto}
+.box{background:#16213c;border-radius:16px;padding:18px;max-width:520px;margin:30px auto}
+.close{float:left;background:#c0392b;color:#fff;border:0;border-radius:8px;padding:6px 12px}
+#chatBtn{position:fixed;bottom:18px;left:18px;background:#d4af37;color:#111;border:0;border-radius:30px;padding:14px 20px;font-weight:bold;z-index:30}
+#chat{display:none;position:fixed;bottom:76px;left:12px;right:12px;max-width:440px;height:70vh;background:#111c33;border:1px solid #d4af37;border-radius:16px;z-index:30;flex-direction:column}
+#msgs{flex:1;overflow:auto;padding:12px}
+.msg{margin:8px 0;padding:10px 12px;border-radius:14px;white-space:pre-wrap;line-height:1.7}
+.me{background:#d4af37;color:#111;margin-left:50px}
+.bot{background:#1d2c4d;margin-right:50px}
+.chatIn{display:flex;gap:6px;padding:10px}
+.chatIn button{background:#d4af37;border:0;border-radius:10px;padding:0 18px;font-weight:bold}
+a{color:#d4af37}
 </style>
 </head>
 <body>
 <header>
-<div class="top"><div class="logo">LEEN<small>LUXURY HOMES</small></div>
-<div class="search"><input id="q" placeholder="ابحث عن شقة أو منطقة"><button onclick="render()">🔍</button></div></div>
+<div class="logo">LEEN 🏠</div>
 <div class="nav">
-<span id="who" onclick="openLogin()">👤 تسجيل الدخول</span>
-<span onclick="myReqs()">📦 طلباتي</span>
-<span onclick="openAdmin()">⚙️ لوحة المدير</span>
-<span onclick="toggleChat()">💬 خدمة العملاء</span>
-</div></header>
-
-<section class="hero"><div>
-<h1>بيتك الفخم<br><span>يبدأ من هنا</span></h1>
-<p>شقق وفيلات مختارة بعناية في أرقى المناطق</p>
-</div></section>
-
-<div class="cats" id="cats"></div>
-<h2 class="sec">✨ أحدث الشقق</h2>
+<button>👋 أهلاً أحمد</button>
+<button onclick="showReq()">📋 طلباتي</button>
+<button onclick="openAdmin()">👑 لوحة المدير</button>
+<button onclick="openBox('svc')">🎧 خدمة العملاء</button>
+<button onclick="openStaff()">👔 دخول الموظفين</button>
+</div>
+</header>
+<div class="hero">
+<h1>LEEN Real Estate</h1>
+<p>شقق وفيلات واستوديوهات للبيع والإيجار</p>
+<input id="q" placeholder="🔍 دور بمنطقة أو اسم شقة..." oninput="render()">
+</div>
+<div class="filters">
+<select id="cat" onchange="render()"><option value="">كل الأنواع</option><option>شقق</option><option>فيلات</option><option>استوديو</option></select>
+<select id="rooms" onchange="render()"><option value="">كل الغرف</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+</div>
 <div class="grid" id="grid"></div>
-
-<div class="modal" id="modal"><div class="box" id="box"></div></div>
-<button class="float" id="callBtn" onclick="contacts()">📞 كلمنا</button>
-<button class="float" id="chatBtn" onclick="toggleChat()">💬 اسأل لين AI</button>
-
-<div id="chat"><div id="chatHead">🤖 مساعد LEEN <span class="x" onclick="toggleChat()">✕</span></div>
+<div class="modal" id="detail"><div class="box">
+<button class="close" onclick="closeBox('detail')">✖</button>
+<div id="detailBody"></div>
+<h3>احجز معاينة</h3>
+<input id="bkName" placeholder="اسمك">
+<input id="bkPhone" placeholder="رقم موبايلك">
+<input id="bkDate" type="date">
+<button class="btn" onclick="book()">تأكيد الحجز</button>
+</div></div>
+<div class="modal" id="svc"><div class="box">
+<button class="close" onclick="closeBox('svc')">✖</button>
+<h3>🎧 خدمة العملاء</h3>
+<p>👑 مستر أحمد: <a href="tel:01064638440">01064638440</a></p>
+<p>👔 مستر شريف: <a href="tel:+201007232022">01007232022</a></p>
+<p>👔 مستر حسين: <a href="tel:+201062619607">01062619607</a></p>
+<p>🏢 الشركة: <a href="tel:01557730031">01557730031</a></p>
+<p>💬 واتساب الشركة: <a href="https://wa.me/201557730031">كلمنا واتساب</a></p>
+</div></div>
+<div class="modal" id="panel"><div class="box">
+<button class="close" onclick="closeBox('panel')">✖</button>
+<div id="panelBody"></div>
+</div></div>
+<button id="chatBtn" onclick="toggleChat()">💬 اسأل المساعد</button>
+<div id="chat">
+<div style="padding:12px;color:#d4af37;font-weight:bold">🤖 مساعد LEEN</div>
 <div id="msgs"></div>
-<div id="chatFoot"><input id="chatIn" placeholder="عايز شقة 3 غرف" onkeydown="if(event.key=='Enter')sendChat()"><button onclick="sendChat()">ابعت</button></div></div>
-
+<div class="chatIn">
+<input id="chatTxt" placeholder="اكتب عايز إيه بالظبط..." onkeydown="if(event.key=='Enter')sendChat()">
+<button onclick="sendChat()">ابعت</button>
+</div>
+</div>
 <script>
-var seed=[
-{id:1,t:"شقة فاخرة في التجمع الخامس",p:4500000,a:180,r:3,b:2,f:"سوبر لوكس",c:"شقق",d:"قريبة من الجامعة الأمريكية، فيو مفتوح",img:"https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=900"},
-{id:2,t:"شقة في مدينة نصر",p:2800000,a:135,r:3,b:1,f:"لوكس",c:"شقق",d:"دور خامس، أسانسير، قريبة من سيتي ستارز",img:"https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=900"},
-{id:3,t:"استوديو في الزمالك",p:1900000,a:75,r:1,b:1,f:"مفروش",c:"استوديو",d:"مفروش بالكامل، مناسب للاستثمار",img:"https://images.unsplash.com/photo-1536376072261-38c75010e6c9?w=900"},
-{id:4,t:"فيلا في الشيخ زايد",p:15000000,a:420,r:5,b:4,f:"ألترا لوكس",c:"فيلات",d:"حديقة خاصة وحمام سباحة",img:"https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=900"}];
-var apts,reqs,user,cat='الكل';
-try{apts=JSON.parse(localStorage.getItem('leen3_apts'))||seed;}catch(e){apts=seed;}
-try{reqs=JSON.parse(localStorage.getItem('leen3_reqs'))||[];}catch(e){reqs=[];}
-try{user=JSON.parse(localStorage.getItem('leen3_user'));}catch(e){user=null;}
-function save(){localStorage.setItem('leen3_apts',JSON.stringify(apts));localStorage.setItem('leen3_reqs',JSON.stringify(reqs));}
-function money(n){return Number(n).toLocaleString('en-US')+' ج.م';}
-function cats(){var cs=['الكل','شقق','فيلات','استوديو'],h='';
-for(var i=0;i<cs.length;i++)h+='<button class="'+(cs[i]==cat?'on':'')+'" onclick="cat=\''+cs[i]+'\';cats();render()">'+cs[i]+'</button>';
-document.getElementById('cats').innerHTML=h;}
-function render(){var q=document.getElementById('q').value.trim(),h='';
-for(var i=0;i<apts.length;i++){var x=apts[i];
-if((cat=='الكل'||x.c==cat)&&(!q||x.t.indexOf(q)>-1||x.d.indexOf(q)>-1))
-h+='<div class="card" onclick="detail('+x.id+')"><img src="'+x.img+'"><div class="in"><span class="badge">'+x.c+'</span><h3>'+x.t+'</h3><div class="meta">📐 '+x.a+' م² &nbsp; 🛏️ '+x.r+' غرف &nbsp; 🛁 '+x.b+' حمام<br>'+x.f+'</div><div class="price">'+money(x.p)+'</div></div></div>';}
-document.getElementById('grid').innerHTML=h||'<p>لا توجد نتائج</p>';
-document.getElementById('who').textContent=user?('👤 أهلاً '+user.name):'👤 تسجيل الدخول';}
-function show(h){document.getElementById('box').innerHTML='<span class="x" onclick="closeM()">✕</span>'+h;document.getElementById('modal').style.display='block';}
-function closeM(){document.getElementById('modal').style.display='none';}
-function findApt(id){for(var i=0;i<apts.length;i++)if(apts[i].id==id)return apts[i];}
-function detail(id){var x=findApt(id);
-show('<img src="'+x.img+'" style="width:100%;border-radius:14px"><h3>'+x.t+'</h3><div class="price">'+money(x.p)+'</div><p class="meta">📐 '+x.a+' م² • 🛏️ '+x.r+' غرف • 🛁 '+x.b+' حمام • '+x.f+'</p><p>'+x.d+'</p><button class="btn" onclick="book('+x.id+')">احجز معاينة</button><button class="btn2" onclick="closeM();toggleChat(true);askAbout(\''+x.t+'\')">اسأل المساعد عنها</button>');}
-function book(id){var x=findApt(id);if(!user){openLogin();alert('سجل دخولك الأول');return;}
-reqs.push({apt:x.t,name:user.name,phone:user.phone,date:new Date().toLocaleString('ar-EG')});save();
-show('<h3>✅ تم حجز المعاينة</h3><p>'+x.t+'</p><p>هنكلمك على '+user.phone+'</p>');}
-function openLogin(){show('<h3>تسجيل الدخول</h3><input id="ln" placeholder="الاسم" value="'+(user?user.name:'')+'"><input id="lp" placeholder="رقم الموبايل" inputmode="tel" value="'+(user?user.phone:'')+'"><button class="btn" onclick="login()">دخول</button>'+(user?'<button class="btn2" onclick="logout()">تسجيل خروج</button>':''));}
-function login(){var n=document.getElementById('ln').value.trim(),p=document.getElementById('lp').value.trim();
-if(!n||!p){alert('اكتب الاسم ورقم الموبايل');return;}
-user={name:n,phone:p};localStorage.setItem('leen3_user',JSON.stringify(user));closeM();render();}
-function logout(){user=null;localStorage.removeItem('leen3_user');closeM();render();}
-function myReqs(){if(!user){openLogin();return;}var h='<h3>📦 طلباتي</h3>',found=0;
-for(var i=0;i<reqs.length;i++)if(reqs[i].phone==user.phone){found++;h+='<div class="req"><b>'+reqs[i].apt+'</b><br>'+reqs[i].date+'<br>قيد التأكيد</div>';}
-show(found?h:h+'<p>لسه معندكش طلبات</p>');}
-function contacts(){show('<h3>📞 خدمة العملاء</h3>'
-+'<div class="req"><b>مستر حسين</b><br><br><a href="tel:+201062619607"><button class="btn">📞 مكالمة</button></a><a href="https://wa.me/201062619607" target="_blank"><button class="btn2">💬 واتساب</button></a></div>'
-+'<div class="req"><b>مستر شريف</b><br><br><a href="tel:+201007232022"><button class="btn">📞 مكالمة</button></a><a href="https://wa.me/201007232022" target="_blank"><button class="btn2">💬 واتساب</button></a></div>');}
-var managers={'1234':'أحمد','1111':'مستر حسين','2222':'مستر شريف'};
-function openAdmin(){show('<h3>⚙️ لوحة المدير</h3><input id="ap" type="password" placeholder="كلمة السر"><button class="btn" onclick="adminIn()">دخول</button>');}
-function adminIn(){var p=document.getElementById('ap').value;if(!managers[p]){alert('كلمة السر غلط');return;}admin(managers[p]);}
-function admin(name){var h='<h3>أهلاً '+name+' 👋</h3><h3>➕ إضافة شقة</h3>'
-+'<input id="at" placeholder="العنوان"><input id="aprice" type="number" placeholder="السعر">'
-+'<input id="aarea" type="number" placeholder="المساحة م²"><input id="arooms" type="number" placeholder="عدد الغرف">'
-+'<input id="abath" type="number" placeholder="عدد الحمامات"><input id="afin" placeholder="التشطيب">'
-+'<select id="acat"><option>شقق</option><option>فيلات</option><option>استوديو</option></select>'
-+'<textarea id="adesc" placeholder="الوصف"></textarea><label>📸 صورة الشقة</label><input id="aimg" type="file" accept="image/*">'
-+'<button class="btn" onclick="addApt()">إضافة للموقع</button><h3>🏠 الشقق ('+apts.length+')</h3>';
-for(var i=0;i<apts.length;i++)h+='<div class="req"><b>'+apts[i].t+'</b> - '+money(apts[i].p)+' <button onclick="delApt('+apts[i].id+')">🗑️</button></div>';
-h+='<h3>📦 طلبات العملاء ('+reqs.length+')</h3>';if(!reqs.length)h+='<p>لا توجد طلبات</p>';
-for(var j=0;j<reqs.length;j++)h+='<div class="req"><b>'+reqs[j].apt+'</b><br>'+reqs[j].name+' - '+reqs[j].phone+'<br>'+reqs[j].date+'</div>';
-h+='<h3>🤖 إعدادات الشات AI</h3><label>مفتاح Gemini المجاني</label><input id="gkey" value="'+(localStorage.getItem('leen_gkey')||'')+'" placeholder="الصق المفتاح">'
-+'<label>رابط السيرفر المدفوع بعدين</label><input id="gend" value="'+(localStorage.getItem('leen_gend')||'')+'" placeholder="https://">'
-+'<button class="btn2" onclick="saveSettings()">حفظ الإعدادات</button>';show(h);}
-function saveSettings(){localStorage.setItem('leen_gkey',document.getElementById('gkey').value.trim());localStorage.setItem('leen_gend',document.getElementById('gend').value.trim());alert('اتحفظت ✅');}
-function delApt(id){apts=apts.filter(function(x){return x.id!=id;});save();render();admin('');}
-function addApt(){var f=document.getElementById('aimg').files[0];
-function make(img){apts.unshift({id:Date.now(),t:document.getElementById('at').value,p:+document.getElementById('aprice').value||0,a:+document.getElementById('aarea').value||0,r:+document.getElementById('arooms').value||0,b:+document.getElementById('abath').value||0,f:document.getElementById('afin').value,c:document.getElementById('acat').value,d:document.getElementById('adesc').value,img:img||seed[0].img});save();render();alert('اتضافت ✅');admin('');}
-if(!f){make('');return;}
-var img=new Image();img.onload=function(){var c=document.createElement('canvas'),s=Math.min(1,800/img.width);c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);make(c.toDataURL('image/jpeg',.75));};img.src=URL.createObjectURL(f);}
-function toggleChat(open){var c=document.getElementById('chat');c.style.display=(open||c.style.display!='flex')?'flex':'none';
-if(c.style.display=='flex'&&!document.getElementById('msgs').innerHTML)addMsg('bot','أهلاً بيك في LEEN 👋\nبتدور على شقة كام غرفة؟');}
-function addMsg(who,text){var d=document.createElement('div');d.className='m '+who;d.textContent=text;var m=document.getElementById('msgs');m.appendChild(d);m.scrollTop=m.scrollHeight;return d;}
-function askAbout(t){document.getElementById('chatIn').value='تفاصيل '+t;sendChat();}
-function localBot(q){var m=q.match(/(\d+)\s*غرف/),rooms=m?+m[1]:0,list=[];
-for(var i=0;i<apts.length;i++)if(!rooms||apts[i].r==rooms)list.push(apts[i]);
-if(q.indexOf('معاين')>-1||q.indexOf('احجز')>-1)return 'دوس على الشقة وبعدين "احجز معاينة" وهنكلمك 📞';
-if(q.indexOf('شقة')>-1||q.indexOf('سعر')>-1||q.indexOf('بكام')>-1||rooms){
-if(!list.length)return 'مش لاقي حاجة مطابقة، جرب عدد غرف تاني.';
-var h='لقيتلك دول:\n';for(var j=0;j<Math.min(4,list.length);j++)h+='\n🏠 '+list[j].t+'\n'+money(list[j].p)+' • '+list[j].a+'م² • '+list[j].r+' غرف\n';return h;}
-return 'أقدر أساعدك تلاقي شقة 🏠\nاكتب: عايز شقة 3 غرف';}
-async function sendChat(){var inp=document.getElementById('chatIn'),q=inp.value.trim();if(!q)return;
-inp.value='';addMsg('me',q);var wait=addMsg('bot','بيفكر... 🤔');
-var key=localStorage.getItem('leen_gkey'),end=localStorage.getItem('leen_gend');
-var ctx='انت مساعد LEEN للشقق، رد بالعامية المصرية باختصار. الشقق: '+JSON.stringify(apts);
+const KEY="حط_المفتاح_هنا";
+const ADMIN_PASS="1234";
+const STAFF_PASS="1111";
+let apts=JSON.parse(localStorage.getItem("leenApts")||"null")||[
+{t:"شقة فاخرة في التجمع الخامس",p:4500000,a:180,r:3,b:2,f:"الدور الثالث",c:"شقق",d:"تشطيب سوبر لوكس، قريبة من الجامعة الأمريكية وشارع التسعين."},
+{t:"شقة في مدينة نصر",p:2800000,a:128,r:3,b:1,f:"الدور الخامس",c:"شقق",d:"قريبة من سيتي ستارز، تشطيب حديث."},
+{t:"شقة في المعادي",p:3200000,a:120,r:2,b:2,f:"الدور الثاني",c:"شقق",d:"منطقة هادية قريبة من شارع 9."},
+{t:"فيلا في الشيخ زايد",p:15000000,a:450,r:5,b:4,f:"أرضي وأول",c:"فيلات",d:"حديقة خاصة وحمام سباحة."},
+{t:"استوديو في الزمالك",p:1500000,a:65,r:1,b:1,f:"الدور الرابع",c:"استوديو",d:"مفروش بالكامل قريب من النيل."}
+];
+let cur=null,history=[];
+function money(x){return x.toLocaleString("en")+" ج.م";}
+function save(){localStorage.setItem("leenApts",JSON.stringify(apts));}
+function render(){
+let q=document.getElementById("q").value,cat=document.getElementById("cat").value,rm=document.getElementById("rooms").value;
+let list=apts.filter(x=>(!q||(x.t+x.d).includes(q))&&(!cat||x.c==cat)&&(!rm||x.r==rm));
+document.getElementById("grid").innerHTML=list.length?list.map(x=>
+`<div class="card"><h3>${x.t}</h3><div class="price">${money(x.p)}</div>
+<p>${x.a}م² • ${x.r} غرف • ${x.b} حمام • ${x.f}</p><p>${x.d}</p>
+<button class="btn" onclick="openDetail(${apts.indexOf(x)})">التفاصيل وحجز معاينة</button></div>`).join("")
+:"<p>مفيش حاجة مطابقة، جرب تغير البحث.</p>";}
+function openDetail(i){cur=apts[i];
+document.getElementById("detailBody").innerHTML=`<h3 style="color:#d4af37">${cur.t}</h3><div class="price">${money(cur.p)}</div><p>${cur.a}م² • ${cur.r} غرف • ${cur.b} حمام • ${cur.f}</p><p>${cur.d}</p>`;
+openBox("detail");}
+function book(){
+let n=bkName.value,p=bkPhone.value,d=bkDate.value;
+if(!n||!p)return alert("اكتب اسمك ورقمك");
+let req=JSON.parse(localStorage.getItem("leenReq")||"[]");
+req.push({apt:cur.t,name:n,phone:p,date:d});
+localStorage.setItem("leenReq",JSON.stringify(req));
+alert("تمام يا "+n+" ✅ هنكلمك على "+p+" نأكد المعاينة");
+closeBox("detail");}
+function showReq(){
+let req=JSON.parse(localStorage.getItem("leenReq")||"[]");
+panelBody.innerHTML="<h3>📋 طلباتي</h3>"+(req.length?req.map(r=>`<p>🏠 ${r.apt}<br>${r.name} • ${r.phone} • ${r.date||""}</p>`).join(""):"<p>لسه معملتش طلبات.</p>");
+openBox("panel");}
+function openAdmin(){
+if(prompt("كلمة سر المدير")!=ADMIN_PASS)return alert("غلط");
+panelBody.innerHTML=`<h3>👑 لوحة المدير</h3>
+<input id="nT" placeholder="عنوان الشقة"><input id="nP" type="number" placeholder="السعر">
+<input id="nA" type="number" placeholder="المساحة"><input id="nR" type="number" placeholder="الغرف">
+<input id="nB" type="number" placeholder="الحمامات"><input id="nF" placeholder="الدور">
+<select id="nC"><option>شقق</option><option>فيلات</option><option>استوديو</option></select>
+<textarea id="nD" placeholder="الوصف والمكان بالتفصيل"></textarea>
+<button class="btn" onclick="addApt()">➕ ضيف شقة</button>
+<h4>الموجود دلوقتي</h4>`+apts.map((x,i)=>`<p>${x.t} <button onclick="delApt(${i})">🗑️ امسح</button></p>`).join("");
+openBox("panel");}
+function addApt(){
+apts.unshift({t:nT.value,p:+nP.value,a:+nA.value,r:+nR.value,b:+nB.value,f:nF.value,c:nC.value,d:nD.value});
+save();render();alert("اتضافت ✅");closeBox("panel");}
+function delApt(i){if(confirm("تمسح "+apts[i].t+"؟")){apts.splice(i,1);save();render();closeBox("panel");}}
+function openStaff(){
+if(prompt("كلمة سر الموظفين")!=STAFF_PASS)return alert("غلط");
+let req=JSON.parse(localStorage.getItem("leenReq")||"[]");
+panelBody.innerHTML="<h3>👔 طلبات المعاينة</h3>"+(req.length?req.map(r=>`<p>🏠 ${r.apt}<br>👤 ${r.name} • 📞 ${r.phone} • 📅 ${r.date||""}</p>`).join(""):"<p>مفيش طلبات لسه.</p>");
+openBox("panel");}
+function openBox(id){document.getElementById(id).style.display="block";}
+function closeBox(id){document.getElementById(id).style.display="none";}
+function toggleChat(){
+let c=document.getElementById("chat");
+c.style.display=c.style.display=="flex"?"none":"flex";
+if(!history.length)addMsg("bot","أهلاً بيك في LEEN 👋 قولي بتدور على إيه بالظبط، منطقة ومساحة وميزانية، وأنا أظبطلك أقرب حاجة.");}
+function addMsg(who,txt){
+let d=document.createElement("div");d.className="msg "+who;d.textContent=txt;
+msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d;}
+async function sendChat(){
+let txt=chatTxt.value.trim();if(!txt)return;
+chatTxt.value="";addMsg("me",txt);history.push({role:"user",content:txt});
+let wait=addMsg("bot","ثانية واحدة... ⏳");
+let system="انت مساعد مبيعات عقارات في شركة LEEN في مصر. اتكلم مصري بسيط وودود. افهم العميل عايز ايه بالظبط من كلامه مهما كتبه، واسأله عن اللي ناقص: المنطقة، المساحة، الغرف، الميزانية. رشح بس من الشقق دي ومتخترعش شقق ولا أسعار ولا أماكن مش مكتوبة: "+JSON.stringify(apts)+" لو سأل عن مكان شقة قوله المكتوب في وصفها بس. لو عايز معاينة قوله يدوس على الشقة وبعدين حجز معاينة، أو يكلم خدمة العملاء. ردودك قصيرة وواضحة.";
+let models=["gemini-2.5-flash","gemini-2.0-flash","gemini-3.8-flash"];
+for(let model of models){
 try{
-if(end){var r=await fetch(end,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:q,context:ctx})});var j=await r.json();wait.textContent=j.reply||localBot(q);}
-else if(key){var r2=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent?key='+key,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:ctx+'\nسؤال العميل: '+q}]}]})});var j2=await r2.json();wait.textContent=(j2.candidates&&j2.candidates[0].content.parts[0].text)||localBot(q);}
-else wait.textContent=localBot(q);
-}catch(e){wait.textContent=localBot(q);}}
-cats();render();
+let r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+model+":generateContent",{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":KEY},body:JSON.stringify({systemInstruction:{parts:[{text:system}]},contents:history.map(m=>({role:m.role=="assistant"?"model":"user",parts:[{text:m.content}]}))})});
+let d=await r.json();
+if(r.ok){let reply=d.candidates[0].content.parts.map(p=>p.text||"").join("");
+wait.textContent=reply;history.push({role:"assistant",content:reply});return;}
+}catch(e){}}
+wait.textContent="معلش، المساعد مش شغال دلوقتي 🙏 كلمنا من خدمة العملاء فوق وهنساعدك على طول.";}
+render();
 </script>
 </body>
 </html>
-<script>
-contacts=function(){show('<h3>📞 خدمة العملاء</h3>'
-+'<div class="req"><b>🏢 رقم الشركة</b><br><br><a href="tel:+2015577300031"><button class="btn">📞 مكالمة</button></a><a href="https://wa.me/2015577300031" target="_blank"><button class="btn2">💬 واتساب</button></a></div>'
-+'<div class="req"><b>مستر حسين</b><br><br><a href="tel:+201062619607"><button class="btn">📞 مكالمة</button></a><a href="https://wa.me/201062619607" target="_blank"><button class="btn2">💬 واتساب</button></a></div>'
-+'<div class="req"><b>مستر شريف</b><br><br><a href="tel:+201007232022"><button class="btn">📞 مكالمة</button></a><a href="https://wa.me/201007232022" target="_blank"><button class="btn2">💬 واتساب</button></a></div>');};
-</script>
-<script>
-var emps;
-try{emps=JSON.parse(localStorage.getItem('leen_emps'));}catch(e){emps=null;}
-if(!emps)emps=[{name:'مستر حسين',pass:'1111'},{name:'مستر شريف',pass:'2222'}];
-function saveEmps(){localStorage.setItem('leen_emps',JSON.stringify(emps));}
-saveEmps();
-
-function aptForm(back){
-return '<h3>➕ إضافة شقة</h3>'
-+'<input id="at" placeholder="العنوان"><input id="aprice" type="number" placeholder="السعر">'
-+'<input id="aarea" type="number" placeholder="المساحة م²"><input id="arooms" type="number" placeholder="عدد الغرف">'
-+'<input id="abath" type="number" placeholder="عدد الحمامات"><input id="afin" placeholder="التشطيب">'
-+'<select id="acat"><option>شقق</option><option>فيلات</option><option>استوديو</option></select>'
-+'<textarea id="adesc" placeholder="الوصف"></textarea><label>📸 صورة الشقة</label><input id="aimg" type="file" accept="image/*">'
-+'<button class="btn" onclick="addApt2(\''+back+'\')">إضافة للموقع</button>';}
-
-function addApt2(back){var f=document.getElementById('aimg').files[0];
-function make(img){apts.unshift({id:Date.now(),t:document.getElementById('at').value,p:+document.getElementById('aprice').value||0,a:+document.getElementById('aarea').value||0,r:+document.getElementById('arooms').value||0,b:+document.getElementById('abath').value||0,f:document.getElementById('afin').value,c:document.getElementById('acat').value,d:document.getElementById('adesc').value,img:img||seed[0].img});
-save();render();alert('اتضافت ✅');if(back=='admin')admin('أحمد');else staffPanel(window._staff);}
-if(!f){make('');return;}
-var img=new Image();img.onload=function(){var c=document.createElement('canvas'),s=Math.min(1,800/img.width);
-c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);
-make(c.toDataURL('image/jpeg',.75));};img.src=URL.createObjectURL(f);}
-
-function openStaff(){
-var opts='';for(var i=0;i<emps.length;i++)opts+='<option>'+emps[i].name+'</option>';
-show('<h3>👔 دخول الموظفين</h3><select id="sname">'+opts+'</select>'
-+'<input id="spass" type="password" placeholder="كلمة السر">'
-+'<button class="btn" onclick="staffIn()">دخول</button>');}
-
-function staffIn(){
-var n=document.getElementById('sname').value,p=document.getElementById('spass').value,ok=false;
-for(var i=0;i<emps.length;i++)if(emps[i].name==n&&emps[i].pass==p)ok=true;
-if(!ok){alert('كلمة السر غلط');return;}
-window._staff=n;staffPanel(n);}
-
-function staffPanel(n){
-var h='<h3>أهلاً '+n+' 👋</h3>'+aptForm('staff')
-+'<h3>📦 طلبات العملاء ('+reqs.length+')</h3>';
-if(!reqs.length)h+='<p>لا توجد طلبات لسه</p>';
-for(var i=0;i<reqs.length;i++)
-h+='<div class="req"><b>'+reqs[i].apt+'</b><br>'+reqs[i].name+' - '+reqs[i].phone+'<br>'+reqs[i].date
-+'<br><br><a href="tel:'+reqs[i].phone+'"><button class="btn">📞 اتصل بالعميل</button></a></div>';
-show(h);}
-
-admin=function(name){
-var h='<h3>أهلاً أحمد 👑</h3>'+aptForm('admin')
-+'<h3>🏠 الشقق ('+apts.length+')</h3>';
-for(var i=0;i<apts.length;i++)
-h+='<div class="req"><b>'+apts[i].t+'</b> - '+money(apts[i].p)+' <button onclick="delApt('+apts[i].id+');admin(\'أحمد\')">🗑️</button></div>';
-h+='<h3>📦 طلبات العملاء ('+reqs.length+')</h3>';
-if(!reqs.length)h+='<p>لا توجد طلبات</p>';
-for(var j=0;j<reqs.length;j++)
-h+='<div class="req"><b>'+reqs[j].apt+'</b><br>'+reqs[j].name+' - '+reqs[j].phone+'<br>'+reqs[j].date+'</div>';
-h+='<h3>👔 الموظفين</h3>';
-for(var k=0;k<emps.length;k++)
-h+='<div class="req"><b>'+emps[k].name+'</b> - كلمة السر: '+emps[k].pass
-+'<input id="np'+k+'" placeholder="كلمة سر جديدة">'
-+'
-<script>
-contacts=function(){show('<h3>📞 خدمة العملاء</h3>'
-+'<div class="req"><b>👑 أحمد</b><br><br><a href="tel:+201064638440"><button class="btn">📞 مكالمة</button></a><a href="https://wa.me/201064638440" target="_blank"><button class="btn2">💬 واتساب</button></a></div>'
-+'<div class="req"><b>🏢 رقم الشركة</b><br><br><a href="tel:+2015577300031"><button class="btn">📞 مكالمة</button></a><a href="https://wa.me/2015577300031" target="_blank"><button class="btn2">💬 واتساب</button></a></div>'
-+'<div class="req"><b>مستر حسين</b><br><br><a href="tel:+201062619607"><button class="btn">📞 مكالمة</button></a><a href="https://wa.me/201062619607" target="_blank"><button class="btn2">💬 واتساب</button></a></div>'
-+'<div class="req"><b>مستر شريف</b><br><br><a href="tel:+201007232022"><button class="btn">📞 مكالمة</button></a><a href="https://wa.me/201007232022" target="_blank"><button class="btn2">💬 واتساب</button></a></div>');};
-</script>
