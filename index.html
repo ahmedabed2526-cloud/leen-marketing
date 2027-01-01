@@ -178,3 +178,62 @@ contacts=function(){show('<h3>📞 خدمة العملاء</h3>'
 +'<div class="req"><b>مستر حسين</b><br><br><a href="tel:+201062619607"><button class="btn">📞 مكالمة</button></a><a href="https://wa.me/201062619607" target="_blank"><button class="btn2">💬 واتساب</button></a></div>'
 +'<div class="req"><b>مستر شريف</b><br><br><a href="tel:+201007232022"><button class="btn">📞 مكالمة</button></a><a href="https://wa.me/201007232022" target="_blank"><button class="btn2">💬 واتساب</button></a></div>');};
 </script>
+<script>
+var emps;
+try{emps=JSON.parse(localStorage.getItem('leen_emps'));}catch(e){emps=null;}
+if(!emps)emps=[{name:'مستر حسين',pass:'1111'},{name:'مستر شريف',pass:'2222'}];
+function saveEmps(){localStorage.setItem('leen_emps',JSON.stringify(emps));}
+saveEmps();
+
+function aptForm(back){
+return '<h3>➕ إضافة شقة</h3>'
++'<input id="at" placeholder="العنوان"><input id="aprice" type="number" placeholder="السعر">'
++'<input id="aarea" type="number" placeholder="المساحة م²"><input id="arooms" type="number" placeholder="عدد الغرف">'
++'<input id="abath" type="number" placeholder="عدد الحمامات"><input id="afin" placeholder="التشطيب">'
++'<select id="acat"><option>شقق</option><option>فيلات</option><option>استوديو</option></select>'
++'<textarea id="adesc" placeholder="الوصف"></textarea><label>📸 صورة الشقة</label><input id="aimg" type="file" accept="image/*">'
++'<button class="btn" onclick="addApt2(\''+back+'\')">إضافة للموقع</button>';}
+
+function addApt2(back){var f=document.getElementById('aimg').files[0];
+function make(img){apts.unshift({id:Date.now(),t:document.getElementById('at').value,p:+document.getElementById('aprice').value||0,a:+document.getElementById('aarea').value||0,r:+document.getElementById('arooms').value||0,b:+document.getElementById('abath').value||0,f:document.getElementById('afin').value,c:document.getElementById('acat').value,d:document.getElementById('adesc').value,img:img||seed[0].img});
+save();render();alert('اتضافت ✅');if(back=='admin')admin('أحمد');else staffPanel(window._staff);}
+if(!f){make('');return;}
+var img=new Image();img.onload=function(){var c=document.createElement('canvas'),s=Math.min(1,800/img.width);
+c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+make(c.toDataURL('image/jpeg',.75));};img.src=URL.createObjectURL(f);}
+
+function openStaff(){
+var opts='';for(var i=0;i<emps.length;i++)opts+='<option>'+emps[i].name+'</option>';
+show('<h3>👔 دخول الموظفين</h3><select id="sname">'+opts+'</select>'
++'<input id="spass" type="password" placeholder="كلمة السر">'
++'<button class="btn" onclick="staffIn()">دخول</button>');}
+
+function staffIn(){
+var n=document.getElementById('sname').value,p=document.getElementById('spass').value,ok=false;
+for(var i=0;i<emps.length;i++)if(emps[i].name==n&&emps[i].pass==p)ok=true;
+if(!ok){alert('كلمة السر غلط');return;}
+window._staff=n;staffPanel(n);}
+
+function staffPanel(n){
+var h='<h3>أهلاً '+n+' 👋</h3>'+aptForm('staff')
++'<h3>📦 طلبات العملاء ('+reqs.length+')</h3>';
+if(!reqs.length)h+='<p>لا توجد طلبات لسه</p>';
+for(var i=0;i<reqs.length;i++)
+h+='<div class="req"><b>'+reqs[i].apt+'</b><br>'+reqs[i].name+' - '+reqs[i].phone+'<br>'+reqs[i].date
++'<br><br><a href="tel:'+reqs[i].phone+'"><button class="btn">📞 اتصل بالعميل</button></a></div>';
+show(h);}
+
+admin=function(name){
+var h='<h3>أهلاً أحمد 👑</h3>'+aptForm('admin')
++'<h3>🏠 الشقق ('+apts.length+')</h3>';
+for(var i=0;i<apts.length;i++)
+h+='<div class="req"><b>'+apts[i].t+'</b> - '+money(apts[i].p)+' <button onclick="delApt('+apts[i].id+');admin(\'أحمد\')">🗑️</button></div>';
+h+='<h3>📦 طلبات العملاء ('+reqs.length+')</h3>';
+if(!reqs.length)h+='<p>لا توجد طلبات</p>';
+for(var j=0;j<reqs.length;j++)
+h+='<div class="req"><b>'+reqs[j].apt+'</b><br>'+reqs[j].name+' - '+reqs[j].phone+'<br>'+reqs[j].date+'</div>';
+h+='<h3>👔 الموظفين</h3>';
+for(var k=0;k<emps.length;k++)
+h+='<div class="req"><b>'+emps[k].name+'</b> - كلمة السر: '+emps[k].pass
++'<input id="np'+k+'" placeholder="كلمة سر جديدة">'
++'
