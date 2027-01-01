@@ -87,7 +87,7 @@ a{color:#d4af37}
 </div>
 </div>
 <script>
-const KEY="حط_المفتاح_هنا";
+const KEY="AIzaSyAKhUM88ZS0-wA8kQzUL2nO2edjfcukOtk";
 const ADMIN_PASS="1234";
 const STAFF_PASS="1111";
 let apts=JSON.parse(localStorage.getItem("leenApts")||"null")||[
@@ -121,52 +121,4 @@ alert("تمام يا "+n+" ✅ هنكلمك على "+p+" نأكد المعاين
 closeBox("detail");}
 function showReq(){
 let req=JSON.parse(localStorage.getItem("leenReq")||"[]");
-panelBody.innerHTML="<h3>📋 طلباتي</h3>"+(req.length?req.map(r=>`<p>🏠 ${r.apt}<br>${r.name} • ${r.phone} • ${r.date||""}</p>`).join(""):"<p>لسه معملتش طلبات.</p>");
-openBox("panel");}
-function openAdmin(){
-if(prompt("كلمة سر المدير")!=ADMIN_PASS)return alert("غلط");
-panelBody.innerHTML=`<h3>👑 لوحة المدير</h3>
-<input id="nT" placeholder="عنوان الشقة"><input id="nP" type="number" placeholder="السعر">
-<input id="nA" type="number" placeholder="المساحة"><input id="nR" type="number" placeholder="الغرف">
-<input id="nB" type="number" placeholder="الحمامات"><input id="nF" placeholder="الدور">
-<select id="nC"><option>شقق</option><option>فيلات</option><option>استوديو</option></select>
-<textarea id="nD" placeholder="الوصف والمكان بالتفصيل"></textarea>
-<button class="btn" onclick="addApt()">➕ ضيف شقة</button>
-<h4>الموجود دلوقتي</h4>`+apts.map((x,i)=>`<p>${x.t} <button onclick="delApt(${i})">🗑️ امسح</button></p>`).join("");
-openBox("panel");}
-function addApt(){
-apts.unshift({t:nT.value,p:+nP.value,a:+nA.value,r:+nR.value,b:+nB.value,f:nF.value,c:nC.value,d:nD.value});
-save();render();alert("اتضافت ✅");closeBox("panel");}
-function delApt(i){if(confirm("تمسح "+apts[i].t+"؟")){apts.splice(i,1);save();render();closeBox("panel");}}
-function openStaff(){
-if(prompt("كلمة سر الموظفين")!=STAFF_PASS)return alert("غلط");
-let req=JSON.parse(localStorage.getItem("leenReq")||"[]");
-panelBody.innerHTML="<h3>👔 طلبات المعاينة</h3>"+(req.length?req.map(r=>`<p>🏠 ${r.apt}<br>👤 ${r.name} • 📞 ${r.phone} • 📅 ${r.date||""}</p>`).join(""):"<p>مفيش طلبات لسه.</p>");
-openBox("panel");}
-function openBox(id){document.getElementById(id).style.display="block";}
-function closeBox(id){document.getElementById(id).style.display="none";}
-function toggleChat(){
-let c=document.getElementById("chat");
-c.style.display=c.style.display=="flex"?"none":"flex";
-if(!history.length)addMsg("bot","أهلاً بيك في LEEN 👋 قولي بتدور على إيه بالظبط، منطقة ومساحة وميزانية، وأنا أظبطلك أقرب حاجة.");}
-function addMsg(who,txt){
-let d=document.createElement("div");d.className="msg "+who;d.textContent=txt;
-msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d;}
-async function sendChat(){
-let txt=chatTxt.value.trim();if(!txt)return;
-chatTxt.value="";addMsg("me",txt);history.push({role:"user",content:txt});
-let wait=addMsg("bot","ثانية واحدة... ⏳");
-let system="انت مساعد مبيعات عقارات في شركة LEEN في مصر. اتكلم مصري بسيط وودود. افهم العميل عايز ايه بالظبط من كلامه مهما كتبه، واسأله عن اللي ناقص: المنطقة، المساحة، الغرف، الميزانية. رشح بس من الشقق دي ومتخترعش شقق ولا أسعار ولا أماكن مش مكتوبة: "+JSON.stringify(apts)+" لو سأل عن مكان شقة قوله المكتوب في وصفها بس. لو عايز معاينة قوله يدوس على الشقة وبعدين حجز معاينة، أو يكلم خدمة العملاء. ردودك قصيرة وواضحة.";
-let models=["gemini-2.5-flash","gemini-2.0-flash","gemini-3.8-flash"];
-for(let model of models){
-try{
-let r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+model+":generateContent",{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":KEY},body:JSON.stringify({systemInstruction:{parts:[{text:system}]},contents:history.map(m=>({role:m.role=="assistant"?"model":"user",parts:[{text:m.content}]}))})});
-let d=await r.json();
-if(r.ok){let reply=d.candidates[0].content.parts.map(p=>p.text||"").join("");
-wait.textContent=reply;history.push({role:"assistant",content:reply});return;}
-}catch(e){}}
-wait.textContent="معلش، المساعد مش شغال دلوقتي 🙏 كلمنا من خدمة العملاء فوق وهنساعدك على طول.";}
-render();
-</script>
-</body>
-</html>
+panel
