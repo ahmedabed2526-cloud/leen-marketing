@@ -114,3 +114,18 @@ function openLogin(){show(`<h3>تسجيل الدخول</h3>
 ${user?'<button class="btn2" onclick="logout()">تسجيل خروج</button>':''}`);}
 function login(){let n=document.getElementById('ln').value.trim(),p=document.getElementById('lp').value.trim();
 if(!n||!p){alert('اكتب الاسم ور
+<script>
+let cb=document.createElement('button');
+cb.innerHTML='📞 كلمنا';
+cb.style.cssText='position:fixed;bottom:72px;left:14px;z-index:90;background:#febd69;color:#111;border:0;border-radius:30px;padding:11px 16px;font-weight:bold;box-shadow:0 3px 10px #0006';
+cb.onclick=function(){
+show(`<h3>📞 خدمة العملاء</h3>
+<div class="req"><b>مستر حسين</b><br><br>
+<a href="tel:+201062619607"><button class="btn">📞 مكالمة</button></a>
+<a href="https://wa.me/201062619607" target="_blank"><button class="btn2">💬 واتساب</button></a></div>
+<div class="req"><b>مستر شريف</b><br><br>
+<a href="tel:+201007232022"><button class="btn">📞 مكالمة</button></a>
+<a href="https://wa.me/201007232022" target="_blank"><button class="btn2">💬 واتساب</button></a></div>`);
+};
+document.body.appendChild(cb);
+</script>
