@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LEEN Real Estate</title>
+<title>LEEN Real Estate</title><link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#070707">
 <style>
 *{box-sizing:border-box;font-family:Tahoma,Arial}
 body{margin:0;background:#070707;color:#f5ead2}
@@ -284,6 +285,9 @@ wait.textContent=reply;history.push({role:"assistant",content:reply});return;}
 }catch(e){}}
 wait.textContent="معلش، المساعد مش شغال دلوقتي 🙏 كلمنا من خدمة العملاء فوق وهنساعدك على طول.";}
 refreshUser();
+</script>
+<script>
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
 </script>
 </body>
 </html>
