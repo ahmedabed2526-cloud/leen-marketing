@@ -7,7 +7,13 @@
   "theme_color": "#070707",
   "icons": [
     {
-      "src": "IMG-20270102-WA8628.jpg",
+      "src": "IMG-20270102-WA8869.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
+      "src": "IMG-20270102-WA4749.jpg",
       "sizes": "512x512",
       "type": "image/jpeg",
       "purpose": "any maskable"
