@@ -1,22 +1,18 @@
 {
   "name": "LEEN Real Estate",
   "short_name": "LEEN",
+  "id": ".",
   "start_url": ".",
+  "scope": ".",
   "display": "standalone",
   "background_color": "#070707",
   "theme_color": "#070707",
   "icons": [
     {
-      "src": "IMG-20270102-WA8869.jpg",
-      "sizes": "192x192",
+      "src": "IMG-20270102-WA8628.jpg",
+      "sizes": "1024x1024",
       "type": "image/jpeg",
       "purpose": "any"
-    },
-    {
-      "src": "IMG-20270102-WA4749.jpg",
-      "sizes": "512x512",
-      "type": "image/jpeg",
-      "purpose": "any maskable"
     }
   ]
 }
